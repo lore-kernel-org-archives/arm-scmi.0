@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061577;
-	b=tXoT8bI1/dYvYOqHuYUd4dB8NcztfVyuc8mz2qfUZ6cY6ptM1GwlNlYG6t+SIbslY1Bx
-	 BATxkOOq4Zerqc54hYaY8Obwb0fPz0/e/yYd/hozQhBWq6tqTVmTkpf3limFqa5FePT5R
-	 PdG3xJ7jUPXAJ9XmT4/yQGSKypsiryGGN2SOdROv7u3hqrTCLPGHT9PuJ77/Rx0Ys6FEb
-	 24NR1sZVS0tTmFRlBJHtTUv0kORZDyMoeD0M1p6N5YVEkNgO0+nf3oEnPaleNURcfW1xp
-	 +OISlXRYwJzl1OuRKsaXd94JgCHNFsQFqFmYfemc5+bK3zWw7/R6XkNQh4ykI1j7hhA==
+	t=1796061649;
+	b=zwHYyJy74eHtCYKjbr7N4Yh85vTlV3cf8aZploYo4q0FDHHURBKIV6Vz9p5o2XiJSh8x
+	 dlRc4IIfaeeQl+vYf3DLht2RAD4mgkSFsdbbslfnGEayPqtyCdeVlpWzivgVylUgA/zfy
+	 WvGoN8P6f+ivLLpZg9FvYFwKY45ow9fdARTBnl4sWTNH/2J63ZYYqMBgw+DpfcLcgHirz
+	 zDHCrjkbkYU3tgwnp8hZeP6G61bi0rMgPFi5mSBE+iYXUIa4E7Z6Z1fNSbnZG9NXhgE3q
+	 ODWAVAc4H3a2j/4esrPXiIbM3x0x8HjEWLmHta7905vh+VHOx5eok7G1x7Mzyk0siDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061649;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=rFAQOB6XktK3Wgpko5KcVOVpx7RGmnAAmY6J83jN8qE=;
-	b=0vxeWICXztjzcHhyqvJ6mIIEwNW8vB97baobWe8NDa/9V8SQyMExrLEJZkarqMR4xCzr
-	 zr3B3sUWCYY3AAqZv5yRonZ+NIhjM/NQl4iO+hDKNXDD7c2/SWZqFIuR+2dN+SbYApk5b
-	 WAZfnfH1LxTpuQuVOyV0RRK2lecpyj2KWCq9S1+w9UF0Z+3w/vdwJfiKb1dWrp0BX9DJn
-	 /sLbgmIIboQyWuV/Eql60YB6Z8hHb9ZE0H7/hwyMZxHhE0rxUZ9efnBzqWK2fRh9+6ybu
-	 NH7kvwkDtlLvALvP7Gz0cxZX5bC3gUpmIiYbN4Kl3FMFiz8UNp19fQFZRZpMap0DW6A==
+	bh=2+8MFf+xsryD3eazQd1vm16GakXhJWe4LhMmC8qDdXk=;
+	b=Jiln7tyFjdMxMC2y4mGn1Ot2U4yKRwIa6vROv5J+NKAkFG/2dyk5ioBy2tKlhwoeSoXY
+	 sbMEF9eLdMcnqxFVeBkuj8e42sbws1rWar86A3GT2lqK6OP4N0B7bYVDYNEMAiWh7KGco
+	 xgzERYsljncYlB8rg/sb4rSFtd2UNaSvqMb5OSo+i4RcgebpcTDSBMDT8Uza6pihKw9mh
+	 sMvWCRwDgbHtQORPRWjyQkc4lfDAyZq21g1qFMBNW5M+vo8Owwd0VlzdBLL9gACFRzptN
+	 Qz3kGXnLdoZGqdnn9ZUbq3Rvpzq5w+wQW284NmRPbpKQvZZQTcLc42uz7yNlVRJNBkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C1UH/qbY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUG9a77r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6143606A31C;
-	Mon, 30 Nov 2026 17:59:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749AD606A31C;
+	Mon, 30 Nov 2026 18:00:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C1UH/qbY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0541F00897;
-	Mon, 30 Nov 2026 17:59:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUG9a77r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE321F000C1;
+	Mon, 30 Nov 2026 18:00:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796061576;
-	bh=rFAQOB6XktK3Wgpko5KcVOVpx7RGmnAAmY6J83jN8qE=;
+	s=k20260515; t=1796061649;
+	bh=2+8MFf+xsryD3eazQd1vm16GakXhJWe4LhMmC8qDdXk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C1UH/qbYrBubDa6YOHOjKJkYti0pjybRtF13m3t67vu75+rT9hG35NGE29fqGfaEz
-	 iO4H/WbIPaP3lwZZ+qbng3VTBaTplK7AM+XRgDHUrf812U0nt8w/Z6rKCbBjs7WsQ9
-	 lBr99S6W7ESnRWJzdy4eRL0e82SV4jt7Qvx6NpSGFJEHn/6u1v0ic3f+w+blqTzu69
-	 2nYnN7JMudXVUd3Fvodc5Oux/AY+7nZ9GH4F/v4hwPZxDtB7oLXffVqV6YjTmsn8m0
-	 9d4MZ4dtVxSdYO06IEZgOdzEchXbaC4vxZEth4smcxkBvKiWs3J2ux2F0qJCJTp99a
-	 vTVs9XexpSSHw==
+	b=FUG9a77rha8d6cUpuEK2cl6jaHfwSaQlkrVDGCL8m1EfWLYrHIU6UlxaXIHV7z6fE
+	 vLMGBHSJzUOBAnsf3fBUIuIIn0MDcTy2NrzRmr82XWwME5Msm/0Sft67H5NE95ps3u
+	 7RLRAdqUbV+z+aEqIgm1XS2sjcdNRZY5lIsdnO+k2j3E2ON1yfi/xIl4qu72Pu/au+
+	 fjXpQjfLmWa90cL/u8RvRXXJf3n0dqMamgiY6vL+VweVq/kG/Rsei/VFlp6GCDz5kw
+	 CJu9lKmYgzMCsOM3qaC1DLQxoFklRkUu8NYf82aampHiTz5myyqkrkYUu4kKFT9E8i
+	 9CKPqPmZUe5bg==
 From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Cristian Marussi <cristian.marussi@arm.com>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-	Dhruva Gole <d-gole@ti.com>,
-	Dale Whinham <daleyo@gmail.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
-	Haipeng Lin <jimmie.lin@gmail.com>,
-	arm-scmi@vger.kernel.org,
+To: linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] firmware: arm_scmi: Don't mark OPPs as turbo without a sustained frequency
-Date: Mon, 30 Nov 2026 17:59:27 +0000
-Message-ID: <179606152414.2081657.10948730605748518220.b4-ty@b4>
+	arm-scmi@vger.kernel.org,
+	Cristian Marussi <cristian.marussi@arm.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	philip.radford@arm.com
+Subject: Re: [PATCH 0/2] SCMI protocols fixes and refactor
+Date: Mon, 30 Nov 2026 18:00:43 +0000
+Message-ID: <179606160947.2082501.5574993799523050415.b4-ty@b4>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261121-sp11-noturbo-v1-1-37e1083cec5b@gmail.com>
-References: <20261121-sp11-noturbo-v1-1-37e1083cec5b@gmail.com>
+In-Reply-To: <20261124185111.1022322-1-cristian.marussi@arm.com>
+References: <20261124185111.1022322-1-cristian.marussi@arm.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -70,20 +65,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Sat, 21 Nov 2026 00:56:02 +0000, Dale Whinham wrote:
-> If the firmware reports a sustained frequency of 0, every OPP is marked
-> as turbo. With boost disabled, cpufreq then has no usable frequencies and
-> fails to create a policy for the domain.
+On Tue, 24 Nov 2026 18:51:09 +0000, Cristian Marussi wrote:
+> A tiny series addressing a minor protocol initialization issue reported by
+> Sashiko (patch 1/2) and a general tiny following refactor around that same
+> protocol initialization/fnalization code.
 > 
-> The Surface Pro 11 (X1P64100) CPUCP firmware does this for the two
-> clusters that have a core fused off.
+> Note that the refactoring moves around the scmi_protocol_put() calls on the
+> failure path of initialization AND on the protocol release code flow: this
+> basicall causes the module_put() where needed to be called after the
+> protocol devres group release, which is how it should have happened really
+> all the time to avoid races at unload time. IOW the logic is a bit changed
+> BUT there should NOT be any functional change...at least intended :P
 > 
 > [...]
 
 Applied to sudeep.holla/linux (for-next/arm_fw/updates), thanks!
 
-[1/1] firmware: arm_scmi: Don't mark OPPs as turbo without a sustained frequency
-      https://git.kernel.org/sudeep.holla/c/3a40be5397e0
+[1/2] firmware: arm_scmi: Invoke proper protocol cleanup on failure
+      https://git.kernel.org/sudeep.holla/c/8e6f6ac801a0
+[2/2] firmware: arm_scmi: Refactor protocol allocation
+      https://git.kernel.org/sudeep.holla/c/8f73e0d4c53f
 -- 
 Regards,
 Sudeep
