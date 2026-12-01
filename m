@@ -1,68 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144013;
-	b=XNHoORYycsUcPS19PaDg70pbq04B5t3GyC8Dblt+X6loIIj5WGZKKBvsBZxcuExr6wfy
-	 1BkHJy6jcyCXjvYC7BHN8JisrMtpdjQH36hUoPu9c3lArndu3oU/hwMIf14YyDtRvplt0
-	 xJpWDQgb0He9+p8ZlMG48ixZfvGBSGYjCYqQZ+mIJPvtk/26jzGvUYjbi5g1p3sLvoh7Y
-	 QbBUMncQYAbuHiqmO2zV16fyzgr5vNeEJf66AqwVycVzCvWTYkh4ySjaj2mTqyLdTUEaI
-	 KdNtrhP1v75Ex+n/02Rv4QZoZmEswoylN0VeGvPGoagLvWFOtvBEX0vTv9zbQKfa+og==
+	t=1796144209;
+	b=VFf2CylvlGuxSa3Wzw3GExP7apF7z7OP8v3owVeBnr98Wond0K+zYyRO5u1tzN6r+ce8
+	 qX2LubmwglLX06VUX+SdFNscSluxH+xjP1e/8h95Cp+o/Do6HpMIFwgsiKYuo3B0cmkM5
+	 TuTW561+yttBE1JklX3y5P+ZH59R2MvrtPaT3dtSWzYp20s7uZgdIl3/c3oxBiivaEza8
+	 2iYma0LaijURPWe/H4zUf6leXrNXJvvwTjjFDHbSy22Qc74+gyt9S+nZoBAURehr36efr
+	 CEivKVVc+u2du7jhc3tD/YjVFE7+Bs/NLPTYxRaCBp6aBtmFbeS60HLhXAelyquSWcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144209;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ule5IkgDm6xkF1d89X6lGkBiee8s7ejPCOGM+33FhWc=;
-	b=GIyAXVcgYOjqKEJQ8WCKSQ60nXnnWU87xETL4O3kvSryK5xvtfTIwMLn6fdelX4U2Rez
-	 qMvtUSpafcx477N9Vc0vQ53DLGp5S/uaIhxxV9sPX7fl96Uqxb2LTyNo9ABu0+rD8XQ/N
-	 UYAW7lpE3riGFKZuH0MOU1jvy8/cdlayBhKC++c+KB7Adn1P/Xskm2Bx3Mm9SKSuIh4J7
-	 qWvRaTqhBIS0Kf3CQwqyghPnRX86IvVIy6jXhkr49UBaEXKTSqyG2Vu8bF7aT8pVPvEh/
-	 3UZ3y2iiEtZaa/CyeXuq/q4p90MdEWPfpnS4BaIrwct7zcqTLp9/bnJrS1KkbxtBuZQ==
+	bh=HXxkb13ap4PMRWSceetpsVw6Y2Hdrv47OFoywAJivLE=;
+	b=pfnbUMOacgdKKRB/zoDAYMwRcFoaS7erCaOmqFPrii39AO+7JS8HhaS/k7mCZFGMyZnT
+	 JDtYLCQWozuHQhOmsD+bXJ0K7IKmHoTjdY/c34qBFLVCixhlTAMGuc791nU8gKK4mavqp
+	 ++K54bFglOyKTcwz6LR2E37t7vBEpKP+EW9VuyGjVU93sEYCAsQxnRfq+qbRokSopanh3
+	 QEXaRBehHKt78F+sy77+i8PmcPBv+GkoP+Tpy7846QsEWZg/T0QrTr9nCJ7cZvEY/OFk+
+	 ec+TEbaK7pdCx5zTxHtSD95ql4pVNu/hwyfBSdd/dU0rL827nzVl1gm6+rIXMjyrsCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2iCj3qr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAbVDCvh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E600606A320;
-	Tue,  1 Dec 2026 16:53:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C9D3606A322;
+	Tue,  1 Dec 2026 16:56:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F2iCj3qr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1351F000C1;
-	Tue,  1 Dec 2026 16:53:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAbVDCvh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2B61F00897;
+	Tue,  1 Dec 2026 16:56:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796144012;
-	bh=ule5IkgDm6xkF1d89X6lGkBiee8s7ejPCOGM+33FhWc=;
+	s=k20260515; t=1796144209;
+	bh=HXxkb13ap4PMRWSceetpsVw6Y2Hdrv47OFoywAJivLE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F2iCj3qruyNjpKKeFHyivBKo10MPeOEO0rDksL0c0pLH3vA34QQbJAlUw9cnw8x8Z
-	 +tAQZdL5SMVcMYdcTqabd283bhCGT/VEt58ldze/eKmG8w4oEas3jnpvV4AfZqWr9J
-	 hKltHYuHqQJSr2tUBEwp9k3X1SVk/fvue4X7go8ccSbH2RT87uJkE6GN767AD43EI2
-	 bZuZvwZL1rMONhoG6HmTCdmelqe10noA5/JrVx9qdLtbINL7WRfcDNXkL4YLMMuCky
-	 hOzeFiAb8eTlWL8EQxuIdiHM8RrmMsUXSrEjhFhnTrDOBrkjRhDnOIQW62xUtSPm16
-	 454yqsAx3T4Fg==
+	b=kAbVDCvhATpioMJnX4lFHH/1enwEanD5AfOnvmjV9itlhrEPql2PKL+mez9fyxKMh
+	 edznH6tqfy330c/XABh4B2FFfLIPsRpuaJVTq+5jc9drSTMzUfFq/aubdjsEDnlqi7
+	 oneELhqxlwiR4YVMgw7IX0U2HBYr6BGOG6W6P+0r3+/dD/phL7TZYU6x3emyQEvgDa
+	 Iji5GWiAdhG+fCjiw5fbD6YiYijedsWT0a35gGQuv2mqa08pRM/m5un6d5OThfLx9c
+	 R/a8qB4W1ljZS/uc3Zd5AVi4THpk3k/NouXWM/52mBsE/e+pmXj1y4K/3MhJCv1Vbu
+	 sSzp98U1zxbSg==
 From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Peng Fan <peng.fan@nxp.com>,
-	Oleksii Moisieiev <oleksii_moisieiev@epam.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Dhruva Gole <d-gole@ti.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>
-Cc: Sudeep Holla <sudeep.holla@arm.com>,
-	arm-scmi@vger.kernel.org,
+To: linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 00/10] pinctrl: scmi: fixes and GPIO function support
-Date: Tue,  1 Dec 2026 16:53:26 +0000
-Message-ID: <179614363809.2688278.17056266633897922894.b4-ty@b4>
+	arm-scmi@vger.kernel.org,
+	Cristian Marussi <cristian.marussi@arm.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Sudeep Holla <sudeep.holla@arm.com>,
+	philip.radford@arm.com,
+	tanure@linux.com
+Subject: Re: [RFC PATCH v2] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
+Date: Tue,  1 Dec 2026 16:56:43 +0000
+Message-ID: <179614406498.2691031.6291895284692435480.b4-ty@b4>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261123-clegoffic-pinctrl-scmi-gpio-v3-0-d61f039be008@baylibre.com>
-References: <20261123-clegoffic-pinctrl-scmi-gpio-v3-0-d61f039be008@baylibre.com>
+In-Reply-To: <20261129193702.3730319-1-cristian.marussi@arm.com>
+References: <20261129193702.3730319-1-cristian.marussi@arm.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -77,24 +69,13 @@ Content-Transfer-Encoding: 8bit
 
 From: Sudeep Holla <sudeep.holla@arm.com>
 
-On Mon, 23 Nov 2026 16:21:22 +0100, Clément Le Goffic wrote:
-> Fixes first: a setting the platform reports off read as set, a drive
-> strength in milliamperes that is not exact was truncated on get and
-> could overflow on set, the protocol layer read past a
-> PINCTRL_LIST_ASSOCIATIONS reply larger than its receive buffer, and the
-> pins of pin-only functions were registered as groups. Then the drive
-> strength conversion uses MICRO / MILLI.
-> 
-> [...]
+On Sun, 29 Nov 2026 19:37:02 +0000, Cristian Marussi wrote:
+> Allow for out-of-spec CLOCK_ATTRIBUTES replies with missing latency field.
 
-Applied to sudeep.holla/linux (for-next/scmi-pinmux), thanks!
+Applied to sudeep.holla/linux (for-next/arm_fw/updates), thanks!
 
-[03/10] firmware: arm_scmi: stop reading past PINCTRL_LIST_ASSOCIATIONS replies
-        https://git.kernel.org/sudeep.holla/c/6dd481d5db0d
-[04/10] firmware: arm_scmi: report the pin-only and GPIO flags of functions
-        https://git.kernel.org/sudeep.holla/c/abe34cb926a0
-[09/10] firmware: arm_scmi: add an operation to set the function of a single pin
-        https://git.kernel.org/sudeep.holla/c/19d67bee3e11
+[1/1] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
+      https://git.kernel.org/sudeep.holla/c/37032253839a
 -- 
 Regards,
 Sudeep
