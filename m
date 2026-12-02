@@ -1,118 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183073;
-	b=0XhwJ3LP9Z271djaYN1pBYiJiMaIem5lLxJbjf1uj5iajlxGfWLwtwqQ67aLqFx89vhy
-	 HkQikYN3QdTF+m8RpKFx18yyQWSw9wBrK3DqFi300fKmJqqgF0nIg7ve3I5CKEcve9Jzq
-	 ZUMUuvjnPWQKdwc/cTMM6YNvZhOAJ2n+wkkkT2VgtE40YkFuwHRXLGMGnZG9gq3XLoekd
-	 ROku4C0Cmm2Sd9iSJJcVNgaxt7nFchS8SnnWOkG0RyHmuykTWZ2hayWJn58oMoDuqp0+j
-	 u4Wf728/iDg9n7/5R/ZCZoFSgAlnHBFmiPyH8O7izwZL2yuqhkaLKzV0UdUVdjgBiUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183073;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5LStjpRdlsUQZ9fdHHXgSvA78Z770WF0LDZ37+oQGm0=;
-	b=TOfO9pr3tkUD4o8/a3Aky2wXmOdgSaHMcaMlxz5FBktqvmu8MUcHtuKVONyJV3r1UbmY
-	 I/osewx7OfYmZ0x8ewCdG1BDySafqK/7MavkXS3otjRUZvJW2wfNQlnCOvoOzRfPu6lm9
-	 9chjOeH2zdLWPxZEhmJkdkVGYWbHZdAcg4e7Xkozxx4NzJse7MPyvcOKXiMdRcUVcogeZ
-	 1UgvkW73NZSb1KIJCAPDEh62FgbSSiQ50Ssyr/YD0pm1OAOPNgGWfco2LpRdDRyTAjC6F
-	 fWPQAHBQqrccQqsVVR1oF+ccdPt7RvZqXofkfB+BKx3UG3tfGGvgPG//xidqXoJQFCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYYlAY0e;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796198659;
+	b=Vobi019K6UeZ4Ctwj8uaQnP9aMzQt01W8xgOrO6aye4pyjgUVPib5PHDWonacZrjeMI/
+	 Ds0zQ2GyO8BGXOg3RRn0K+TwCPrrx2GH1sGgmgG89F3zBQ5IWTh+1yAwbovEeBoi2Do2E
+	 nJV1kEBujWphxUUoPA2nRCmOK7uxr6V2YuVHPbc+dFKudgIxix9KBFubghxf7mBrJVGE+
+	 fPPusB7eLXqZPIlvCYticTcVjVHAVePOd6Wrh7lHBm+IHLJk7PKAzt+afVRYn4TTntKO6
+	 wFkHZ3cz4rkY7D/XRIZKtO/gda7TzQ+2wZfjkaolkuSN4XZTqkjuesm02fkwuYPO1TA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198659;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=GMSsMl9FowFeN9Gqxs0XCfDYRDnhrhHTzaV56wJS8B8=;
+	b=Hj8rrmthfLEx+Is3S3/d6lO2AmYiL9Kt/3Z/LRVgE+CEzO6vL/YhqrtTdzw1hYLWUW2e
+	 MdF4LiuqeljXAZWI5CjSrtpprKQ439kmCT8JkeK5IUDTpol7xbLKGqV7/geoyOcXyMble
+	 vwzUtHkbJIzPK+DB3t6WaEx39Q2Id1NEbEcYK8yob5ttLDaGjaR3WGKzos5kLLpKMvIzJ
+	 QggtqvJ1P1hrwXwHVGxYxfMrHsFREfkMUHRpemOrvubo6sOglf5opqeoDrLjyosZ/2B5d
+	 Y1oge4Pupppm/hN6frm7wqaMa871AxUBN0xZKEjlsMYDHLo3RFkG1gT3zJJFofgDVmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VUPhK7E1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.18
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012018.outbound.protection.outlook.com [52.101.66.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8546C606A329
-	for <arm-scmi@vger.kernel.org>; Wed,  2 Dec 2026 03:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8546C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FAE606A322;
+	Wed,  2 Dec 2026 08:04:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26FAE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYYlAY0e
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4cd576f2aso91661127b3.0
-        for <arm-scmi@vger.kernel.org>; Tue, 01 Dec 2026 19:44:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796183072; x=1796787872; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5LStjpRdlsUQZ9fdHHXgSvA78Z770WF0LDZ37+oQGm0=;
-        b=RYYlAY0e0L/Rqnf7ntoA/+/uU8hmDaw5OjKdtpyBrXsNs6bteCNWTOzsfRWJEx9Ly8
-         dfbFy8lGUrs951dWtzISN7BxahQ/3kdzqnv7tiSXs30N3NPywWXcv0bpdSOCbx1MFkGF
-         onbfWeqUFf5hADvlwqsAl7vnVNKyfcHTUnRc4elyZEm/6pac/0/WCJ2riZb9/YBTz35e
-         Md0V32xSqgJ9JI/knvjz0drZ/tpYZ2NXipqZAhMETDGnF2+1i+Vi+wbvI+re4IyELpyP
-         zA3xKtnIcPEGzF5GMg8mkRBOIG6hzH0QD+6N+0ex3LAynQXKxKfCQZOPHtHsr4kv7/cB
-         ujNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796183072; x=1796787872;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5LStjpRdlsUQZ9fdHHXgSvA78Z770WF0LDZ37+oQGm0=;
-        b=Lfp3eWB2kKQTTxN13bD0u6+y2lo1LvWvc10Q/6PN1vCNVTcD/8AjnwWro6JQBVV+YT
-         rirrqgc0FQuzg0i5cnhVsQNLoBmLuGyzF4eMZs2Tr6sIBmFtvo07Jcc6+W0/qg9LZN1z
-         /sGef69OyFkWVy69thYL1ozi4ft7HXc8yztNDUEBftN36cg6m4aIQDKOWkospZr5x/oR
-         dG1l64NCDZtC5/X6WepvU1YfxCNmGbs7+fDzGuA7jnbu0TfIDwVOs0pAT8tiE0YMwy0P
-         zYkKllrGMhwC26LkzgIQQZSFpATy9EQH8v7qtpo1AOSypR1cPV3UYAIFvTWziBK6OF2K
-         FxPw==
-X-Forwarded-Encrypted: i=1; AL+hErG3oZ8uiQLPRZzeX6JL4PnHWTJ/fGzG4tsfSJdhTWDRMd7lngF1FYuupCP4xzBJIaUgGs8E8+50CQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kcfQzOj2Y/pLGUbRhbJirLxjRNE+TZ+vPdA95/LlHclKn8L2q
-	Rso6ixMmwLv8CVblxyyQoVOv8snQl1XmvU15eBsx868y7EmVO8WfbpXI
-X-Gm-Gg: AZFdTZeXdxOGgLFmAaakmMvmQvlJ1PWc0u7EjDixUqJH9CkxixOKV8h2vkVUutKjIgW
-	RLLH7XwwOfn42wMdNxG24b/wm2F2QElakjnUlzK4royb0j4E4+7z2DXxkS8nzDPShUVh736fJc4
-	aE8/p3hSqXe0Wm34JIJfhX67D+TXIHnwVZ0DPCvIEayA73NRC14VSuUF2fvIBlzlFaLA71sLpkk
-	J31+7KTk892UgA61rnMXr375STMoa8ZtfQBCfrr+kGp4pM0cjCVFztybjkVa6wlSRXgo9KYIWsZ
-	B6euXe3c7/4x2fOXgZzJ7xaWt63BjLxV2LspiPdsSsUApbct+V0f8VtBTUjmtm6vYLQ2V1C2FEn
-	U5WwTKvVJEVtQ+HaRMyqMLXCDVOyVdGhuZTWLbraFTO/lTm1P2yiVt+ddMKD/UGTM466QGg1x31
-	oxHbKDqGEZlinKBVpYxAqCKtnln8RbzkRSt63ERwT9D154hovYMHk2EGVlW+Lr0zT93dw5vq6hP
-	yqvJIRxIcrce/lEkg9WiABbTO4GRRZytWXjm8UWduQ3oEuC1+wXv0tlIHYPuMXQxxHL3u+UYNpQ
-	oelJHKEmfT4W2Fbe3Hfn7AnD2gWAN8kzt8AtD+ICqfxpvjBaL9f9NX+iHIJczcFhjzG6U9DvdYd
-	qMrExpRNg8qnMC4oNcK4H013ILYDK8+Wht3AUi9w2WU4wLS2o
-X-Received: by 2002:a05:690c:3010:b0:8b4:f787:a170 with SMTP id 00721157ae682-8b52044088dmr187629237b3.13.1796183072545;
-        Tue, 01 Dec 2026 19:44:32 -0800 (PST)
-Received: from zeppelin-x.sky (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202fb08csm149614867b3.24.2026.12.01.19.44.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:44:31 -0800 (PST)
-From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-To: Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>
-Cc: sudeep.holla@kernel.org,
-	cristian.marussi@arm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	sibi.sankar@oss.qualcomm.com,
-	myungjoo.ham@samsung.com,
-	kyungmin.park@samsung.com,
-	cw00.choi@samsung.com,
-	digetx@gmail.com,
-	thierry.reding@kernel.org,
-	jonathanh@nvidia.com,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	rajendra.nayak@oss.qualcomm.com,
-	pankaj.patil@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	amir.vajid@oss.qualcomm.com,
-	ramakrishna.gottimukkula@oss.qualcomm.com,
-	jia.yang@oss.qualcomm.com
-Subject: Re: [PATCH RFC 00/10] firmware: arm_scmi: vendors: Qualcomm Generic Vendor Extensions
-Date: Tue,  1 Dec 2026 22:42:54 -0500
-Message-ID: <20261202034358.38384-1-felipe.infante.de.castro@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260724-rfc_v8_scmi_memlat-v1-0-cb732bcff1f4@oss.qualcomm.com>
-References: <20260724-rfc_v8_scmi_memlat-v1-0-cb732bcff1f4@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VUPhK7E1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lan2lh7o3SdVId/M5JqmghZ4ZvXhRUOt70aJ+gBMu8ziB6hD9jWG+hErUPVsf8rPAW0rmAttvsT50NzXEqdAPgMTJ6lpORhbsCKqsuAbKo7e2pqomb09D4bUvoZGLMOCCyKlKNrHUWT0T7iDJXKTTvEXSoS/TXAT+86kbWmogrR8GIBJNHJPHpzW2bu8oFaRDT6Kl2Plp34tvkFMyCot7ecfZlEBKXSSpIw+gUNm5jcIqCWXLTp39iPCEl0Pdd/VrKtOLKcfJeiNBFZ7gFKJdGb+jCTxP9eG7LdXUqxNwXtSq5i5i8c7g8neOpXUF5EKFNaIUAZ5DFjRIxxHRgwxeg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=GMSsMl9FowFeN9Gqxs0XCfDYRDnhrhHTzaV56wJS8B8=;
+ b=CO6txTQQF9yk12IXOYMgayVRtHjesghX4y6CMkTGwfzFXT9s0RpcNB8Aes5/J2+8zUbFcrE1oCl6NOKlQQlEWgXm7WPgvehTY2MdAsU0TqmlRiVxAY7ie2uEFjknbDHCR/+ByrXUx+cVKd6Q8sUPe3lPxBAnZm3Y+mBqPOkoNxHwxAgBagtqCQGrQ0AEDOinSkcSFwCj2+WPezgfeWoYgNUM4hUY1xuCFke1zBC2WBXmZjq7ukpCrm/ZZ4hF9yfwgcYr+3/qLPYuaSF3n3gdET4qTqG5bKNokR+wdncR2mrpuwXs13/qWNz3iRu3rZIWahiKHCtJZ/M1EoBWhF8rDg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=GMSsMl9FowFeN9Gqxs0XCfDYRDnhrhHTzaV56wJS8B8=;
+ b=VUPhK7E1lJ7EH3b42T13AXcpBjKUZWE88dJJ2McoaU2pWa6Sp/I4G7pjiFJWtPmEa5FxaxKjbd+dBNmBr4aSFG67mGpfwt6gWQ0mHRCIUt7g2mlbbC8zjUgiqpzlVGk769ccCqVfHMf3ZLfW3INaKaGWXJ1x7RUtU4TaRLIb7gdgDoDSyYPzJ8XDt5YKK1KHLiKBSDhGhkqyLnJyvbB1v+0e2mcMma8HB+bAf73nF3a4yfmBGZEU/rLnOXERZb32nUgk3ukjtws3VAPm+AUSzUNg82nVWQoktBNdlPc3dFbcJYjYsFJ4SFZy0FgaUJhUtRvt548j53Q60XVRCK8RTg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
+ (2603:10a6:20b:78c::16) by DU2PR04MB8565.eurprd04.prod.outlook.com
+ (2603:10a6:10:2d4::24) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 08:04:14 +0000
+Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
+ ([fe80::1cb3:7fae:cd68:6de]) by AMBPR04MB021426.eurprd04.prod.outlook.com
+ ([fe80::1cb3:7fae:cd68:6de%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 08:04:14 +0000
+Message-ID: <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
+Date: Wed, 2 Dec 2026 10:04:15 +0200
+User-Agent: Mozilla Thunderbird
+Subject: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering every
+ clock at boot
+To: Brian Masney <bmasney+clk@redhat.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Cristian Marussi <cristian.marussi@arm.com>
+Cc: linux-doc@vger.kernel.org, Alberto Ruiz <aruizrui@redhat.com>,
+ linux-arm-kernel@lists.infradead.org, Christophe Lizzi <clizzi@redhat.com>,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ arm-scmi@vger.kernel.org, Eric Chanudet <echanude@redhat.com>,
+ Enric Balletbo <eballetb@redhat.com>, NXP S32 Linux Team <s32@nxp.com>,
+ Jonathan Corbet <corbet@lwn.net>
+References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
+Content-Language: en-GB
+From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+In-Reply-To: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0367.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f8::11) To AMBPR04MB021426.eurprd04.prod.outlook.com
+ (2603:10a6:20b:78c::16)
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -122,47 +107,136 @@ List-Unsubscribe: <mailto:arm-scmi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:arm-scmi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMBPR04MB021426:EE_|DU2PR04MB8565:EE_
+X-MS-Office365-Filtering-Correlation-Id: 760d8e6e-9e56-4e4a-cee5-08df504adb2d
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|19092799006|10067099003|11063799006|56012099006|261009223027099003|5023799004|261102123227099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|22082099003|18002099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+ VZCYUlAouryUeNId3GxxY+WhzfsYnCODU7D/DvDRkDqNqqWklhBFxPUK7hPVm/35bqlaXtXS1vrUE5Vdl3AhmhOuAb9BlHX1+0cta5Tc+aTEb+H4Mt+8ucmKISS7mcvRxclpUCTOvYB6cUOCqsWJR2+afx8eK2hZYQ86AFOlyRo+Kgog7XziWJ3G9HPacnvm8Q/016crOdAcjP/LseSHGC6QU7roT3eAk7expuErtgi/ZrbJCtA7jY2UllqlzLv3+WXlMq4ikgASu4CV/ncoDbcWh3udnmiQzLa6/BOKjsb8Z5QwBewqOJnVtKzH34jmJTIZJh+XF2rm4qvBLxA4ocg2W8susdUob6IvL/7JGzq93yYEbd3/H+5ZeH/zddCETwiLWWoN7CGoMQj6/CyMcnGBrtLgMkIgQE1FXEBjOpPV4QhSeCFdTx36ASosgAH+5C5W2Jj+MLnn71RVohiizOPBGG1SDBziW5LRqhrsQDyrOe1nNk+CnNlHadNO4VhfJnnpk1IVHWJeNdRzH6bNJySWVcTNhSE69ZzwIzsnqcIWgLnKNR2kMr9h7nOTgR7SI095MBOPoooMpeKtwKwKpjJNDDFOtPi2+x8hGtwY79Vnvd3iCWM1yAtmhWHhjb2BCgfMRs0Iuc0i3A9GmhDhVvZh4GvmkM5Wzl8PPwVRnNA=
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMBPR04MB021426.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(19092799006)(10067099003)(11063799006)(56012099006)(261009223027099003)(5023799004)(261102123227099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?utf-8?B?bGdCS2h6Z3VBcDhWVG9aUTdaVlZFbldoYitmWGpFVGt2Znd4c1EwTTlOYnhk?=
+ =?utf-8?B?bFpHTjhPRmZzcFlLdDNFSi9ZT053MytuLzRKVTl3d1lnbVF4Q2U3NlNqOWZh?=
+ =?utf-8?B?MW1JS3p5ZWt0YUw5MUhWdWJ1aUNIb1JUSnNsb1NyU0MxdVZWTUpmTURwc01q?=
+ =?utf-8?B?UGtvT2t5Vkx2ZXZPZExrYXRhaFdiVm5TU2dTUDJNS1haYXhLcGRZaS9OOFEv?=
+ =?utf-8?B?NVRsUkZGNFhkakFxak5OazhsMUFncEkzcU5MQS9JcmlDdGFiSG0zM3NTQWl3?=
+ =?utf-8?B?RWVFcmdDZ0NUUGtMRXZlN1k3d241SVhEQ1NGSmp6QnVtS2xQNkNua2VjS1V6?=
+ =?utf-8?B?T3cyaTNmMVc4Z1BYQ3BwY1hWZStIR0NvUEowV1N4RXJTcC9wcnpXMlJ1Qy9p?=
+ =?utf-8?B?ZHY0WmtiMUx6bmhaU082bkdHck5EWElJYTE1QTNsRlY4aklzdHVhMnhRQjFa?=
+ =?utf-8?B?VGVmMXVUM2cyZy8wK0V3TXh4bllTeUxSOXZRd3BoVnB0eTFzdFpmZFdLaXVC?=
+ =?utf-8?B?Z082QU53VWQ4K0IyNDFJV21KNExzeGdwYUo1eVVsVDduTlVYSkpjeW9tN2FD?=
+ =?utf-8?B?dFl5eWMzMGlxYkVObFVGQ1E4c3M3YmdZaFVDWFE4QjJIQkxDZ3ZmWm5Qb3FH?=
+ =?utf-8?B?clE4a3ZaWmxFSVZvMEtxWGdGSk0vLzYxbWtJa1VCWkMvKzNlRUl3ZXZtVEdL?=
+ =?utf-8?B?MTJIa2kxV2hPaHBsRmY1V1hNS0VySGZubmN4QmVJT2JpZjMvYWV4d3ZRanlo?=
+ =?utf-8?B?OS9nS2wzaC9KVXpkcDBLQXlVZUdCZE1Lb2dxdllCTUxYbXdobUNqcG1aZWtl?=
+ =?utf-8?B?Nzg0d2NIZnJZY2xJUE9LRm15NHV1SUtIZXZPTm8rOGx5UFR6ZVY2UnVHaEta?=
+ =?utf-8?B?dkRidnJNbEZvUWxLNlVLSDloVEY0WjRsT255WkZaVHZyT2U5bXlEWTV3WFps?=
+ =?utf-8?B?dm9LdCtOck1QM3VGb1RQMVB4TDRWU09rSEdabVlsVlhkellLRUVNc05jWWFW?=
+ =?utf-8?B?RnFyanpCdjhhVnBtcUxNSGZibUlvVStMazdlK2wrTHFpNWhiNVIxaW11aUFx?=
+ =?utf-8?B?RkZNMGRLSUowTDg0ekpXWHlYamJtNjgwVjZnd2hZSWhxazloY29vcVpYRlFl?=
+ =?utf-8?B?czFJY2szdnRuYlo3dWYyOVZodi9IWEtpU1hSbDBuK3g0WmxKY29JVGlySFE1?=
+ =?utf-8?B?TzcvV29UZkp0djE5c2NONmJQZHFieEkrT0MrMjJ0WXNXbWVwM1FHZm1INkRB?=
+ =?utf-8?B?dkJsWnY0eU5paU1iTDRESFpPb1dKK0VMUTlyYjViTGVaWkI3ZE43TWozbzJx?=
+ =?utf-8?B?QTIzVjYwaVR1YlFVQlZ1ZzYrOGpKR2QzM2FTMGw5TDhVQ2pNQzVXZVVLQ01X?=
+ =?utf-8?B?cWlYRGtYTkw1SWg2OXFjcnVZOHRPUHgvbHBaajZpeC9HOEZPZGhsNVFIeEpj?=
+ =?utf-8?B?d3BJdkVYTzB3bzY3SERHZXRKUk10WlcvVWJWM20wQUYwajByejVUNFE2SXNL?=
+ =?utf-8?B?bVgzSnp2YnNhZVp0T1VkVTZWVUU0MjRnWEJCRmU0TFNBekp0ZXdDek1lYU9a?=
+ =?utf-8?B?SXV1eXY4WFJaSXcxZnZOL2RYRXZtUFoxZmFKcDVOUWk3YzZ3RmpmV01XMUxJ?=
+ =?utf-8?B?T3JRVkJTdU8yTWpTbFZ5UHVjc1pNTm9QeTMzWWhCdmlNYjFxRWZMcTNDUXh0?=
+ =?utf-8?B?dkRMeU11YXZ5cmpQUFB1dnV6bnZTeWE3QStjV1JLd3hnMnhmeWE0cUVodzFh?=
+ =?utf-8?B?OEVKV3k4eE9jUlpkMnNHOHdhcWlwVlh0a2pXUnM5dzFxRGxoaXVDOWt4cjJB?=
+ =?utf-8?B?VFhDaHRkTE1hL2RhQlR4bE9ldks5dWRVd0RSeFRRSWFHSjZoVC9USWFFV2ZW?=
+ =?utf-8?B?dVhTK2NJMXFMSWJySE5McCtCWUMraTlJN0UvVVEvOXM0Zkp5dndNUTBTeTI5?=
+ =?utf-8?B?bEdKeFk1VitCRGFpYzU3c3p2aDlqbDRPa3NWYXhUWFZlUHdwMndiNUNqY3ZE?=
+ =?utf-8?B?aFVLVnNlSFpXQ3ZYMlJwS1kyMGI1YWxnT3M2YzVGQWNla2RJUmR0bXNzNlRp?=
+ =?utf-8?B?U3h5MlRwZ0krNEpCMnc4b3c3OXFSdjFQM3lYZTJuL3owcnpIT1F0YkJBc01W?=
+ =?utf-8?B?SDJqUTlZWThJbG1lWkhPTXJZMGV0Rm42akNPRDlFTDZ0cEUyeHk4d05DT3la?=
+ =?utf-8?B?eUgwYXZ2b0tiZlRVRzhPdGFGV3JVQmwyMnhKZzlHc2VPZ2FyMG02bjhnckdO?=
+ =?utf-8?B?K2h5UGZ2THgvdldFRUpZNXBiZmVaOEY0dktDNWJsOW1wR2xjQ29XaitFN1p4?=
+ =?utf-8?B?OCtJUkpXakpvNEx4ejR6U3dSekwrSktmc29SRVZscy8vRjhUU2xlRHVUQ1pk?=
+ =?utf-8?Q?olyhzcnYWi1JinE4=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 760d8e6e-9e56-4e4a-cee5-08df504adb2d
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB021426.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:04:14.6291
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LwG/rFCtFdt6FCkBs3AXWPFY+vUIGDCIjhidpmy5I8/U8cf6J+q5DRr4Lh6U6NhO596PbtXEya7lgEJ8udy0p4qbIBtTcjN8XXXu8TN9Luw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8565
 
-Hi Pragnesh,
+On 11/13/2026 3:27 PM, Ghennadi Procopciuc via B4 Relay wrote:
+> Hi all,
+> 
+> At probe, the SCMI clock protocol and clk-scmi discover and register
+> every clock the platform reports, whether or not a Linux consumer
+> references it. On platforms that report hundreds of clocks, this can
+> add tens of milliseconds or more to every boot.
+> 
+> This is sent as RFC to get feedback on the direction before a final
+> version. The questions are listed at the end.
+> 
+> The problem
+> ===========
+> 
+> For each clock, probe sends a fixed number of messages:
+> 
+>   - CLOCK_ATTRIBUTES, in scmi_clock_protocol_init()
+>   - CLOCK_GET_PERMISSIONS, if the platform supports it
+>   - CLOCK_DESCRIBE_RATES, at least once even with the bounded iterators
+>   - CLOCK_POSSIBLE_PARENTS_GET and CLOCK_NAME_GET, when applicable
+>   - CLOCK_RATE_GET, from __clk_core_init() at registration
+> 
+> The total cost is about N_clocks x messages_per_clock x message_latency.
+> It grows with the number of clocks the platform reports, not with the
+> number of clocks Linux uses. Three properties make it worth addressing:
+> 
+> 1. It is paid on every boot. The result does not change between boots
+>    with the same firmware, but nothing is cached. Every cold boot, warm
+>    reboot or kexec pays it again, and so does every VM that has its own
+>    SCMI clock provider.
+> 
+> 2. It is on the critical path. scmi_clocks_probe() runs synchronously
+>    and registers the provider only at the end. Every consumer of an SCMI
+>    clock waits for the whole set to be discovered, and through fw_devlink
+>    so do the devices that depend on those consumers. A storage controller
+>    that needs one clock to mount the root filesystem waits for hundreds.
+> 
+> 3. Most of the work is for clocks Linux has no use for. SoCs that run
+>    several agents or partitions on one SCMI server often report the full
+>    clock space to every agent. An agent may have only a dozen clocks
+>    referenced in its device tree, and may not even be allowed to control
+>    the others, but it still discovers and registers all of them.
+> 
+> clk_disable_unused() adds to this. It walks every registered clock and,
+> for clocks with an is_prepared op, sends CLOCK_CONFIG_GET for each one,
+> including clocks Linux can never disable.
 
-A data point from a Microsoft Surface Laptop 7 15" (X1E-80-100, 64 GB),
-on a 7.3.6 kernel that carries this series (SCMI_QCOM_MEMLAT_DEVFREQ=y)
-with the stock x1e80100-microsoft-romulus15 device tree.
+Hi Sudeep, Cristian, Stephen, Brian,
 
-Without the protocol@80 node under /firmware/scmi the memlat devices do
-not exist and memory bandwidth is capped near 50 GB/s. Adding only
+Gentle ping on this RFC.
 
-	protocol@80 {
-		reg = <0x80>;
-	};
+Before I invest more time in a v2, I'd like to agree on the direction:
 
-gives (STREAM-style test, 3 x 2 GiB arrays, huge pages, GB/s):
+1. Is it acceptable to discover and register only the SCMI clocks
+referenced in the device tree, instead of every clock the platform reports?
+2. If yes, should this stay in SCMI, or would you prefer a generic
+mechanism in the clock framework that other firmware-backed providers
+could use?
 
-	threads   read, without   read, with   triad, without   triad, with
-	   4          50.5          107.4          41.0            68.8
-	   6          48.6          116.5          39.4            72.2
-	  12          48.4          112.5          39.1            69.7
-
-One observation that may be useful: without memlat the DDR clock is not
-the limit. icc-bwmon already votes the top step under load, and pinning
-the DDR through the qcom_aoss debugfs file shows read bandwidth of 17.3,
-25.7, 32.3 and 50.4 GB/s at 768, 1555, 2092 and 4224 MHz, the last equal
-to the unpinned result. With memlat the "ddr" devfreq device reads
-4224 MHz in both cases, while "llcc" goes from 466 to 1066 MHz and
-"ddr-qos" from 1 to 100 under load. So on this board the missing part is
-LLCC and/or DDR_QOS scaling.
-
-Others have reported, in the Omarchy tracker (omacom/omarchy issue
-18254), a reset under GPU load and a black screen on a warm reboot into a
-kernel without the node (GMU HFI_H2F_MSG_GX_BW_PERF_VOTE timeouts) on a
-Yoga Slim 7x. I have not seen either yet and am now running the node
-daily.
-
-Is the node expected to go into the x1e80100 board files with this
-series, and is the warm-reboot behaviour known?
-
-Assisted-by: Claude Fable 5.2
+Sashiko flagged two issues (the -EINVAL lookup being turned into -ENOENT
+by clk_get(), and a refcount underflow on the notifier path). Both are
+valid and will be fixed in the next version, whichever direction we take.
 
 Thanks,
-Felipe
+Ghennadi
