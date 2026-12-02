@@ -1,80 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209035;
-	b=OBWMKqvwqKX8Fhxm9fREzmQQTbsGL/X4EdV8Uop8PVC5y3jsOKiDmYI1pNYLKJcA1Lg8
-	 gA+TMso1Qbp+5m2jShWXvm0uF3mqpkrbcsqCPc3tQc6DWCCXC2bqgD+dS7wElj5Su4yca
-	 iETQG4vLdvFIhpFCau+NDnu8hIZTWbNhHpK0c/gVV8JUG20wsGVB8SXRsdipv9Z1oKnOz
-	 16iRThP1DDRAuMFgwxPNCyQyKGxH3wrrcO8wOuzPxVYVun6SNcwnrmcOBs613mImligDo
-	 9RUW1QxrvQQUBj/xXj4rRK/QPaUh3ESrgoQX5HOi3TPMYF66F5UPXqMdBfwHvQibarQ==
+	t=1796209131;
+	b=rRpGVMyPAirwLlNjNG4QgaAccG9maGZ5ebNKaqzCXXqS06u0kV0r7T5P7Y+zNy7JAgpl
+	 J+y04evUz4fceRiQ7FnDMUmbrkLOovDtnFvedQ/T8/7l9a7i92ASwYf913Dts+wTRjIWU
+	 aLKL3aIVfeGz5Nvnz89QXM09tTPNJXY/pVWAbd3ZxibDxz+cINxDyz22aP6HUgiR2z9YR
+	 W1iJaGmI/x5D9XpIfjT0R4kB0TmIvqpbVgPuQ2T8vTG+yzixIsZACPuyL5F5EDZekM8s2
+	 cVxJFG9WmDIC/i2jWU6mHekBMj9bN5LySpIcfG2RsTCFnR02/itI+OzM+URLaiEs7zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209131;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=lyYe8aFOTOQyE0d4ImvWz1u+bibDwqlzmbExnmCIPKs=;
-	b=VPCzdBVu+/bI9vX0MpnWZ85ifPplS5CWc53Sd3ri5UQ09iCsq8T1pakBTwNM1p2tFa+H
-	 ERsadzIhO662adaQtPKI9mfVCJEcXWGGMheRra3m77qKnRZGtCOg2IwHw+ajfYqiX1dHD
-	 U2WMYr9u0E32HvBYTx6Vb/D++dWDGX9zM0wxg6Dlp4EzV7LTL9wBhH7JojXwJdzBPkTet
-	 GRrgjX6gOoYnDC7dh9SRU0tLD+HxpL1CE2wLNiZ/rGrIm64GEBkEt+BT6mRVI9OMlclvt
-	 NoY+wplO6mHdktvHX7TOyZPRXd8aN+44HD0EHlKuSqcPwEEIuhyfA8h38xJF7ls2yxw==
+	bh=dKgppn0U8WgkUU3x9RtM2ogIk/hfHRFl2bwUni+NMm0=;
+	b=S2cH4P/5hdKgknpIeILR8TGxUhPym/6oCCUNw60xP9G8CzTv0CNM2e85SIAEswtASrA1
+	 oCH7QL1ErMr7NiqpDHSKtKq4LqEEZ4hbFD0agDATaG39iZhkZBugH0/9thJeRHZESI+l1
+	 OrIJ01Vcs9llc7rpPqfdhiZ35L/trE/0SxqqiaaW4jdigT3+HvJIyn2nMHwlbk+g9xFJc
+	 2a0vg/DTHWZwMdbhkNzCMwAkBBmiia9zItExqm2AgBcY96cCbQBJoO5cIz/vlYRBaLqHS
+	 qWH/CS9crMYEgSb1xHAWkx/yb1D09xappXhV4JC18UT8miFrCKYBUyCmikBNMg2Q1Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CHI8f1qt;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=HDcOdNVi;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698E7606A327
-	for <arm-scmi@vger.kernel.org>; Wed,  2 Dec 2026 10:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 698E7606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB75606A322
+	for <arm-scmi@vger.kernel.org>; Wed,  2 Dec 2026 10:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DB75606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CHI8f1qt
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=HDcOdNVi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=lyYe
-	8aFOTOQyE0d4ImvWz1u+bibDwqlzmbExnmCIPKs=; b=CHI8f1qtihevXj5MEsAW
-	jWYZ1vzN+GyWnuu1821qWgjkPwnusim2Tt04kKFRx667P1otXQvsXiEFyyi6sHWV
-	UGLe8RkpAzy3HjGvMZYpuOzFB45rWTLx8vk/IaoRTvB7pzDGYjo6ZK0a2XVwXAwO
-	9Wf+jQeYpD4J/EoDja1w9DVmAthqCRoEkk8a3Zpiee/DzFu7ABN7/JlW7oPAmjoi
-	sjsjEqAuKDy8m22jOwd0RE1OTiUl3wuy0YDTh70bt66EbXxDHrKW8B0kicFJpcQG
-	7QXIAe+hgJ0nun0T/GFeVqk/YW5+7184bSU7w2kGuIB9T7r5n8aBh2Jb+5Cf2L1/
-	Dg==
-Received: (qmail 716028 invoked from network); 2 Dec 2026 11:57:09 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:57:09 +0100
-X-UD-Smtp-Session: l3s3148p1@AGokgaRhCrAujnvT
-Date: Wed, 2 Dec 2026 11:57:09 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=dKgp
+	pn0U8WgkUU3x9RtM2ogIk/hfHRFl2bwUni+NMm0=; b=HDcOdNViSj1wNjb0KK+H
+	iol/eqIcRpNRn81ZPidkuDLJ2w4xnbWnfvOXTOu5QvjdeeX+zoiWyNOp0T2H4i4p
+	nGYyXBOForDBKXRV/83RDZEF2S23Vjvr/1dvkGI7CAol3agP98Mz91mF3AemGwDy
+	5b6M3NWxhdmjTW+OM//B7tYKYE72e0GXRp8Q5WEam4mcRVvv1tqPDQmAnXsOT5QX
+	IrQh90pDIf3sy9s9vF3Qw5I2JkqQn+G1KeUh0q/Ze3ZSHZUzAeTJh5jSqyvfBsj6
+	Ecf/CCJSBZ4RPO+jy/FD7PfbFbcFIulQs7CcfjoZHaAx6HkrZnq/xYlh0mn3fEhV
+	iA==
+Received: (qmail 716919 invoked from network); 2 Dec 2026 11:58:48 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:58:48 +0100
+X-UD-Smtp-Session: l3s3148p1@mEkFh6RhMLcujnvT
+Date: Wed, 2 Dec 2026 11:58:48 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Geert Uytterhoeven <geert@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
 	"Rafael J . Wysocki" <rafael@kernel.org>,
 	Marek Vasut <marek.vasut+renesas@mailbox.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
 	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
 	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH v7 13/14] pmdomain: renesas: r8a78000: Add SCMI remapping
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	Cristian Marussi <cristian.marussi@arm.com>
+Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping
  support
-Message-ID: <aw_5hSNi7koCuann@ninjato>
+Message-ID: <aw_55_fD-XbwhzjA@ninjato>
 References: <cover.1796043912.git.geert+renesas@glider.be>
- <080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be>
+ <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -86,42 +87,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be>
+In-Reply-To: <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
 
-On Mon, Nov 30, 2026 at 02:12:44PM +0100, Geert Uytterhoeven wrote:
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> 
-> Extend the Module Controller driver for R-Car X5H with SCMI support, to
-> remap hardware power domain, module, and reset IDs to abstractions
-> (power domains, clocks, and resets) offered by the SCMI firmware when
-> running on a system with SCMI, and SCMI support is enabled.  Take into
-> account some peculiarities of the current SCMI firmware implementations,
-> like missing handling of gateable functional clock parents.
-> Support for power domains, and module clocks and resets used by serial,
-> I2C, and SPI devices is included.
-> 
-> Note that SCMI clocks representing hardware modules expose access to
-> Module Standby control: they are fake clocks, with a zero clock rate,
-> that can just be enabled and disabled.  Hence they are controlled from
-> the clock domain's start/stop callbacks, together with gateable
-> functional clock parents.
-> 
-> This lets us avoid putting SCMI IDs in DT, and allows us to use the same
-> hardware description in SoC DTS for systems with and without SCMI
-> firmware.
-> 
-> For now, it is assumed SCMI power domain, clock, and reset IDs are
-> stable, and match SCP FW SDKv4.31.0 and later.
-> 
-> Suggested-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-I haven't reviewed everything in detail but I use it for weeks now while
-enabling IP cores on that SoC. It follows the same pattern we use for
-handling the clocks and that I reviewed in more detail and the pattern
-works well for us. I discussed some parts of this patch with Geert while
-using it, so to sum it up:
+> > Dependencies and merge strategy:
+> >   - A targets the renesas-clk tree,
+> >   - C depends on B, so both target the pmdomain tree,
+> >   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to be
+> >     postponed.
+> 
+> Are you happy to take patches 6-13 through the pmdomain tree?
+> Thanks a lot!
 
-Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Agreed, these patches are good-to-go from my side as well!
 
