@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203775;
-	b=P2ffajTN92h7H8tWNOeuZBpqhvynkof3mvz2JSLKsKUtLuGIm3H2oetQ9IzOnce/bFEc
-	 ueGj6kmWsRrQHoHqsYtn0J2Hw8faf9y/sQhB6nsnkRw75BY2S8hutkV1BapnCCv/PO11B
-	 B5lr0r3/18LLqNRAysIYEm757JlBrIPycKsCGgknretDGxkaO6NZSAawdnxTYtNIqPbRq
-	 BxItsAkh2CuBL6CK8nok+guAPdnBNnxylak363bSI+nmJcG2JFRkGg/Emmr7VBl1g0n3O
-	 guTk5nGOfS219nytik+4vJa4Hp7HqoyMdJchbMUMs+E4QP5OcZpNEf+Dx/Yr6VhePOw==
+	t=1796203824;
+	b=SR//8J/OdXd+skDqdjN05OxqDnR3oEv8t1oM4AqRcF6OBMfKZ7Eo1FZ7N5fPMa7q+rrP
+	 juxKsExN6fboLR+fb1drAbKhjZvuqRJgesQzHbhO4yYyf3Ci0VNR/GCMORsiUUfcafLCu
+	 inavngsXzTff0h7AlJgOUOxqiX1TT01RrFIqb+qSHlOnhE+EHaDk4TGdti6w2dB6HntqM
+	 d56AT42gL3c75VAKIQHR3fogARRGx//FMoSKNd6Nh/t6CVpPF5N81rlhQ3WETJfGCU+lH
+	 ij7Z782iDUtwxfhwxYT+OJRQBoZjNfnW5cuySSJcUxcVEckRLoJNmnrZvdsRpI0Rhaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203824;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=zvKSSfbP9atklR2eS/1VzkdDswJWLF9cr+GV1R8HFwM=;
-	b=f1d4Dl43HkwooveZnodWDy9auAyfUqziX11JyI076Y++pZbWg2eg77R+G5O9TwY3bVxJ
-	 EcyintH10qp5JygkdKYQmiyITLBJn+IgL23yKvPxRz+jdb6eX5FMpikDtNyqo2BslYjIU
-	 wVxand7q+4aOFQaqyY93hi+cdwhc+zuOQph7r6VESbPNg0QEYnp8LaK3opk5xm2rAsG0U
-	 ulwAgSwEolu/vrd6cYHG+wXG9ABd6IdF8tP0IrfUdIdbobxLC/Vq51EIpO2RlOcpsZi/9
-	 FuvlEXRFindpTNMfygYXHieDrnS49fnxXhStAEXWQ4QJIZDMip0V/FAIGrIDAx22tjg==
+	bh=+sCkMMhiNwl9aG9d1Q0xQ0W3EDH2CRDE+LwI/EWhwkI=;
+	b=mWizC46wzWsdarwZ30RkcZlnwOMm44pr62s0gWwBmItTZMr3N8Q4sDBvHyK2bzuo+fk5
+	 zT3ei75anowIBSmxUzYtMh+VX2JqXVpT/wny7Pr6O2fYzHpVbm+gZit2MQEVmjQYskTSq
+	 kbX4XcnK53bLYEZYIRAa+FJ+jN6YrQF4SUsr/pxl5Wovkh2hNvQ7sTwoJ5p/KS7XFgWVT
+	 0ZvlUCQ8aOQD6tL5D6i+VdH4tuUojTeTUCyd0/lJuCQy3RtRqC90tVZ096mKmrnea+X2X
+	 8T9dCUNlIor/wkr8g7tP5KONzw5WymQdKJdnsRdA+BarYuM5T5AY8Z6r9Cpzsj6Q2Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=F+SztBFR;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=X9mhWpTi;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E918F606A322
-	for <arm-scmi@vger.kernel.org>; Wed,  2 Dec 2026 09:29:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E918F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3395B606A325
+	for <arm-scmi@vger.kernel.org>; Wed,  2 Dec 2026 09:30:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3395B606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=F+SztBFR
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=X9mhWpTi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=zvKS
-	SfbP9atklR2eS/1VzkdDswJWLF9cr+GV1R8HFwM=; b=F+SztBFRglSciZIoJJju
-	QsMffQ0qZzrPGIndCOfpvG6Tvhk5kSrHFtK0r76m1hXXdGLZjkLZ5MMqcTT0CtzL
-	cE7ellJgXqnFq4LE3WMXYkqUQslmyq1Erz/jwjas20W1Ks6AJMZH7ZvgV+Opha4L
-	7iEGfISxTvDPs5dsLSEDzS/ntqbLCKZbYZ3jS0IjiU2Ti9kRY75O8+G6oCUywgPR
-	26mwKG/HbupGCsHtc1HDFiaj2eY3W8Dgk+Cb49snp/jmCkDMNYrtx8Nwvl7Adwsq
-	Gu3F1I8wVwQs9i/5/yfjc+F1IDmb2IzMFsDRPgKggDi6bk6eIszPQN/QzIXGDRi3
-	xw==
-Received: (qmail 679702 invoked from network); 2 Dec 2026 10:29:31 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 10:29:31 +0100
-X-UD-Smtp-Session: l3s3148p1@jii0R6NhaqUujnvT
-Date: Wed, 2 Dec 2026 10:29:30 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=+sCk
+	MMhiNwl9aG9d1Q0xQ0W3EDH2CRDE+LwI/EWhwkI=; b=X9mhWpTiNag2h2O0XKZT
+	44jxDawboY4taX2Wu0LLlOIdOAlwd4fISr/VdnQmljtAJRAYDfkw62Z/GwldAEeA
+	XWJgB1I9lmMZTDcIuv9INM4mZcyo8VkHqYzA0pPcRFLBs2QDEL+yAicgNRo4JHxe
+	GrDT03zrqOsHdeV2byOoUcZf4cM5lTPXyaiuIBSipAvhpEbGadTN4psLYR1dhbUN
+	gtOi4WIAaOVHfBb6+ZCZHuJwAmLJ1YKRFFOzNKkKm8T/W3BOwzBhiuAkcPh2lIuy
+	He5SNaeWEs/UbN5/bBR0K7Rs5xC/oVgYkXVdH/wUuwv1VPgZwXwmle1VdGmqzA8h
+	ZQ==
+Received: (qmail 680251 invoked from network); 2 Dec 2026 10:30:19 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 10:30:19 +0100
+X-UD-Smtp-Session: l3s3148p1@jN2YSqNh4IIujnvT
+Date: Wed, 2 Dec 2026 10:30:18 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 To: Geert Uytterhoeven <geert@kernel.org>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -69,13 +69,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
 	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
 	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Subject: Re: [PATCH v7 02/14] clk: renesas: r8a78000: Replace sentinel by
- explicit ID map size
-Message-ID: <aw_k-pg6aN_IsjSw@ninjato>
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: Re: [PATCH v7 03/14] clk: renesas: r8a78000: Shrink IDs to 16 bits
+Message-ID: <aw_lKgQ64l0hpCae@ninjato>
 References: <cover.1796043912.git.geert+renesas@glider.be>
- <1949584a3244023110420b107aca495387b99e8f.1796043912.git.geert+renesas@glider.be>
+ <14c4d0f33c38d00ba567a5aa6e0ce8292e1af42b.1796043912.git.geert+renesas@glider.be>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -87,27 +85,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1949584a3244023110420b107aca495387b99e8f.1796043912.git.geert+renesas@glider.be>
+In-Reply-To: <14c4d0f33c38d00ba567a5aa6e0ce8292e1af42b.1796043912.git.geert+renesas@glider.be>
 
-On Mon, Nov 30, 2026 at 02:12:33PM +0100, Geert Uytterhoeven wrote:
+On Mon, Nov 30, 2026 at 02:12:34PM +0100, Geert Uytterhoeven wrote:
 > From: Geert Uytterhoeven <geert+renesas@glider.be>
 > 
-> The use of a sentinel in the clock ID mapping array will become
-> cumbersome when the need arises to find out the actual number of
-> elements in the array.  Rework the mapping data structure to fix this,
-> also improving naming.  Add a CLK_ID_MAP() initialization macro for
-> brevity.
+> Reduce table size by shrinking DT and fixed-rate clock IDs from 32 to 16
+> bits, which is still plenty.
+
+Fingers crossed ;) (Yes, we can change back anytime)
+
 > 
-> While at it, drop the check for "!map" in clk_id_map_find(), as that
-> pointer can never be NULL.
-> 
-> Suggested-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 > Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 > Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 > Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-
-Agreed, using the proper size of the array simplifies understanding and
-the naming is really better. Good one!
 
 Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
