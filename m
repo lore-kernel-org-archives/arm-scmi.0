@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206132;
-	b=dxHTBZjJrJ9jHgIQr2ed7G8W/vRZ6r8MCIOODzqtYOTA4Utwsnat99AXGNpZ6yR8siEP
-	 L8vyxOgLdxoiJSOa7kJ9sxrLI4YZYBQ5keIeIk7iRoFV6xEoIrMAbpwskLQ6TUmWFjs4z
-	 VF7Bs7S6OPphtUkSDFXlltH87QH8RbYriSRh7hxuljLdVrEGrtuKYzw+vIhmJ4maVhpqq
-	 iqn1yc46x+5fyHt3m6Y07KXB6PSX0VPMPTeCWHXbA+x31FWo/x4jWy+lvSnD5RfR1R4/x
-	 i10/NTyMpdHRJBHInUZmKEjfLJZQ2on46/84Efhn3I6Zu329E2x5XqSkWrR8pNfMAHg==
+	t=1796206286;
+	b=kBJu1+nflPi7nzGsFNfZp/JDHx6kqk+aVygj9GYWlWtYLEI1lr7alkBoE4inptaSSn8s
+	 otImRlnT+715CLlfj6e/zTck4AU01v0QvvE0e/4ZhzR8wlLfXO9IlQneJ54dSVxP/nX6r
+	 JAqG7MY59HyhVQDsd9R8L5gkGiAJZFlJj8MXdRiokARxF2CCjMGdYCxVggGDBlbeZJ5l/
+	 vCPd80FmzdcXPRSOhw3Joz9en3EmyR7rIYeq2ySWFKGGc/9KysG+yMATVcQscVaeM7YQL
+	 yuYI5Yfpbem19pKuZBWlO9mLjSwi9oQwrNTcYRm1pKHQy6UR/nEnY9PdZqc58S/KYTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206286;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=2VFdweTKW/wfRsuxuLfGcqhbIDaCVNr+VXl3bYUYHfQ=;
-	b=HXzAuHDQje4pEpmW0P8pKBBoDTqXOcCT1VwCxcjOZnJRpW4HjPqAL+P767ziKXg/2OeC
-	 WPVTqVttdk++Y7s8y9QAXpyVBMk5G/Kqzi2PCUgOsGHRHVZtb8w1w9NVpBCz4ymr3zUmx
-	 iPsxEuAhqsmlApVE6EsAIe/v+xFpJSYeqp94+JyTldl6jMWPnWkZt398gC7ET0ZDAjaaN
-	 fJHb3amHUZaBd7ckeh+HP0paoJY+NaA9OXNLn/1OsCI6ROGD0IJ2pcoXIPFq/RZiHErtZ
-	 g+OkgOeCteS/nrDjtqnGxztef5mMp2+keFZwUEbtGgQbd8j/jfpp1PNzTkjmYB+noUQ==
+	bh=7JXEhvl9EOWS/DF9Imajvjk/5B9Oh/YsJkJEHEbKkrU=;
+	b=MrhzkCj8VupaYNqzS1/N3BDKJUY6oNYgByFtZ67Ao+5UgIAOK6xhRBrk1h1EARYgP98o
+	 R5ylYS9vkmKY+gtNyOA05YQEvso7Zll4kFDr4iK1s1pxkpv66MnZHf3vPHxAZQAzjXy8X
+	 ybIlpHe6nhfXAyGof5iltemfo0n8DwJ9+UyhyDaw/V2XN3fh4QzWeRr8mTtu0sl7ySOXP
+	 eyckw/8LeKM2I+aRSPJ6p6AvHckCsLOIF1tJ7RL5lnWceHRwQUqJ379W2AYgL1OdLCtuy
+	 Xaym7t1nI28uVlY9Tq2cY1n14BOwUQuGnJOD+LBc+c+7/TUT2BC7qOvaTxeYOOE/HyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="azSLxqU/";
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=EX+KpBp1;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 690DA60A261E
-	for <arm-scmi@vger.kernel.org>; Wed,  2 Dec 2026 10:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 690DA60A261E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5DD7606A323
+	for <arm-scmi@vger.kernel.org>; Wed,  2 Dec 2026 10:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5DD7606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=azSLxqU/
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=EX+KpBp1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=2VFd
-	weTKW/wfRsuxuLfGcqhbIDaCVNr+VXl3bYUYHfQ=; b=azSLxqU/6EHQMaKnVUyU
-	bhNkJRhykqhAzD1uj8a7MccQlagc3R8wytSvJIPtuJM3c7k6OH/1RMx+FCZTocPZ
-	RbtRRea4NlG+V7CswzzaQIz2qGKmrTm4sIP5/kKUc9PjUMOwfP+Z9jxktivxJBIj
-	dAY+9cpb+pIQxqVHxN9/6NJu5PwAEds3J/aP1tiy2wYLx8mdAn06XiqVxm/7COOX
-	8k/kI6FQtvVmDT8wmCSfsaZqhXZQZg4kGV6GWVsRj2c1z6qcySRfwXwn3CXkrG8T
-	l8JSUuPqRSDhLWqeskBOU3qBwvSjSdYDbO/ZKLmmiegPsXntVS9UAXFgU566aiGZ
-	7g==
-Received: (qmail 697365 invoked from network); 2 Dec 2026 11:08:46 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:08:46 +0100
-X-UD-Smtp-Session: l3s3148p1@jsga1KNh7NMujnvT
-Date: Wed, 2 Dec 2026 11:08:46 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=7JXE
+	hvl9EOWS/DF9Imajvjk/5B9Oh/YsJkJEHEbKkrU=; b=EX+KpBp1yPfX99KXc7hj
+	HCG4OPUhr6MWTp7PQqLGyJBOCbKMBn+YJYmRw207STiJUU7984eozxeiQPKqNGv2
+	m/kO9ShZ8Fb2hGuW76hTljsuAwbWao7N8cHYcJcr2lxuX2e8GLulE/BwlPE+CWsJ
+	V5fb6keCKSX6SgjKfDFKMwlOBevcA06Y8QQjFoLGJqm7rRXRyoyz/ISM5d7AfvJL
+	SDxBwPrbAUUpvLXs4Q2xui5g1W2hxOEfSLzx6BF7O9AU82jU1dcneymX5teQGCJS
+	Cphj2zkPENSULRF2zekAdKuX9db436fPrSRfuZe6yITxKlUi6VhBfsGUi5nHErfV
+	cA==
+Received: (qmail 698483 invoked from network); 2 Dec 2026 11:11:21 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:11:21 +0100
+X-UD-Smtp-Session: l3s3148p1@OXBX3aNhAoMujnvT
+Date: Wed, 2 Dec 2026 11:11:21 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 To: Geert Uytterhoeven <geert+renesas@glider.be>
 Cc: Geert Uytterhoeven <geert@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -70,12 +70,13 @@ Cc: Geert Uytterhoeven <geert@kernel.org>, Rob Herring <robh@kernel.org>,
 	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
 	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
 	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v7 04/14] clk: renesas: r8a78000: Add clk_hw to clk_map
-Message-ID: <aw_uLmb9pTZXpEY8@ninjato>
+Subject: Re: [PATCH v7 05/14] clk: renesas: r8a78000: Add SCMI remapping
+ support
+Message-ID: <aw_uyZ-BqLPI9QWO@ninjato>
 References: <cover.1796043912.git.geert+renesas@glider.be>
- <2662280c1da8bef86018c4ea2663ddf5b14f1639.1796043912.git.geert+renesas@glider.be>
- <aw_nCRWgQnS4_RDX@ninjato>
- <1a408154-72f5-4b1c-b0b9-fbe1ae618e1f@app.fastmail.com>
+ <59fef401875be3fa436de1e46d51d4a7c93b73c1.1796043912.git.geert+renesas@glider.be>
+ <aw_o942HNn1zoBHp@ninjato>
+ <05d0d641-a65c-4cc9-b126-12255f61d196@app.fastmail.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -87,12 +88,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1a408154-72f5-4b1c-b0b9-fbe1ae618e1f@app.fastmail.com>
+In-Reply-To: <05d0d641-a65c-4cc9-b126-12255f61d196@app.fastmail.com>
 
 
-> Do we really need r8a78000_cpg_-prefixex (yes, including _cpg to be
-> consisten) for each and every local symbol?
+> >> +#define MAP_FIXED(id, rate) { id, FIXED_CLK(rate) }
+> >> +	MAP_FIXED(R8A78000_CPG_SGASYNCD4_PERW_BUS,	266M),
+> >> +	MAP_FIXED(R8A78000_CPG_SGASYNCD8_PERW_BUS,	133M),
+> >> +	MAP_FIXED(R8A78000_CPG_SGASYNCD16_PERW_BUS,	66M),
+> >> +#undef MAP_FIXED
+> >
+> > Why the undef? Couldn't we find a better name and keep the macro?
+> 
+> To prevent using it below.  I wanted to have a clear separation
+> between default/fallback clocks that are always fixed rate clocks,
+> and the tables for use with SCMI, which can contain both firmware
+> IDs and fixed clock IDs.
 
-I would probably do it. But it is your driver, so you decide where the
-boundary is. Just wanted to mention it.
+I see. What about a comment above the macro then saying it is only to be
+used for default clocks?
 
