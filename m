@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295876;
-	b=J4SGMzjDxIfU9rE8kDZxt3sbOf1DNaV5Jjgo23GgPMfzOFXyQ8OaY6YGMFEIGUM+4sHC
-	 GkS7wuJ7VGHwArNCjlTDoZ0kWLY60bphcgoRwgzlxxzXClKdzzdbWDcXrcr5cbzTqi710
-	 79Dd411PvLVK3vUO7+gMiXSsEWgJVLjLyN5tD1TTryKweGLmBafZCbOegMWqiLfWYR8dk
-	 vhV1jkGlm1f9wjs0uu2qCyvovcihp01CWwcIOZP60SbLdfeRbrcyjS/CyDJuq8zTt7zU9
-	 HtKBI7O/Nm09eBaK8OltEIZJFcp0T7ehVoy71fn7W5pcUnahhVW0Qz4EVTNao/UuIqQ==
+	t=1796316776;
+	b=Wo1y+UutpaX30jbfB0pVGicAZkodCUbs9bQ/WCvo2V27YPXGRa5esMeGwr8PwMlR6Mmb
+	 Xze1Guv3XRFVEwBmREp1NFLutD+h84lK5QEE+UNo32mtpZreqFTj3zmLkDE4vlA9bcW5f
+	 e1fHoAwUFOCxhQsCtxb4LjWfj71IxlxrYfL8d+StZfcbBwblphwV5u58Lp8od06dfpVG5
+	 6+d3kYtW9NfB7lDChkfi5+bGVf0VOhFlGWEeLpRGJtjkQpaZWaIGNd2PLmVFvJPko0iZ0
+	 dcVukS9+NFu3BvfH0AYWLiIyapCBIg2a814+hIPC2Vc0vrnHt1jeLpocwaIEkGsaR7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295876;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2rjFM9OF7wYPlFmxyEusUgFcfDF+gE2jIz04lLyTkhs=;
-	b=kKDDqrAP+sRZuK97SYVbq83NSJb/Dzty1g2bURW2p5MCpKRKHxDS/dQ/2xRHIP+7rVs7
-	 311bAl+t6jGP7pRIg4yYTZUO9863w0nLm+WkaR2xVv5QziDOyq/ep5N5g/9VKp0uP07HE
-	 NwsHWU2U1CjAHRPMXKwVR8JoG6zT6ysWRaIt/ce4JhysW6oEsxVPDKEO+phe/h+eRH+5N
-	 tadlkJZVjZI9yC6knKXlCiqWSc0MmbOk63QB7VaItZuO7Kjds90caeZ7nEQwvSjaWUpRL
-	 WIKD6qzvigwwaj2Ilvxur+6X0M8VLzABbzcX2RFOwp4hLDzUE5JkPZjbm7eml1avSIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316776;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=;
+	b=v0zlkubEs89yQ3fpLX8N0syA3XAci6GSjn33WyDVWpHVLdjw5xCvNMWT8nzzhvM1BN5g
+	 fjkdeoNPsnH2qAxKSsV3HJSGUWHmXfu98HqwgKqGoDSxRkyOQPnytBjC6rRVcnCnd5eBp
+	 8ioN05Il7x0rbJphmhrjmMSigerW6uUU6lWcgSFvQwFjmmYZ9fYN8G3rl+tomRI4IDukT
+	 Cj9fWVbrYlUhgF8Kl2ibXP8P4By5DwlmNl3gn0w01iaVncHcmknD12F1xhjTjeCGcdm8S
+	 t9+uYntKesaoyaXE8dGXjBRtlXtpZk2gtOR1Fv6CnXof3MFUCrtD/d9y4PlGsiWRSyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckcJgSba;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EnLSCWQS;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vXlonQ8g;
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FA8606A322
-	for <arm-scmi@vger.kernel.org>; Thu,  3 Dec 2026 11:04:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269C2606A32C
+	for <arm-scmi@vger.kernel.org>; Thu,  3 Dec 2026 16:52:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 269C2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckcJgSba
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A50A1F00893;
-	Thu,  3 Dec 2026 11:04:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295875;
-	bh=2rjFM9OF7wYPlFmxyEusUgFcfDF+gE2jIz04lLyTkhs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ckcJgSbaH6Q5o8BAyXBJLGYn3L+2tCcuONuTxMQLvvOnQk8jG9NSlLy8dVwRA4ck8
-	 PFo9aRaIQmk7OPPQGdDjcDWNar0hrXiFO7mg2lFExwy/qAvi/+1evBoux+w8wqNRmL
-	 rSonDx3Vs7MS5grNf2oQsEKphTVCCEBMRYCCzTmn4fcIb6zgkWpMsFRvQ2K3YT9ML7
-	 CqMVnBeehElJ1J69E19zvYR61TAgw7o/bUKiCiKvUETORApmNrDzRU6EDzkMVLIxQQ
-	 bJX6xr37sFiuhsjuhV9wTmqArHxOeyj/1Vitj9wmAL87PKfsWyuuxzmNU0DqlI+gBC
-	 NrOKD3JJUhxJg==
-Date: Thu, 3 Dec 2026 11:04:32 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Ulf Hansson <ulfh@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	Kevin Hilman <khilman@baylibre.com>
-Subject: Re: [PATCH RESEND 1/2] pmdomain: arm_scmi: Skip domains that fail
- initialization
-Message-ID: <20261203-rare-exceptional-chipmunk-0d1f11@sudeepholla>
-References: <20261109155332.1686594-1-sudeep.holla@kernel.org>
- <20261111-busy-silent-whale-950f5d@sudeepholla>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EnLSCWQS;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vXlonQ8g
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 8BC3D1380349
+	for <arm-scmi@vger.kernel.org>; Thu,  3 Dec 2026 11:52:54 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 11:52:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796316763;
+	 x=1796320363; bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=; b=
+	EnLSCWQSwZAE+DO6Ws2UrM3FNbv40eFmjGLqf98tmxerfR5+HHQ4OKNHC4ve2uaG
+	oTzMBWMOQJunF9lSOIgcGdspOeoCPIR9kEuy5ku7gWiRU6voVACKMJiK0RRoqr4p
+	K6CeJgD2FmZYjdkuJ0J5cDZqThhT4CkjifJxRuvE9VajVPBhuIY3cyogoj4VetIP
+	hBzaHnKHu89ELnBiXfDJUDaw/FuFik1ahQfYkjB793KPyWDHvCiboq53KNNnsKDO
+	z/7JCeonUrgncD9gqsveYwRhyfsiy2FsIqVOsMHgT9wKYRBK5HseqWySY4UHbkai
+	8aCrnbXa59T2862XXqA32Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796316763; x=
+	1796320363; bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=; b=v
+	XlonQ8gSAvVjFw1magjXlhswN4X0gJF6nQi9t0zuoz14XYYTzDYbaWBB2XQTkuFq
+	HdDdKN2G2HbXkdJ1cf5LaUR3/J9avUFMRHZUaI+Pe3aljmOhFxwls6LOYyNd9HSW
+	CbSchvZDZNHF04xbf/LUwbCwpwZZLzQ2C55d21jsc8jqkiIAzxCpZ9sDiGCY93x4
+	uZ84S8DBlOpV3Zw0FCF/vj3eV8vTu1dizDxb5c66Ke32a8lhASWUPv6n3s+FQmmQ
+	5/8qZvh0mhllnF7KJ6yW/CMy+tVlIfT981Z6lx3sedRp5kEPq7PuNOPgwWrEVA+7
+	TH4p4tIyuS3OvXnHAJXIQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796316763; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGFybS1zY21pQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:TQvO4XFXJGlWiJrD/eflnOB19NhYRN2y2b+QlJzW4M6ZdVk
+	J125ALs4F4qOkZNmm4YUbvYBtMy7+9bUtMWTLXHHPhy0ZQWvD1Q1xuHPRV2v5KaP
+	eHyFm2HeCMrh1iUxsITHNtSTIsjN1+E52ZHLylEmKFh9KsrMCKjXC4lxLTNUifPe
+	RE/mfGMKz53haGOdwWYG8U46mj91rjt5SElLQB8/TsKWBtmxmayLbC00JBurUV88
+	tPxN94JN/STd7zTcq/d++awUtCIqoaZLG5JpnVUTZ1LM2yuIii+tC/h0gQgRKj9k
+	rVMByw0R4W6uCYsjveHOGODELofnWhHN+E9dH3g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:AIMNFGTctraCDECSS/N/FwJgB8JBqEVAcrz+5ZUUUUg=:sBBx2j4w0SbHmBZy0VtPXp6HNcTySQszWqBvYubR6no=;
+X-ME-Sender: <xms:U54Razaq2QwYnlRMD5KjkinPcLHW_ZXfuRHpnD85cQGPmZIVlnwcxQ>
+    <xme:U54Ra9PQ8KCdKUbMvPmTaLle1gobQGUQIPtlYza3vJbF9TMjdZ2wuCCPb8BwfV3Dw
+    mq2x0gsQ9GFZhnMBjTuxvkrZX9zqDa2pTxW7rSvspG0cIiGZuKLIEy5>
+X-ME-Proxy-Cause: dmFkZTEH7NCzc8dxVj5aI1tEGlRTxCqv9NdeSr8OJDZABVtxTddkHCZHOMW0ZuZxMtHGFr
+    Oy+4Z9DmQLDNAGSq6oS4mG2kdEDvG40YYwtsrLlkfNL7glzZp50JrFKv+zEipwXzzBzwQX
+    o6rKqy1HfVfGuBr/xSo0PTi67Bve+uETa0LxoFQyX9A8QqHK5PW3ibRV94a9cd2CwXmAiA
+    eIXee+Inrnvrl9bElC7tD4QEeZBssU1mGAxhQa6plZYWIhiaq/9DRW06c12O9RhX+bqb73
+    5idn4nlA+CrsJzLm9qnLh2GRMD9nKq0v+lAxtEbDxn2Ur/VpfL/nA5ubZLk+P3FUjkO4TN
+    DXGPYJMNpRh+sz+EsqtcoWiXGoE2xTL5UY7CyK95H9dU5s49E3/5pbPG77e6m0tV5+6cCG
+    ipcjKzaMRLx1BRp44IIcHk9viO2gum5Rk1UyKZpmS75cTn/l7O/MbhvuPMuIY4quhxGUr8
+    p7ep3el3OHI1AZIM1XqO+ZX0/aUUcg9EeyjrR+f7y4FANf0PPKBF1xcXcOFqwFPJhy1WXs
+    efbvN0zRniyTbABjgvhmvvDn8B0fr89m/0MYSrdj7AtFnKt7YNHrNwq+l6Bl4+8b2suA7C
+    cdC+9nbPaPvxVppZSXdq22izNIK7xCRg6txTW8JXWq3aCiAp/1xuJWFBeRXQ
+X-ME-Proxy: <xmx:V54Ra7BlopKpSA9OWqY5ZAauZf5wMzD2FiUr7RMGk4LfiVF0KEDqTw>
+    <xmx:V54Rayu_5PEwFeg5Gu6hLjSc2Xuu_ccdIWZBTR-N5KG2x6lz58U7cA>
+    <xmx:V54Ra3DxhOxT5yxZc8RSmNfCpxBdS3MBhCn00GhaTNf0l4jBPOxF5w>
+    <xmx:V54Ra3LwEFWx2Kn9zo988Y8oz-1m3T6FUsYkjzdFk6Qql_6-kn8iMw>
+    <xmx:W54Ra3ribcRfMmDwKBC1RL9cacrNROS9wqKse6ApeNrTNp7BLZbLTfOE>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id A5172F8009C; Thu,  3 Dec 2026 11:52:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -60,40 +115,62 @@ List-Unsubscribe: <mailto:arm-scmi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:arm-scmi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261111-busy-silent-whale-950f5d@sudeepholla>
+X-ThreadId: AKN9Nm8pr6Uk
+Date: Thu, 03 Dec 2026 17:52:15 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ "Ulf Hansson" <ulfh@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ "Sudeep Holla" <sudeep.holla@kernel.org>,
+ "Laurent Pinchart" <laurent.pinchart+renesas@ideasonboard.com>,
+ "Vinod Koul" <vkoul@kernel.org>,
+ "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Rafael J . Wysocki" <rafael@kernel.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
+ "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
+ "Kevin Hilman" <khilman@baylibre.com>,
+ "Philipp Zabel" <p.zabel@pengutronix.de>,
+ "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
+ =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
+ "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
+ "Cristian Marussi" <cristian.marussi@arm.com>
+Message-Id: <49bf6352-311b-47ac-bdbe-18785a5e7c8e@app.fastmail.com>
+In-Reply-To: <aw_55_fD-XbwhzjA@ninjato>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+ <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
+ <aw_55_fD-XbwhzjA@ninjato>
+Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 11, 2026 at 12:11:06PM +0000, Sudeep Holla wrote:
-> On Mon, Nov 09, 2026 at 03:53:31PM +0000, Sudeep Holla wrote:
-> > pm_genpd_init() can fail while allocating generic power-domain state.
-> > The SCMI driver ignores that error and stores the partially initialized
-> > domain in the onecell array. Provider registration then fails because that
-> > domain was never added to the global genpd list.
-> > 
-> > Preserve support for partially available SCMI power domains. Log the
-> > failure and leave the corresponding onecell entry NULL so the other
-> > initialized domains remain available. Explicitly skip empty slots when
-> > unwinding provider registration failures.
-> > 
-> > Fixes: 898216c97ed2 ("firmware: arm_scmi: add device power domain support using genpd")
-> > Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
-> > ---
-> >  drivers/pmdomain/arm/scmi_pm_domain.c | 14 +++++++++++---
-> >  1 file changed, 11 insertions(+), 3 deletions(-)
-> > 
-> > Resending
-> > https://lore.kernel.org/all/20260923101608.4180057-1-sudeep.holla@kernel.org/
-> > 
-> 
-> Hi Ulf,
-> 
-> Gentle ping, not sure if it is landing somewhere else in you mailbox,
-> just putting your address in To: now and trying.
-> 
+On Wed, Dec 2, 2026, at 11:58, Wolfram Sang wrote:
+>> > Dependencies and merge strategy:
+>> >   - A targets the renesas-clk tree,
+>> >   - C depends on B, so both target the pmdomain tree,
+>> >   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to be
+>> >     postponed.
+>> 
+>> Are you happy to take patches 6-13 through the pmdomain tree?
+>> Thanks a lot!
+>
+> Agreed, these patches are good-to-go from my side as well!
 
-Another ping!
+FTR, I have queued patches 1-5 in renesas-clk for v7.5 (with a few
+more r8a78000_cpg_-prefixes added where it made sense).
 
--- 
-Regards,
-Sudeep
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
