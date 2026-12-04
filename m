@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382880;
-	b=x3TnxDwUQ811/PS0ooumqDWRskzmKsRrZZhUJJ59EsNDVYRBQjeBOrT/j/oRtPgJSgm7
-	 jCcuIxNKPmc6TJAprZ9TpQBRSxIY+rLozbzp6FCpH0YdjuNme+C5dfWNEjKRU1vQX6L/C
-	 /uojDTHa1d4XjGKupaQC6CZoOkVy+FL/hqLLqDpoLIABEtSOpg8pVSQheKtOyeqr8M72+
-	 2ztInlwat5UUpzs06Ha7bCwfQtsDZ8/qmNNk+P2zUbRf82RdyfzTEu1XL5HobsM0tveei
-	 9QFXf+pBBPIJxHBcP2ySY9IqKrboF/qG9A2F50CquHOrmfOJxmUXj/JVZYAVkh9H3jw==
+	t=1796384170;
+	b=S4f96X5bemu4nlTwDDg+24eTUyFTzSt8v0b6B8fCUdsfB8gFRqVl3P8XJ473ipT4atR1
+	 4mr3RYO+3Ta8uHYtbFPFGR91kcLrmadYkdTcV+7z3KIeRQk8sc5H2/FJJagTd30wzA7SP
+	 tXR8GY37assm7FqaQKuiINzt2IZB//4NFWMSiW7iUViVLoC8QCxTA+gmVaWvpaMfwMlMX
+	 D3UJmSSYBbyHM5tIme4tbvJPjzidK2rOU0XR3muruPl5AB10vEosSmD9ynjBvgXCq/qUk
+	 Z4Ov77DsXsnCQBSEg30PEMeQVDnxlPpq5DO6r7tLhLzRtO76feYD5zYC6biLlDKaEMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382880;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZtvyXIzs3R+Sxh+oNl57LoJAQzL7MT+snwMsFD96Tus=;
-	b=gHrQthYF8BySOCEHUd3MYV+QaeMUG3OjeYEw4iItiqumMKGkBt+uINQSkImW0RGePeMk
-	 iXTyDFnRi3MlzG2zIWGuPW9SjgD3KhOHnTu8mUCCmbtMrpSszcc0IpDXo0z709CSE+eA8
-	 Hnzwu6TjOBaWEJmy0Yums/p7TZ4pyYQFuFexga30vcjcf/GRBUwjTEsPS8Ifv/76/m6OH
-	 X1KtWW4kAKS+5rHHq/YmSI2SFeDUtiD06m17mDVg/E4ONQcpHY0/ZAt5HEZislWydAyiU
-	 OQhkeku1lYJRAbalqqDejAWaoIWAP5X47DFt4K+P6gcsh5ipMBuBywFG7eEbXwi7GNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384170;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BUV454BhBhwPFye+RifQvjOSEAYTNz66Dka8oUVtDQQ=;
+	b=NRSO7FuGvL7FlbtQ74a1hp2sM9xKPeuyVf1HtDzDPc1jUPCpCB4gHdHoNnedgWJCtr01
+	 NwF1tKwcRR53w3yFmUsThV0QPBE4SW1xhb4PQXg7OHXFCCVlp+D8aZUhXC0LKjtJNP1j0
+	 pHfoeYJezG5dZEb3K3su09F5loEz7wjVTLNSXpHnIKj28Jeak1HNjGHPM8YDv1wybVs+N
+	 yDbiIWiyXt5+BnEJmE7B1c/S2ZbfJVCJhUaolyWagvvEiwTPMfRHg7zbPxugBQGnGi3AU
+	 D3bOzeLyZuvLxfxUSgqnDfJn4cXgIaM18uHyum1S5XXa8hyxCGEg3TJkrq+Ejdh4juw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YXdDCZgT;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lKHPVLRF;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 797ED606A688;
-	Fri,  4 Dec 2026 11:14:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 797ED606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4E67C606A32C;
+	Fri,  4 Dec 2026 11:36:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E67C606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YXdDCZgT
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lKHPVLRF
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 407301655;
-	Fri,  4 Dec 2026 03:14:37 -0800 (PST)
-Received: from e121740.manchester.arm.com (e121740.arm.com [10.33.8.69])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 162533F99C;
-	Fri,  4 Dec 2026 03:14:38 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EAE831655;
+	Fri,  4 Dec 2026 03:36:06 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 95B503F632;
+	Fri,  4 Dec 2026 03:36:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796382880; bh=Arjlx6U3JV5MtC6H+GS3u+I224VAJEmvkJIMPS0XQaE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=YXdDCZgTTMTJ+rUNbo1X6k7Nw5DAH1IO7Jnm9D6DvQu77xGfxTPcIxZ5L5AMk2EqH
-	 +dNdEAHxhrfHip34Inlaj0qr9kvq88R7Zkdy7tvlItvLV39UM6P+hc/CMB05OeHS6e
-	 KzMBJS5ngV1tIA3cJJl7JSaJWyBAn60IfDWln3Mo=
-From: Philip Radford <philip.radford@arm.com>
-To: linux-kernel@vger.kernel.org,
+	t=1796384169; bh=plintFvleb35D3Zm1+oLCCfg0W30RI80SpEZCrC3nC4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=lKHPVLRFiQahhMPhzohJsuKEld1xaAbTnZRYCRfse0mKcDa8v1migR1Kmi9tTyQlq
+	 39gi6rcS7p3lMUVpgEN3aesD77xIreVUzcQDwPcl4MBWv6oBPopiG+28tmkkUSs0We
+	 xXTBigAjw3883i8KZHNDiwpkp5EUFag2mSpb1Tls=
+Date: Fri, 4 Dec 2026 11:35:57 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Cc: Brian Masney <bmasney+clk@redhat.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	linux-doc@vger.kernel.org, Alberto Ruiz <aruizrui@redhat.com>,
 	linux-arm-kernel@lists.infradead.org,
-	arm-scmi@vger.kernel.org
-Cc: sudeep.holla@arm.com,
-	cristian.marussi@arm.com,
-	Philip Radford <philip.radford@arm.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH v1 1/1] firmware: arm_scmi: Lock powercap state updates
-Date: Fri,  4 Dec 2026 11:14:28 +0000
-Message-Id: <20261204111428.1004885-2-philip.radford@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204111428.1004885-1-philip.radford@arm.com>
-References: <20261204111428.1004885-1-philip.radford@arm.com>
+	Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
+	Eric Chanudet <echanude@redhat.com>,
+	Enric Balletbo <eballetb@redhat.com>,
+	NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
+Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering
+ every clock at boot
+Message-ID: <axKlnR6Mz6wt-Edn@pluto>
+References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
+ <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -65,139 +71,84 @@ List-Unsubscribe: <mailto:arm-scmi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:arm-scmi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
 
-Add a per-domain mutex to prevent concurrent limit and enable writes
-leaving the cached state out of sync during CAP_SET operations.
+On Wed, Dec 02, 2026 at 10:04:15AM +0200, Ghennadi Procopciuc wrote:
+> On 11/13/2026 3:27 PM, Ghennadi Procopciuc via B4 Relay wrote:
+> > Hi all,
+> > 
+> > At probe, the SCMI clock protocol and clk-scmi discover and register
+> > every clock the platform reports, whether or not a Linux consumer
+> > references it. On platforms that report hundreds of clocks, this can
+> > add tens of milliseconds or more to every boot.
+> > 
+> > This is sent as RFC to get feedback on the direction before a final
+> > version. The questions are listed at the end.
+> > 
+> > The problem
+> > ===========
+> > 
+> > For each clock, probe sends a fixed number of messages:
+> > 
+> >   - CLOCK_ATTRIBUTES, in scmi_clock_protocol_init()
+> >   - CLOCK_GET_PERMISSIONS, if the platform supports it
+> >   - CLOCK_DESCRIBE_RATES, at least once even with the bounded iterators
+> >   - CLOCK_POSSIBLE_PARENTS_GET and CLOCK_NAME_GET, when applicable
+> >   - CLOCK_RATE_GET, from __clk_core_init() at registration
+> > 
+> > The total cost is about N_clocks x messages_per_clock x message_latency.
+> > It grows with the number of clocks the platform reports, not with the
+> > number of clocks Linux uses. Three properties make it worth addressing:
+> > 
+> > 1. It is paid on every boot. The result does not change between boots
+> >    with the same firmware, but nothing is cached. Every cold boot, warm
+> >    reboot or kexec pays it again, and so does every VM that has its own
+> >    SCMI clock provider.
+> > 
+> > 2. It is on the critical path. scmi_clocks_probe() runs synchronously
+> >    and registers the provider only at the end. Every consumer of an SCMI
+> >    clock waits for the whole set to be discovered, and through fw_devlink
+> >    so do the devices that depend on those consumers. A storage controller
+> >    that needs one clock to mount the root filesystem waits for hundreds.
+> > 
+> > 3. Most of the work is for clocks Linux has no use for. SoCs that run
+> >    several agents or partitions on one SCMI server often report the full
+> >    clock space to every agent. An agent may have only a dozen clocks
+> >    referenced in its device tree, and may not even be allowed to control
+> >    the others, but it still discovers and registers all of them.
+> > 
+> > clk_disable_unused() adds to this. It walks every registered clock and,
+> > for clocks with an is_prepared op, sends CLOCK_CONFIG_GET for each one,
+> > including clocks Linux can never disable.
+> 
+> Hi Sudeep, Cristian, Stephen, Brian,
+> 
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-1d52cced-b877-4a25-a7eb-fa3de15745f9
-Fixes: 758cd5fc13b2 ("firmware: arm_scmi: Add Powercap protocol enable support")
-Signed-off-by: Philip Radford <philip.radford@arm.com>
----
- drivers/firmware/arm_scmi/powercap.c | 37 +++++++++++++++++++++++++---
- 1 file changed, 33 insertions(+), 4 deletions(-)
+Hi,
 
-diff --git a/drivers/firmware/arm_scmi/powercap.c b/drivers/firmware/arm_scmi/powercap.c
-index e6dd18c6a154..144e6435869a 100644
---- a/drivers/firmware/arm_scmi/powercap.c
-+++ b/drivers/firmware/arm_scmi/powercap.c
-@@ -10,6 +10,7 @@
- #include <linux/bitfield.h>
- #include <linux/io.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/scmi_protocol.h>
- 
- #include <trace/events/scmi.h>
-@@ -111,6 +112,8 @@ struct scmi_powercap_meas_changed_notify_payld {
- };
- 
- struct scmi_powercap_state {
-+	/* Lock protects enabled and last_pcap while changing a domain power cap */
-+	struct mutex lock;
- 	bool enabled;
- 	u32 last_pcap;
- 	bool meas_notif_enabled;
-@@ -444,6 +447,7 @@ static int scmi_powercap_cap_set(const struct scmi_protocol_handle *ph,
- 				 bool ignore_dresp)
- {
- 	struct powercap_info *pi = ph->get_priv(ph);
-+	int ret;
- 
- 	/*
- 	 * Disallow zero as a possible explicitly requested powercap:
-@@ -457,10 +461,18 @@ static int scmi_powercap_cap_set(const struct scmi_protocol_handle *ph,
- 		if (!scmi_powercap_dom_info_get(ph, domain_id))
- 			return -EINVAL;
- 
-+		mutex_lock(&pi->states[domain_id].lock);
-+
- 		if (!pi->states[domain_id].enabled) {
- 			pi->states[domain_id].last_pcap = power_cap;
--			return 0;
-+			ret = 0;
-+		} else {
-+			ret = __scmi_powercap_cap_set(ph, pi, domain_id, power_cap,
-+						      ignore_dresp);
- 		}
-+
-+		mutex_unlock(&pi->states[domain_id].lock);
-+		return ret;
- 	}
- 
- 	return __scmi_powercap_cap_set(ph, pi, domain_id,
-@@ -644,13 +656,20 @@ static int scmi_powercap_cap_enable_set(const struct scmi_protocol_handle *ph,
- 	if (!scmi_powercap_dom_info_get(ph, domain_id))
- 		return -EINVAL;
- 
--	if (enable == pi->states[domain_id].enabled)
-+	mutex_lock(&pi->states[domain_id].lock);
-+
-+	if (enable == pi->states[domain_id].enabled) {
-+		mutex_unlock(&pi->states[domain_id].lock);
- 		return 0;
-+	}
- 
- 	if (enable) {
- 		/* Cannot enable with a zero powercap. */
--		if (!pi->states[domain_id].last_pcap)
-+		if (!pi->states[domain_id].last_pcap) {
-+			mutex_unlock(&pi->states[domain_id].lock);
- 			return -EINVAL;
-+		}
-+
- 
- 		ret = __scmi_powercap_cap_set(ph, pi, domain_id,
- 					      pi->states[domain_id].last_pcap,
-@@ -659,8 +678,10 @@ static int scmi_powercap_cap_enable_set(const struct scmi_protocol_handle *ph,
- 		ret = __scmi_powercap_cap_set(ph, pi, domain_id, 0, true);
- 	}
- 
--	if (ret)
-+	if (ret) {
-+		mutex_unlock(&pi->states[domain_id].lock);
- 		return ret;
-+	}
- 
- 	/*
- 	 * Update our internal state to reflect final platform state: the SCMI
-@@ -671,6 +692,8 @@ static int scmi_powercap_cap_enable_set(const struct scmi_protocol_handle *ph,
- 	if (!ret)
- 		pi->states[domain_id].enabled = !!power_cap;
- 
-+	mutex_unlock(&pi->states[domain_id].lock);
-+
- 	return ret;
- }
- 
-@@ -688,6 +711,8 @@ static int scmi_powercap_cap_enable_get(const struct scmi_protocol_handle *ph,
- 	if (!scmi_powercap_dom_info_get(ph, domain_id))
- 		return -EINVAL;
- 
-+	mutex_lock(&pi->states[domain_id].lock);
-+
- 	/*
- 	 * Report always real platform state; platform could have ignored
- 	 * a previous disable request. Default true on any error.
-@@ -699,6 +724,8 @@ static int scmi_powercap_cap_enable_get(const struct scmi_protocol_handle *ph,
- 	/* Update internal state with current real platform state */
- 	pi->states[domain_id].enabled = *enable;
- 
-+	mutex_unlock(&pi->states[domain_id].lock);
-+
- 	return 0;
- }
- 
-@@ -1000,6 +1027,8 @@ scmi_powercap_protocol_init(const struct scmi_protocol_handle *ph)
- 	 * formed and correlated by sane parent-child relationship (if any).
- 	 */
- 	for (domain = 0; domain < pinfo->num_domains; domain++) {
-+		mutex_init(&pinfo->states[domain].lock);
-+
- 		ret = scmi_powercap_domain_attributes_get(ph, pinfo, domain);
- 		if (ret)
- 			return ret;
--- 
-2.34.1
+this seems to me in general a good optimization for a known issue in
+the scenario you described; the concern, and the source of never-ending
+debate around this kind of SCMI issues, is usually WHY the FW is exposing
+such a huge set of clock to the SCMI agent for no use ?
 
+Ideally the SCMI point of view is that a clock (or any other SCMI
+resource in these regards...this has really been raised before for other
+protocols) that is not supposed to be used at all in any capacity by a
+specific agent should be hidden by the SCMI platform server from the view
+of that agent, since the SCNI server is supposed to present a per-agent
+view of strictly the resources needed by each agent....
+....this has been usually ignored on a number of FW implentation to
+ease the implementation itself, but is means basically that you are
+presenting a set of non-contiguosly numbered IDs for such resources...
+
+...so if we are gonna allow programatically such partially out-of-spec
+behaviour and employ this optimization, we have to reason about what
+could go wrong while doing that, since most of the protocol enumeration
+logic across all the SCMI stack has been originally written assuming a
+set of contiguos resources...I am not saying that is necesarily broken
+all over the place but it is worth considering...
+
+Thanks,
+Cristian
