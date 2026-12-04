@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384355;
-	b=ce8i0V9BKC3FBliWpev97yMN/W+KJLRLrR7NGEDCxR0taJ/QkUFX94/hfEcLVhyXYpc8
-	 5D5jOFILj5EU7CuZBtiR983YiKAD8XSZbMIWOyVOXtJ0rc9SM08VyOW6pQAVuScXMyzjX
-	 4s8qNuS+s3WPCkmnUlYy30KC2PmxVuwbV5yDpstwzC2hITPP36kHjVqMmLc0982Usd7nt
-	 0JzGh1YbJYyOTyCMnb1NFcqCS5dCPp277evUgW+rXoE7oLhKbaL3Yqh4u5/nDlKgXtGSr
-	 KcWikS6rb/ytrb/pr6YCsIAkQZJWbokPf4KSSEPZhL9mVrPvibLhvArfkhbEqXvnXGg==
+	t=1796391227;
+	b=rPeJ1TdgzCRD0SwH5XfOiisVcMTAmcvLh4XAEhnqOPBROtXK6heYvPu2RvVuzKOJA5wL
+	 ZncTfjp8zOvs2iHqmaCV3yecOYQPAtHYUWd3EymIqI5UZuH9SU/VODc0Z8sJ8jdeHhVry
+	 uwLxfxzbXODunPNm6INo2FJueMZMFgJk5J9VzkC705L5tp82xNI8T6YLA8fVdDIEZxn7P
+	 GCOSrf0nviIbHhM99d9wzG8LShkCYAMbMhQlmSNs2A49tDwAXCFr9IUGNBVWY2zrBNWKd
+	 /pUudLSmomeBkPB6yWXTOQ1w8CYs4mzJNqW0xX5M5BTE6oO4OOxm47d8ygfVhKayBFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391227;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=MsHjeFFW+WXlRs20bKe554Yw7qWEeQFptE4/wgLeUSk=;
-	b=ygyhhVMktA7khzwgnhrEjjOQ9LaIHrC+N71FuaOAfymv4O0v7zcVPPUbdCPTgbFuaf/a
-	 f00uwBvuRwGHyMZ0Qup9fNd5b9k6QwkdpH4iAgl+xmXTikuilv2dDIQFGWZDzOwpl91CQ
-	 1FV862PDHbBTMdmet3YlqTzpwwed1u9CFqG6KyGFCQ2FkzK3y6TMFklrQ00q6EgXbxO+r
-	 Veh0H+U2yBCJrUNtxjCDYxRRbCHpWpaf6a4SyZ/l7bfnA9CR4jdR7EREN4BBSgQdiUEAB
-	 Orp8ZmfD5yBM5wqfN8rwmn14QmD+h5Xj84meCYko5h0JOH55cid3XGLdD+B9ktdfWxg==
+	bh=I1N/s+Xt+Q4PkVPRK+bhNf/juJwizsMWP4pUYLaaj8U=;
+	b=MHfzijDZHB7+NtAxCsYOFAejzNYbrAkAUXITLvQIMb9sc2sW02PYGP/XilX15XhoCYqB
+	 GSJ0PAMSiRHA2xXDdNld265wlumuEeUM+Z9Y9aDWlay1f5/kleHe4swoTFux5eFa1pxa5
+	 jTb9gGx1w8kw+FIYky6PeNSlxrwHRgHfLn2Qef3NqHXSp+BOUwB4wRZHjnk4JYccRRT28
+	 Lsl3lYNrCVmaE6cWUO/0To9O9JmdXVXgIzvmRJLC8vhfUlbymliTvpx3q9H+6JpxZJipF
+	 MAIeI29lw4Z2eKWCa0Fyydm/0o8Zm8mmCtTq9quAwjmeCe6pMn4UNeZ+246/eoW+8xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="i/NJnFfU";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TD8LBtnT;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE0A5606A32C;
-	Fri,  4 Dec 2026 11:39:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0A5606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91EBD606A334;
+	Fri,  4 Dec 2026 13:33:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91EBD606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=i/NJnFfU
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TD8LBtnT
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 782D114BF;
-	Fri,  4 Dec 2026 03:39:11 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1A70014BF;
+	Fri,  4 Dec 2026 05:33:43 -0800 (PST)
 Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 969533F632;
-	Fri,  4 Dec 2026 03:39:12 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 158A93F632;
+	Fri,  4 Dec 2026 05:33:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796384354; bh=DElwPcJKvxXXBxs7aWozu4uy1kQUyzC6opb75sLI2JU=;
+	t=1796391225; bh=0dNSCW3mwJMSPxs0EY6EbwjXAHhzUSuh5DdYeacGwYI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=i/NJnFfURZgg0WTz0VZYldQvgN2nOYbDhyk19B0NCbOP4aQmYH3DLaLCmH9IeR4Mk
-	 F/GvD3ueuFSVzQTTGBO6vUpCOYU0P6yl1MJRz79hscb9KZ+DA0dIzmeVwhyHBb4WSm
-	 WIJQ8F1u8JNZXHw7Kr+GL7D4sxIEOf0u6vGr7SVs=
-Date: Fri, 4 Dec 2026 11:39:09 +0000
+	b=TD8LBtnTORuErp9eMjpFrLeHiRMJC+vcYq2KEwbtkCO4A80X59aYxmhnORRLHCepA
+	 U3k2XNwxSRhcNpqr98a1aBOtnawJZGwTNhb7fhpYmJnnH81gt6rK+78J6qpcBVFEVF
+	 rHYcNmmpBaQfUY3cQN/ui2CCs0mFK3Rg2CSf85zc=
+Date: Fri, 4 Dec 2026 13:33:40 +0000
 From: Cristian Marussi <cristian.marussi@arm.com>
 To: Philip Radford <philip.radford@arm.com>
 Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	arm-scmi@vger.kernel.org, sudeep.holla@arm.com,
-	cristian.marussi@arm.com
-Subject: Re: [PATCH v1 0/1] firmware: arm_scmi: Lock powercap state updates
-Message-ID: <axKmXaNYFeFEFmyS@pluto>
+	cristian.marussi@arm.com, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v1 1/1] firmware: arm_scmi: Lock powercap state updates
+Message-ID: <axLBNKMFdiF8j7UZ@pluto>
 References: <20261204111428.1004885-1-philip.radford@arm.com>
+ <20261204111428.1004885-2-philip.radford@arm.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -62,19 +63,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204111428.1004885-1-philip.radford@arm.com>
+In-Reply-To: <20261204111428.1004885-2-philip.radford@arm.com>
 
-On Fri, Dec 04, 2026 at 11:14:27AM +0000, Philip Radford wrote:
-> Hi,
+On Fri, Dec 04, 2026 at 11:14:28AM +0000, Philip Radford wrote:
+> Add a per-domain mutex to prevent concurrent limit and enable writes
+> leaving the cached state out of sync during CAP_SET operations.
 > 
 
-Hi,
+Hi Philip,
 
-a quick one Philip, no need usually to add a cover-letter for a single
-series patch, unless you want to communicate something really verbose
-or, say, test results...if it can fit within the patch commit message
-and eventually the offline comments under the --- area a cover-letter
-can be avoided.
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-1d52cced-b877-4a25-a7eb-fa3de15745f9
+> Fixes: 758cd5fc13b2 ("firmware: arm_scmi: Add Powercap protocol enable support")
+> Signed-off-by: Philip Radford <philip.radford@arm.com>
+> ---
+>  drivers/firmware/arm_scmi/powercap.c | 37 +++++++++++++++++++++++++---
+>  1 file changed, 33 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/firmware/arm_scmi/powercap.c b/drivers/firmware/arm_scmi/powercap.c
+> index e6dd18c6a154..144e6435869a 100644
+> --- a/drivers/firmware/arm_scmi/powercap.c
+> +++ b/drivers/firmware/arm_scmi/powercap.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/bitfield.h>
+>  #include <linux/io.h>
+>  #include <linux/module.h>
+> +#include <linux/mutex.h>
+>  #include <linux/scmi_protocol.h>
+>  
+>  #include <trace/events/scmi.h>
+> @@ -111,6 +112,8 @@ struct scmi_powercap_meas_changed_notify_payld {
+>  };
+>  
+>  struct scmi_powercap_state {
+> +	/* Lock protects enabled and last_pcap while changing a domain power cap */
+> +	struct mutex lock;
+>  	bool enabled;
+>  	u32 last_pcap;
+>  	bool meas_notif_enabled;
+> @@ -444,6 +447,7 @@ static int scmi_powercap_cap_set(const struct scmi_protocol_handle *ph,
+>  				 bool ignore_dresp)
+>  {
+>  	struct powercap_info *pi = ph->get_priv(ph);
+> +	int ret;
+>  
+>  	/*
+>  	 * Disallow zero as a possible explicitly requested powercap:
+> @@ -457,10 +461,18 @@ static int scmi_powercap_cap_set(const struct scmi_protocol_handle *ph,
+>  		if (!scmi_powercap_dom_info_get(ph, domain_id))
+>  			return -EINVAL;
+>  
+> +		mutex_lock(&pi->states[domain_id].lock);
+> +
+>  		if (!pi->states[domain_id].enabled) {
+>  			pi->states[domain_id].last_pcap = power_cap;
+> -			return 0;
+> +			ret = 0;
+
+Use cleanup handlers all over this series and it should be much more clean.
+
+Just this.
 
 Thanks,
 Cristian
