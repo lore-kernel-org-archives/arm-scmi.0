@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632148;
-	b=x+OabExWsCN+0Q+YU/riR6ECJ2FRW1ouesQz9owZMSKNwSh+YkwTK37j3JITqJSQdBHi
-	 VyOLcX9AQhrOxOyVrcU4Nj0J7GSlkN6f8u4NMaJA7eoW3yUBl6oSco5LPSgYzH0mDIquQ
-	 sQIuN4KNZWIP0T23HZnpnhA0Sgl9CxfVH0YZPavD2/63utv+2BXRSdxE/23jw5P3AwvN0
-	 UUkk84vY0VKws7rEJPvnDnYpRKVmQcht4N5GnsVN0XzSkdhJ22zvQzIZxa1Ty2yOT8jR+
-	 NvWCKpvDB6IzIDCaVHTacm4qd0648MfPZrn0j9xtQ7qluO4IOq3RFljstzLBAWLGb8g==
+	t=1796639150;
+	b=LZYOIdFfPvRZtssX6z2n5MnimH7ovhwwny77d2lL55vymqE1BqZnPRGNhxWAu/HAhIT4
+	 RYATgOrexwK2zJZrGmAKu6/19N4tDsHT+FuVcNohlTdMt1NM5wfq58umUG3wwGX9BNFPi
+	 4vsWQ6ANKEnfZbSdAmu9PkJY7NSfkUPNnVScO8juNlxB4ZuT4vtgAyzOZpq9J17ancuve
+	 /GgtFxWhWbOqWKjrMcdYhpddEUBAiUlA7TaNVQsEf1f95cbZUa49B+mTSpojxZIMMRpE9
+	 QZu+Iv3tLwPxVSK5ojpAeXFm0DqDStn0hypBg/UrUJWqSfjmeCfj6j8LwrAb6SUo/NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632148;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=GbMwYjv4p2B+E2UEEY9BB0C/p9xwrdFM7lj+C83prkE=;
-	b=cNiywfaDYGJPeGnYyeCUiL/qd85Fo40sjr4a/DLDhcEvGsYvYzvWqF5dk0Oi93kozAUY
-	 RLqMqjTxMwYwVfnICYljUaDmATTaYdp6afEA2Y0ZyWlP9njrfety9/ja8QUoY49F7cqLL
-	 kQUIwZJn/FInJ1hDc0GG6TiBycXGGPXWQq0CRtmmpkuE/KOBmUl+oxRniBInF+xEGaD8P
-	 zrBQiDREJpTbPn172FrF4JQ55rZrCLUMaH0DrGRwnaSp8FDA+P6I96o4TsBlmqgoYyPnc
-	 M6xWxM4J37gXZoLhJyaKSCcSuivUIAWbgw3/09TE1JSGwHXkmxR6aLpAib/bNrEjYGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639150;
+	h=Received:DKIM-Signature:Date:From:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qvewcnjVPFi/3oTJf7wr756A2MCK0Nl/oik4pRtA+Mk=;
+	b=KzC395WFR2IIUnc17KWpDYMHQNb/1FIAuksPyhG7C8Xku3q2g24AotRyaBDFllH2MGMv
+	 rtSmA0txlRJwZI98hDiMuphYaSerUTfabY9e2K0bDNknAUZYtQaf8TvAmF7URTJCXsfi5
+	 6FBiEFePmFhYP5NuWkGDYxFJnPDpaMB7JDutLhYhxC/liDLCeVmfEM2rRhTW9UXvy2Xjs
+	 IQ/vw17L/zCfZeA7VUJaEfiUG0+J3xBiYo9Qg+gLtw8OmxsPxTAeWMvreIfusxvInhw9M
+	 obPMAvgGUUjTHcn44Wd2ouv1h4L9DXULTN03xhJSh7QKVpsjUO8w0VUFFqPziR07SLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="GqzH/U6k";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C7C9606A322;
-	Mon,  7 Dec 2026 08:29:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C7C9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDOPHpKG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA49E606A31D;
+	Mon,  7 Dec 2026 10:25:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GqzH/U6k
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A590B1476;
-	Mon,  7 Dec 2026 00:28:58 -0800 (PST)
-Received: from e121740.arm.com (e121740.arm.com [10.33.8.69])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 43AAF3F7B4;
-	Mon,  7 Dec 2026 00:29:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796632141; bh=UjA2ETKcbu2JJW91hPNyeNqjrw+2BlkNIZnx7p5q8uc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=GqzH/U6klIQpj6G7ua4fpI87NhuDW+MmKfr7vdFx27xKtStID8D9RGbAsY6Rkw1gh
-	 kwZLozlbcU4g1wlLKr7x9QUzDtp8Pw+t+RbHFP+/hFmUZNnhV27A52iVwdJPsn19RU
-	 GsWw1bSwPUTT/HaZRYw+qQCEoAwK/U7wmXuKM4Lk=
-Date: Mon, 7 Dec 2026 08:28:51 +0000
-From: Philip Radford <philip.radford@arm.com>
-To: Peng Fan <peng.fan@oss.nxp.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	arm-scmi@vger.kernel.org, sudeep.holla@arm.com,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDOPHpKG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907BF1F00A07;
+	Mon,  7 Dec 2026 10:25:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796639149;
+	bh=qvewcnjVPFi/3oTJf7wr756A2MCK0Nl/oik4pRtA+Mk=;
+	h=Date:From:Cc:Subject:References:In-Reply-To;
+	b=UDOPHpKG4jOX2OeRwTFnQLrQuwFQPHpwsQvgEuqYJMHeKF5jqWGG9LUdhlrnlZqGB
+	 HCwEk4kZtLlsspMsfQ+NM/fei6Zq9tIE+SePfnVF4lAds5b3DA4RV459ktjYhssgcY
+	 6A04wxlzlWM0JL1pseMBUnKCQch354KhQQxDEzWKmJ3pRG4N4tNMtzQB72BAwPsOPK
+	 26LiKpIcrgE3+jPV/0jzqW70o/pqakuTxBC9Od0H+aJC46NX6WeZUEBo0TLPeyNmp2
+	 og35t5asX45XXFaEfRFVLUPx5KzCH1Iy3LX7gXwpKDoSCEv+OniKQDS7saJfw+9Fi4
+	 np2ha2bZwS6bg==
+Date: Mon, 7 Dec 2026 10:25:46 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Philip Radford <philip.radford@arm.com>, linux-kernel@vger.kernel.org,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, arm-scmi@vger.kernel.org,
 	cristian.marussi@arm.com
 Subject: Re: [PATCH v1 0/1] powercap: arm_scmi: Keep protocol ops private to
  each zone
-Message-ID: <axZuQzMfDvPT4oPk@e121740.arm.com>
+Message-ID: <20261207-paper-dingo-of-atheism-c7cae0@sudeepholla>
 References: <20261202083635.619055-1-philip.radford@arm.com>
  <axYOKgGmYmx9D2wv@shlinux89>
 X-Mailing-List: arm-scmi@vger.kernel.org
@@ -70,11 +67,6 @@ On Mon, Dec 07, 2026 at 09:38:50AM +0800, Peng Fan wrote:
 > On Wed, Dec 02, 2026 at 08:36:34AM +0000, Philip Radford wrote:
 > >Hi,
 > >
-
-Hi, 
-
-Thanks for the review.
-
 > >This patch addresses an SCMI bug reported by Sashiko. Global powercap ops
 > >were at risk of being overwritten with an ERR_PTR value if a subsequent
 > >zone failed during scmi_powercap_probe() in a multi-instance system.
@@ -88,12 +80,11 @@ Thanks for the review.
 > 
 > Do you plan to address them?
 > 
-> Regards
-> Peng
-> 
 
-This patch is only for this one issue, however I'll raise the other
-instances of it in pm and clk so they can be prioritised accordingly.
+I have one for scmi-reset and scmi_pm_domain locally but not yet clk-scmi.
+Thanks for pointing it out. I wanted to audit all the drivers before posting
+those fixes out, will do in next few weeks.
 
+-- 
 Regards,
-Phil
+Sudeep
