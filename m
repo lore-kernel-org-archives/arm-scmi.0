@@ -1,103 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.37
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796697498;
-	b=FlaY3xc7iKdDzYNIjWZ/2BDJwrUTLfkWvHhIPZL1yN6xPtwZgZNVtaJaFkXNHwfV5MZX
-	 scpU/eX2yqvTV4A9KvpF6ZMZssTR9cc8GxxKxYnhTHYBZsnSZ5ZTQly1IB25Jr2cDMGhn
-	 pzLZLafY/kOufTkf741E7IMnvUFdMaQgjvfiCl1iJ3H3wfqG7esmGExUUZyxxZvgQd6CK
-	 T8dbnA6dmEOxtqbFvDIpyABEDrtcZa5ewT0+8exqC4xZhFnlwqT+1Lc/p6x1PnIW3XPmN
-	 2nR2AWXNBPCVmzTWAu5ZLEVrp3w/zdi7RfPx8GD0mAbcXpQINsauAPSN2cX6cBjVz9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697498;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JigY4iXu6TdwoL/nMi0aBZBGJ/EXcjPCRv1TdNx/feA=;
-	b=be69kALfdcAjRwACGBlBBqOiUZRl3U2E7UJzaQytOs1759Ovau19SjPw4qY3eoRVyTUL
-	 pvQ0W0O6QN5baTH3YjS6Ww3Q/EHMxxXBTqs3Yx0jdA0VM1aG8nsVbcNP7NErBh1h9Svlq
-	 xT90DbvYmBpLCXXf1EXZzsSYTJaRzQ5vP7M9sTr9BM54TMyfOgjxRhojsUVCNj/7uUl/0
-	 IkCMEQ1eTI3YICeDkokajw6o5lwGmsIGZfScCDKgqaTCHFTZrq6R856MwtP1JBYet71Th
-	 dWSHzBhUeHPbSP2zlUd9+OfVp7ENFhPmFEz/bJkimKVDxHT+1ntp3KQyF1vo8uYpviQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Z1724u3f;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.37
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013037.outbound.protection.outlook.com [40.107.159.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796702620;
+	b=KeF8RLRRYms1U5BdEzGwe3DOA+VCFEIehnuQHBQQABbXNvLjJOOay+qbYrBrsQtgA+T3
+	 JQi3+gFfLz/otQNOIfppHZyOVJ3rmBHDu9pmCHHokESh1RYIQra0POzLEu3SaWJRxH0Ej
+	 MMPYp1zxqL+nfYqb8zdGqRo7gEwGD45nFPOhXZrs9jix5D4D0LR6Fn7eLJMcZ44a2cx3X
+	 fYb1bwCvqXbQTIamH1AnscH2eLjJXtwQsJNqXV9CJqJcWotkEenYsm4MDiWAZOMHKlMwf
+	 t8IeqNc4sgRw/A/ngpMYEjHNR6MlFuFj53OMgGWFjys1RNSGknSEJS9xSqrnf3dOjFw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796702620;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vGNwGhNSVzqxPwFs+DM7daijJevjV+uumY1ghCg/ZxQ=;
+	b=ybitRfuW8IVBJwlDGYXmdLWKgM5BOjHTqgPsTHeS526WOubt0kR5ZuarBKsTEQoGEGEG
+	 heL4hGWtWxbqLKUsR0geKnn9Y72Vc94W3oN0XW6gBY5BXtScLfqLWWNxfPEUQBRZpQeGb
+	 nnjAX1Is7DOesTyt7nIWhR9qj7qyZKrYP3UhfhMPY9+d8cMvzW4j7vtfzrrVKGNfk+Uyi
+	 5oHnN1T1ehFMoSI7d6knuFzZphE0GoSQTdHHA8+bAGyOKCfUOD9cy6THN4pYyRCAEFBF0
+	 ohFeMfQhKG2JEdcpMQblVwqb4AbP24dfXLcxr3/VcFmeXN/NvyqLWlF8m2GBKvb3QEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAud668S;
+	arc=none smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8380606A333;
-	Tue,  8 Dec 2026 02:38:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8380606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9136E606A32F
+	for <arm-scmi@vger.kernel.org>; Tue,  8 Dec 2026 04:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9136E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Z1724u3f
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JY6crF/Q9dWIO5wmhdIRDjsgxqLyL14ii97h+JLtda6FgTCOtcPNBr6nuNOnFcjLi6tuBl5zGXVSMnz35MWK6WyRPfA7vaVh4D3NUafRKg6VgpytLTdLlC4KE98gTIM1NgbiAkJifwJwzf/5hxXYBzLTtdkopiHWbw3Aht9+f2QLt8ztALd0OZT7kmDk2joV2QUVohU5brIOYRfMO3EhqGwc7EC4AFJKD7VJwoJMT6ZFAtXLX4wXLogYmCCm3H/pw1RRJj/5z35jGEIGaoDVYCZGHwzwCFEKly9uQMMx4dmfnhGypC1jcu2fjk9kItA46rPVL1+1jlLhb6XN2KrNog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JigY4iXu6TdwoL/nMi0aBZBGJ/EXcjPCRv1TdNx/feA=;
- b=J5UHPuJGnYEP7KMFEEg2Gf5beyiyRf8nZMeGPIwE0simiqywOn8px3ZXzyoGoBv/vqqkTrSbOuM0+8O6FNiWf8Pt2qYoIc3vKwxXj7nAMZvFLSEteTlhSd92rX/DhEjUQlh3Kw6qHYvJyVjoZe/+ZK3EOPieIQjVq1jfwSxcr1igISCuTjHMcYexWfYdmD6Ku2Kdp08jE2R4yDRSBNieHKJxGK9o9LIUwH7a6Rvk9LnfJKuF5tNNzMjwv599j2eqJV7nhSnXOYKXZ7HXySn+wPYa4py0eCJS2vkuCpmCmTCXCif3FViWMLiHluzZCfCOF6DbR24IewdP0y9QxNPkaQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JigY4iXu6TdwoL/nMi0aBZBGJ/EXcjPCRv1TdNx/feA=;
- b=Z1724u3f0GemU5FrMMk0d0Q0fEmr6QX/IftArWAqLreu9Lui2IXCGoa/s8excP6BKadY+EjH8N5s6t7XQeEJLi5SA7eSLhFSqGFOCHPtv2xnSmIO8UdQ7BtvufhyApAMfDLn8BdetOoYOyg91X1wCYdvZPcxwoa0hq7MsnZj+rAJRpU1xNg3E8FnXAvW0cBO1xeKgC9HOSCXE/hmv7jzE2vvPkkB7RGCnTEXEMoalg7WkVtuAn54JtN5Atgm7SlAs2Xyx909WLuqqwlYYGyIZUTG5HDuFew29wVWbmALOkiYstPbYcJLk7LDBHJKG0XSacO/tCY2NAACfIw8YFdtDg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by AM8PR04MB7891.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 02:38:14 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 02:38:13 +0000
-Date: Tue, 8 Dec 2026 10:43:27 +0800
-From: Peng Fan <peng.fan@oss.nxp.com>
-To: Cristian Marussi <cristian.marussi@arm.com>
-Cc: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-doc@vger.kernel.org,
-	Alberto Ruiz <aruizrui@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Christophe Lizzi <clizzi@redhat.com>, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, arm-scmi@vger.kernel.org,
-	Eric Chanudet <echanude@redhat.com>,
-	Enric Balletbo <eballetb@redhat.com>,
-	NXP S32 Linux Team <s32@nxp.com>, Jonathan Corbet <corbet@lwn.net>
-Subject: Re: [PATCH RFC 0/2] firmware: arm_scmi: clock: stop discovering
- every clock at boot
-Message-ID: <axduz98/+xYxvP8p@shlinux89>
-References: <20261113-b4-scmi-clk-on-demand-v1-0-7fd162097b57@oss.nxp.com>
- <f04dd615-665c-4b29-bcda-f05a01fa5317@oss.nxp.com>
- <axKlnR6Mz6wt-Edn@pluto>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axKlnR6Mz6wt-Edn@pluto>
-X-ClientProxiedBy: SI2PR02CA0032.apcprd02.prod.outlook.com
- (2603:1096:4:195::12) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAud668S
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67da62357acso425142d50.0
+        for <arm-scmi@vger.kernel.org>; Mon, 07 Dec 2026 20:03:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796702619; x=1797307419; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vGNwGhNSVzqxPwFs+DM7daijJevjV+uumY1ghCg/ZxQ=;
+        b=OAud668Sl9YHhY+KpKcIH2qaIXT0HL/qHHyo0QfAP6OmWL3Gsr+lawvub/zczUg1RB
+         SdOo5SjIH4Tr+T4sogecq+Eeox1DaepOrFjP+jy6+Yidjx+JyAYeuEy4AXwrhfVtEVx2
+         GKEAqiQtyjUO0xClY6cu+E4P7oTwTWhRwTixJ0Hzqs/BNf1wtybQLfZWw42ikxZXJlLX
+         fvyhxzLsNzMlwR5JuTysmynb7K/wsrf+5C8Dr+8Kv42urqwFikSG8Z1/gGLavx9Hgf8G
+         dsLLfLS8zLqCSTtyNcaDLFiejxIMVdvVIA7GmixisP8AU3dkCVTwugj0+29EA27uKlLC
+         skhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796702619; x=1797307419;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vGNwGhNSVzqxPwFs+DM7daijJevjV+uumY1ghCg/ZxQ=;
+        b=aEi5yStV4asQp/aT9aY6k/Eb0nhVNw5Gzzgd1V/uCJJGCtYd+ooaiEEfjqSK31VvQM
+         +67Y3H3rDuW5HcIgrPAVd40QzyWJVezkYV39nZgTGeaKD3GtL2fANBW53foCCnuvuqOu
+         efdSC8ye1thF0R0d2PavsPtYPN3aLcQhDnCaCerxSeuYNq2SxURFF9ssPnBatlCSfLRf
+         SZEEpwjm4y2n/zJCMSVr5cL6Qa15jaRpHHPe/4eLEMbBdmixwP89RrFy2iBArILCgQje
+         e8Ne0he5A6laRq0hfszzWsafr/U67PT4J4xzA6zatyykbjjn7BkY9C9iwNt5Xbs6qTeE
+         VIvQ==
+X-Forwarded-Encrypted: i=1; AL+hErFTVtHzG7Dla+ZB/r+zZ5bwIrKS/sVSR01rk+/tGdA5ngMJF5xP4UstkDt3TOPC8niaPfMpD1bJBg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEe5/yUbALGMlSU3XuPPaAqX2RiDGwnEyvhKJpxibSqoxlCk8uO
+	bdvigc8DPbrVVkUBYmiLmdnCYN6huTcLy+9gBvotdjiTvwNsU0tKqRt0
+X-Gm-Gg: AZFdTZf8FOIO3JrCOlqR0eiex2kljQoRyn5y8XxltjIiRc/3JbY3XE5DZdm/uZSKMig
+	d0vsShaKY2X5WMvOnMj7mFSnJcMwha7BAtrUfRwIlrbqLwr0kzP96F4g+6n5ZI7ruIvaOMqogFp
+	N2Q38gLucNWuvCwXJeHuQhBUpYYY3clKYco5A0rQ+W0uCRXm5PmtgHTcNrS2HBlDu22UGIRBpnB
+	kXYGRTeOw5RkJ2dvHiecRuEBx+P4YVJqKnFiUHlY+eCkpDyEQ/N4mQT0ApNni/1Uv0+Qgkk3guM
+	Gq9QmBhe6WX5mFOtaUQWYu0G1UHYb6Jxgn0IilIOhxJGwoqOm7SWthyDlOAYn1fSgCWgSQ4etos
+	E9UFh0oxBw6TzFkOivK1QMZFAdtkXmVI450p0dkRdtNTdmz5yDlTEO074ANfGPgJmSpcGfDgnA5
+	SYr7uFbmZmp0QT0L4lGOLVi8Ld0ZD6aSAzkqRyatRsEp5BVBve+lNBHXaKv3FhZKjmWlmhhTlF6
+	r8mQs0WU2VPbnrhvVgadmdEbfpdAFx/8OCZcxsOfqTyu9vCq0jR0nqyADx/2PuiV+UINAxd0d+r
+	izvqx8BFbt2eFhiu23HjWqb1/Dd9ZMQuApLEtUPXnRKJtgY2F+pO6vnXEmc3hvbVrO3qBmn48QR
+	Yi0qL2crlwrfyYoBF2ubQPdtetMCVBzjOCY/xgrsvTnY19t1E2K2N1b43pK7S
+X-Received: by 2002:a05:690e:1242:b0:680:168a:99dc with SMTP id 956f58d0204a3-680168a9f62mr1063163d50.23.1796702619579;
+        Mon, 07 Dec 2026 20:03:39 -0800 (PST)
+Received: from zeppelin-x.sky.internal (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd2c6fcsm5691609d50.22.2026.12.07.20.03.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 20:03:38 -0800 (PST)
+From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+To: Sudeep Holla <sudeep.holla@kernel.org>,
+	Sibi Sankar <sibi.sankar@oss.qualcomm.com>
+Cc: Cristian Marussi <cristian.marussi@arm.com>,
+	Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	arm-scmi@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	okerixx@gmail.com
+Subject: [BUG] x1e80100: SCMI perf fast-channel level requests closer than ~500 us are lost; CPUs stay at the lowest OPP
+Date: Mon,  7 Dec 2026 23:03:33 -0500
+Message-ID: <20261208040333.303678-1-felipe.infante.de.castro@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -107,163 +102,108 @@ List-Unsubscribe: <mailto:arm-scmi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:arm-scmi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|AM8PR04MB7891:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: bdfc7eb8-21b5-4e7e-8438-eee77d2c11bd
-request-id: d11414d5-ee23-41b0-e2d8-08df54d44e82
-X-MS-Office365-Filtering-Correlation-Id: d11414d5-ee23-41b0-e2d8-08df54d44e82
-X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|19092799006|10067099003|261022105027099003|56012099006|261102123227099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|22082099003|18002099003|5023799004|11063799006|4143699003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
- 2U1w0yJfrOAutnEExWNFy6z75Pi/SxSEID5uRv1Ym+2GTZ7Ax1niCwhD4jXAgUmQQW9wrrkVCnHRoSmeF/B8gPAuWEtlpGTIa91dv0txBonNP1dpOWbjuNl/egmJEDAoRu9WVaj6kkiZzAPeZHyk9B3BMvy3ayuk31IrRYDQHqzH1KFRysjJuyXPksm+xS11dJI9T7hyYXAoyZqZsTA8wn4TGzmSDfz01ZxDowhFjqQ5Fslc2fV7YnGWdnQeEGjBqK9DYzjw61hjzk/ZTFDf7T9qoJvr6BR6rC6ex/eEW2zxfK1abHhOu4nbnsG59h0PJvrMip7pdEWnjua+qfi94tz2VvUrE3eC+YOiALXWJkOWjRIq2Ahf3LVURE8v805LE20Zs+z3ttWLt8cvW3cukZUwYwIo9jBVAE3lAMjYIZOqwcPE8Jc+Oo9tz42cghU6rWmhH7oqv5GPpwOcQhDmFX3BCPrWgoz6xYAOygMPyc70KxHDkNElK0vuFBspMZdwOdArf9cD8XzBLLXoufohy2o+v9jsZRUajoRGzSaNAUzqDj3oE7kU2MvX1MT984kLm0KzPdApwN81UKOFWSr8gN+V7QTas700sZMr6fIvRSUUvZ4vkpZoTZVWK5a1DZob
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(19092799006)(10067099003)(261022105027099003)(56012099006)(261102123227099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(22082099003)(18002099003)(5023799004)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?us-ascii?Q?Kafofx/WgCFeBLk4IMrK81r1urZsmXmTlKAQx4Ea/KLIzZ/968/lZXSkUJm8?=
- =?us-ascii?Q?SUVlDaBRGul8Y2pr+2ThgbuXYrBpkTybiDK+H4SSrw1KpKJWSNs3Dzl6t9ci?=
- =?us-ascii?Q?7gJA8lV09ZVv451HsFHDZF2ocDxqJua1FaURlHNfJzkwb76V1wcoWJa0Hic9?=
- =?us-ascii?Q?0mkHQZGjcdjtPs5irmJJcmczRwFjvpYHcKkj6IYPaEuRYCtlCUhOt5pD4dE6?=
- =?us-ascii?Q?H8+bFdrJzUT52exkiKdZLdIK3LnY573Ct2AtZ+UicXGc1WKyA19fEL7sgyBX?=
- =?us-ascii?Q?oap/VcLHBhWZkdn10IHn1VHXZDJn68FIyANEnpoB9JBJADWKfWaJPVtFvlKf?=
- =?us-ascii?Q?c/OUHeQ7ZKX5CcL7DUmS6X3nARHYidSnReBP478ElI1fP8NUi/fsMZb+EvK8?=
- =?us-ascii?Q?f5YPIso97vZrP3K1Khb7QCGKwmwgeoVLg0VGT47fOJjo3ym3+n0jcIoB98wx?=
- =?us-ascii?Q?LTXgk1sMrCQrJVNXiaM2TPjlRWB8EypSms/o1dOMeCAZccjnHTdJCr2eGTNN?=
- =?us-ascii?Q?n3RrbSlzRkFCTsKKsTHWOnrXKLMtE+tMZGteOiUr8KgmHPtz4+3PoOWtnSmK?=
- =?us-ascii?Q?m87AWbPIvfaIgHSyGj5oyjrgiAjIGgSzPD9ft+NTTDk03x/shSpiprccd7iP?=
- =?us-ascii?Q?BFJQxzmHrf/cq0S8ujR73qbvRt6WE+JtxIb+j+v+6Rh4WiatGzLG8Ok1dffA?=
- =?us-ascii?Q?K/IfWMw5CjgUsZhojI/0SPjeVrCWFNkzhKosxZDQfRitFxpkEI11/OK0m0Lg?=
- =?us-ascii?Q?Oh4L4RT0nMpOchdKS6y+fYDYvYdNA0ir5RdD2vHqkgEDKZR5qIj557DJ5jck?=
- =?us-ascii?Q?dP6h7k2ycFDj6IBHGxczl8Tap6EakXkQEPK4NUaIGgfMF0X6jVBwQhfnE1KN?=
- =?us-ascii?Q?9K1XE0ZBwalwBvngIqDm2uXdubK0AbfGKcpF/16oNSSsZfri3K833anSM7k6?=
- =?us-ascii?Q?17JeQjZ+BkVBxcDEklPmo0jTDqt4ZOcZPZ0WGWohut/f1I9veNitQUMi+U0/?=
- =?us-ascii?Q?h4NAPYmfuQ1t7ykTh4T5NCLAS2PpLi99MzIwvH77nwpNwhQlW4h1LpnFbKg5?=
- =?us-ascii?Q?EHMkSiC+zyEaHxhc/WSl7c0YlLUa959RaNLsWsikVl0TjqP/S+6pMHpSLFlY?=
- =?us-ascii?Q?JsSK1a60EFqlEgzYSAwgxy52b17L8YlgnRAcQkeF5NI6jYFFdhau3mu9W4rh?=
- =?us-ascii?Q?ePOOXoc1hCgraHJ9scsyXKpWsPi6rQiNhFvF3tKxXnWq9VA4eh8HbCGw0qy3?=
- =?us-ascii?Q?hAmbw6UxPVOGxVumeaBteyjatrGM2ie36WDde+bGZyIC3lssa0cMyNpINzvL?=
- =?us-ascii?Q?vLXbX8hXhfLsQ1nkxSVMWZD7QZqnJZA/jMM8tJOG/PDeGTwB9vYGF/Jl9e4Q?=
- =?us-ascii?Q?agRHcBZw6tMdWSUxTClEdRJOeSIm9/9aZT4KEAQpjADoCNsKXLZtKXffNVi1?=
- =?us-ascii?Q?UIuTy8eHd6IC9zbyq4kXa6dKCS798UT9DybzD28vO2Dygtv57rb74MOW8FV8?=
- =?us-ascii?Q?DzteSh9cE9jkuRIMSrwTUv3XvmKneB5MWk4npz8Pkcrf4AEZvZynuyUdRXXt?=
- =?us-ascii?Q?oreBfW5HFjxfNyLQNP1KtwM8ggRXyoC2bBpZlZL6py8vh47oZO69APv/+CQC?=
- =?us-ascii?Q?bUbzf2GrVMhC1Y7rxLfzCM2fGqfnlBO9BCxMUU/Vtu/NyyNrIdXkQSXGjuWN?=
- =?us-ascii?Q?4n7o5ltvI9x2SF3jraVvOAsCFBQQnom1HXTz8HGiQ5PD6ZBktNck2YwoZWBx?=
- =?us-ascii?Q?hfpdBFWE1BfDJ1ANN5+P/RXfeOzcVuRsay/mcrXO5HbA/U9FgdYH?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d11414d5-ee23-41b0-e2d8-08df54d44e82
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 02:38:13.8314
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CfEGkS6URlb6GV5QJGQ4O8aNsuAlxcJ4lihMEg1jb8LpwSIt7zk0UJavKsK6Pjoq6XiS7nuKmID2g0kC9NHyb9YGi6UFiDHvN6odsruMmHSb7F7Xusxt52fl1NELZp7Z
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7891
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 11:35:57AM +0000, Cristian Marussi wrote:
->On Wed, Dec 02, 2026 at 10:04:15AM +0200, Ghennadi Procopciuc wrote:
->> On 11/13/2026 3:27 PM, Ghennadi Procopciuc via B4 Relay wrote:
->> > Hi all,
->> > 
->> > At probe, the SCMI clock protocol and clk-scmi discover and register
->> > every clock the platform reports, whether or not a Linux consumer
->> > references it. On platforms that report hundreds of clocks, this can
->> > add tens of milliseconds or more to every boot.
->> > 
->> > This is sent as RFC to get feedback on the direction before a final
->> > version. The questions are listed at the end.
->> > 
->> > The problem
->> > ===========
->> > 
->> > For each clock, probe sends a fixed number of messages:
->> > 
->> >   - CLOCK_ATTRIBUTES, in scmi_clock_protocol_init()
->> >   - CLOCK_GET_PERMISSIONS, if the platform supports it
->> >   - CLOCK_DESCRIBE_RATES, at least once even with the bounded iterators
->> >   - CLOCK_POSSIBLE_PARENTS_GET and CLOCK_NAME_GET, when applicable
->> >   - CLOCK_RATE_GET, from __clk_core_init() at registration
->> > 
->> > The total cost is about N_clocks x messages_per_clock x message_latency.
->> > It grows with the number of clocks the platform reports, not with the
->> > number of clocks Linux uses. Three properties make it worth addressing:
->> > 
->> > 1. It is paid on every boot. The result does not change between boots
->> >    with the same firmware, but nothing is cached. Every cold boot, warm
->> >    reboot or kexec pays it again, and so does every VM that has its own
->> >    SCMI clock provider.
->> > 
->> > 2. It is on the critical path. scmi_clocks_probe() runs synchronously
->> >    and registers the provider only at the end. Every consumer of an SCMI
->> >    clock waits for the whole set to be discovered, and through fw_devlink
->> >    so do the devices that depend on those consumers. A storage controller
->> >    that needs one clock to mount the root filesystem waits for hundreds.
->> > 
->> > 3. Most of the work is for clocks Linux has no use for. SoCs that run
->> >    several agents or partitions on one SCMI server often report the full
->> >    clock space to every agent. An agent may have only a dozen clocks
->> >    referenced in its device tree, and may not even be allowed to control
->> >    the others, but it still discovers and registers all of them.
->> > 
->> > clk_disable_unused() adds to this. It walks every registered clock and,
->> > for clocks with an is_prepared op, sends CLOCK_CONFIG_GET for each one,
->> > including clocks Linux can never disable.
->> 
->> Hi Sudeep, Cristian, Stephen, Brian,
->> 
->
->Hi,
->
->this seems to me in general a good optimization for a known issue in
->the scenario you described; the concern, and the source of never-ending
->debate around this kind of SCMI issues, is usually WHY the FW is exposing
->such a huge set of clock to the SCMI agent for no use ?
->
->Ideally the SCMI point of view is that a clock (or any other SCMI
->resource in these regards...this has really been raised before for other
->protocols) that is not supposed to be used at all in any capacity by a
->specific agent should be hidden by the SCMI platform server from the view
->of that agent, since the SCNI server is supposed to present a per-agent
->view of strictly the resources needed by each agent....
->....this has been usually ignored on a number of FW implentation to
->ease the implementation itself, but is means basically that you are
->presenting a set of non-contiguosly numbered IDs for such resources...
->
->...so if we are gonna allow programatically such partially out-of-spec
->behaviour and employ this optimization, we have to reason about what
->could go wrong while doing that, since most of the protocol enumeration
->logic across all the SCMI stack has been originally written assuming a
->set of contiguos resources...I am not saying that is necesarily broken
->all over the place but it is worth considering...
+Hi,
 
+On a Microsoft Surface Laptop 7 15" (X1E-80-100), a CPU cluster sometimes
+stays at its lowest OPP (710400 kHz) although the last PERF_LEVEL_SET the
+kernel wrote to the fast channel asked for the highest one. Since the
+governor's request does not change, nothing is written again, and the
+cluster stays slow until the next change of request. It looks like the
+firmware drops a level request that arrives shortly after the previous one.
 
-Geert Uytterhoeven is developing an platform layer for R-Car. I think
-that's what SCMI tries to avoid in the beginning.
+Setup
 
-https://lore.kernel.org/arm-scmi/49bf6352-311b-47ac-bdbe-18785a5e7c8e@app.fastmail.com/T/#m120a0fd5535238a28be669b035ebb3801b515f38
-Unfortunately we encountered several issues with this:
-  - The clock, reset, and power domain IDs are not stable by design,
-    causing DT incompatibilities.
-    SCMI requires that the ID space exposed to an agent (i.e. Linux)
-    starts at zero and is contiguous.  Hence any change in system
-    partitioning (Application CPU core vs. Realtime CPU core,
-    virtualization, ...) may mean a renumbering of all SCMI IDs,
-    implying a massive change to the DT.
+  Kernel: 7.3.6 distribution kernel (Omarchy 7.3.6-43), not mainline. It
+  carries the "cpufreq: scmi: boost" series from Qualcomm among other X1E
+  patches. I can retest on mainline or linux-next if that helps.
 
+  arm-scmi: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+  Quirks enabled: perf_level_get_fc_force, clock_rates_triplet_out_of_spec
 
+  scmi-cpufreq with fast switching, schedutil. The firmware reports no rate
+  limit for the domains or the fast channels, so transition_delay_us is 0
+  and schedutil/rate_limit_us ends up at 45 (cpuinfo_transition_latency is
+  30000 ns).
 
-So, Linux should see a fixed ID list that survives different partition
-setup. Or pre-Linux loader should dynamically update DTB(not good).
+How I measured it
 
-Regards
-Peng
+  A user-space probe pinned to CPU 4 sleeps 5-100 ms, then spins for 3 ms
+  counting loop iterations, and reads scaling_cur_freq before and after and
+  cpuinfo_cur_freq after. A sample is "at the lowest step" when
+  scaling_cur_freq was the same before and after, yet the loop ran at the
+  speed of 550-850 MHz.
 
->
->Thanks,
->Cristian
->
+  Alongside, a trace of scmi:scmi_fc_call, power:cpu_frequency and
+  power:cpu_idle (CPUs 4-7), trace clock mono, 123 s, uclamp.min 1024 on the
+  probe so the request is the top OPP. Perf domain 1 is CPUs 4-7; it got
+  36562 PERF_LEVEL_SET calls in that time.
+
+Result of the trace
+
+  2045 samples with a steady scaling_cur_freq; 180 at the lowest step.
+
+  In all 180, the last PERF_LEVEL_SET for domain 1 before the spin was
+  level 15 (4012800 kHz). In 178 of them the request before that was
+  level 0 (710400 kHz). The fast-channel readback after the spin
+  (PERF_LEVEL_GET) was level 0 in 175 of the 180.
+
+  In the 1031 samples that ran at full speed, the readback was level 15 in
+  1029.
+
+  Rate of samples at the lowest step by the time between the last two
+  PERF_LEVEL_SET calls before the spin (last one = level 15):
+
+      0 -  100 us:   42 of  92  (46%)
+    100 -  200 us:   69 of 382  (18%)
+    200 -  500 us:   62 of 309  (20%)
+    500 - 1000 us:    5 of 286  ( 2%)
+   1000 - 2000 us:    1 of 340
+       > 2000 us:     1 of 634
+
+  One example (times relative to the start of the spin):
+
+     -2496 us  PERF_LEVEL_SET domain 1 level 0   (from CPU 5, idle)
+      -946 us  PERF_LEVEL_SET domain 1 level 15  (from CPU 6, idle)
+      -586 us  PERF_LEVEL_SET domain 1 level 0   (from CPU 1, idle)
+      -451 us  PERF_LEVEL_SET domain 1 level 15  (from CPU 4, idle)
+         0     spin starts; runs 3 ms at about 700 MHz
+     +3008 us  spin ends; PERF_LEVEL_GET reads level 0
+
+Raising the governor's rate limit removes it
+
+  Same probe without tracing, Performance profile, 2 x 60 s per setting:
+
+    schedutil/rate_limit_us    samples at the lowest step
+        45 (default)             35 of 1502  (2.3%)
+       100                       36 of 1546  (2.3%)
+       200                       17 of 1445  (1.2%)
+       500                        1 of 1542  (0.1%)
+      1000                        0 of 1322
+      2000                        0 of 961
+
+  It is independent of boost (same rate with cpufreq/boost at 0) and it also
+  happens with lower caps on the request. Disabling the cpu-sleep-0 idle
+  state reduces it to about a third; I do not know why.
+
+  For a steady single-threaded load the effect can last the whole run: a
+  pinned one-second "openssl speed" run now and then comes out at 18% of
+  its normal result.
+
+Question
+
+  Is there a minimum interval the X1E firmware needs between fast-channel
+  level writes? If so, should it be reported through the fast channel's
+  rate limit, or does this want a quirk that sets one (500 us or more, from
+  the numbers above) for this firmware?
+
+  I use rate_limit_us = 1000 as a workaround. I am glad to test patches or
+  to collect other traces; the raw trace (5 MB compressed) and the probe
+  are available.
+
+Thanks,
+Felipe Infante de Castro
+
+The measurements and this report were prepared with the help of an AI
+assistant (Claude Fable 5.2); I ran everything on my own laptop.
