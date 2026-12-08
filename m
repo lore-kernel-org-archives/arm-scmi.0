@@ -1,87 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726542;
-	b=FMg2w1WBsRQ4J1QsQos2RENljGr7Z/f5AUmBn48y05/FB4vQVjQo4MSyGtjrEuHttt29
-	 qLMlTR1NIQhbjeyMxhuKBVjfE6kBfZjdLfe3JF1kRLaO96V9XWFqBs4IVsZcocxIl2rSY
-	 MDd2MqZvxVIuFAPu5t8VfsOJ90Zi4O/EXX4mO3IJ2zhXwzhDiN5o4Uhl705wMFtwSBt3v
-	 Mrr1eZ2HBXIAvgEhJtvVSzCCI8h7A6t8T32Zdv2MBvSF6j7zTzFN0FDlkfo5OXx9Cet9u
-	 3Ketv2Xgm0LQnVAKKniKfs2+RkgWYXjoFGEX2HZohOg9ZZj5uuFdqWephXwQufe3CUA==
+	t=1796730719;
+	b=x+2WpKr6Q0HB1p87NlPOEu6hZtXNNAw87JkKgol+P2KJoAT5zJ7koDSWzeyS1+moS9M3
+	 AIiq0ABKbsztvLEnlZ+bTpx/1NC6+fRWmtmXMVj/wrdlWBkgYHf2zlMEBpHjpt2aJsx9J
+	 0ump2pqA0IhgK5wPB/5+CLkShzIwFRUv5H8xWQMJiwyNhfDMOTG8/l9fx4wdpoA7cX6Xg
+	 Ds5Pdxbm8xluSSrvUFOCAhmgntPJYR53tMzUY4L3mJGfE8dSV7NLLD/gqgpbuy0r/9nYp
+	 0+Xp1MZNPb+QfT0mvHucvm7Gt6Afjh7uwTnDSWfBDJb2Irs4LWuORUNErSZEumwp0ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=GKR5XFxBHeoR9y27J4BDP3NtE9EFM+SdpvPLzw0Bmt8=;
-	b=LcrdsnoRO0aF+K4znESG2E/SG2ECvoGVL1bnqAWnBv7IjsFvMxl9XccpTc5zhkSaOulH
-	 qjJYl20pkDODm9QCYilxcF3tC3Vd2H8SQF4bn0ZA0lIPkvU/NlxyLPUPUbVT1cDsWl/40
-	 /VcRtrcu4qlBaHHno1Lcg+bLs1BmSlWRAYLFq3aAz2OKEGXPPFb2l4Wy/JRo8lmNg7VkZ
-	 4d0KU6nAoRGyVZD3Fxh7v5uIyKCyGWefCSa4bdMg/hkwmMJquao+7xWIzi15wgUeEG0Ci
-	 37a8rDyyxkLrpfIPTvlO2pcM6IkcpCM28hCozfCE8ub9ui6EoRHe1b+s2o/5KV2q4bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730719;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=tS1CFGaq7SakJFqF5Qy+ul1IREmKCuSz0M8ImuuAuR8=;
+	b=Y9Bu/vBQTVmHn8q35Pol6fdjXgVkaU4twy4rX5F2IadchsC7z+BWr2JxMzTlGwWuMwf9
+	 zI1w1Tsfe4+fcpLdEqtwJ0Q00M9qL63DnNL/XbdJJw+ohX7qLqHIg2mh+7ZjuarvSmpFD
+	 hq3qzQYn6pNU7rOGRh7dOtH9D5JOkb9yahPuAnB9NWuSLaAYAkZEDcU10K9W+oXG6umQh
+	 kFPQFVA8e+6nryw4QepN80fv8QED193XmdWFRj0cKtAKXP31JjpaT/Zu04SxZhqCuFbti
+	 BUwega+IUWa9oZN9Vj16C5DaYKzz8CmVkxJwh67IGBW603EoZUBJfmuWi5yQTJvlszQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FLgBMCTG;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50876606A31D
-	for <arm-scmi@vger.kernel.org>; Tue,  8 Dec 2026 10:42:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50876606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NfBzsfPt;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4A459606A31D
+	for <arm-scmi@vger.kernel.org>; Tue,  8 Dec 2026 11:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A459606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FLgBMCTG
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a32576da88so2621921f8f.3
-        for <arm-scmi@vger.kernel.org>; Tue, 08 Dec 2026 02:42:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796726539; x=1797331339; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=GKR5XFxBHeoR9y27J4BDP3NtE9EFM+SdpvPLzw0Bmt8=;
-        b=FLgBMCTGvB8qlfKvs87P/X+X3cXK8r+b77/vDH0bklb9p/AgNvD9xMoksbhu7/1Sb8
-         khGaXLQsbFW2YZ1WDCRvG/GvU8wtb3J2DJm4cUcBPODIOteMeRYRf5nyR5/yXn+zmYIy
-         LYIbvIJ1ZLLY6IVZUfyKls/Dk7sgEoHWk3Xmquv06gGwV7qahYvsKnBoRSbcKo94pOxA
-         AzItZVMljjE7/5qZ5yLs98NApQ9QeD1lSmMofRuXoiqwj76zXGTyLusP/chuG+0itWzc
-         6GU/WGuj8eFGxwVnIHEEWQ5N6CeXMejFwF14O+aE3PRYREEmijwChDoUw/vmIpBcM2XC
-         1fcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796726539; x=1797331339;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=GKR5XFxBHeoR9y27J4BDP3NtE9EFM+SdpvPLzw0Bmt8=;
-        b=l93DE8wZN4BY1VvWiAV7LLW4yyecsezv2ltLCsQayio1UYa+eTcn/EwfYeLKYg63ge
-         x1uRuI8bTlMDmJhsLf6KCuNT+mkel73U1FJ5fJJ/sBaKaoZk82w0l45mzAR8hrAghIlP
-         6ejPwBkHn4842UHDVT89xyOLsgOTpnWehFqVm6GpY5VSRB8IY697ljkbKsojqTQRtVdR
-         U3yBNJWnk/8/8WwcwrsO0ummbuDlAHYwTn+AWnpYf0jnMOXfStZ8pOnymCq3QApeu51c
-         iX7bjPAkEdB86eQ3lpYjeODPPGOJxPQwD7/xtjizoy0UMtPycwrL33XRJ5VqaHu+PBfb
-         nRNw==
-X-Gm-Message-State: AB4q+uG/srw4OvCajkOFQI7Jgn3zOUHg5le5IRmRaSHzZI66bAlAfLRi
-	Km6XXrIQ8EYzEYbgR4UCNX6+Xu/kJb7VqGpkUbTpkQg1yHqUULS5n2FUQt3CODosbITG0WO+ypk
-	zIMmY
-X-Gm-Gg: AZFdTZfvlc8zPIPbMm74JBsVh2QtOU8GvZa3OYABoKutb1x9fKFj5ROyaLV2o7FM0nm
-	hFyxoFRntNjTLdw2TPsdMJJwUMbEuMBhaAOYNivSHwbIa4fPX6t0IRSEbHiZVMy6Wktlllrpa/+
-	fpAhatDW4NdTVD0FfYy/sscfDuWL4EuIOsg/gnhTblpO4h6R2f7woryVyfbJI+tI9NnjFIszFmy
-	3+HTeYwFnxCOPCrufccj+XVx8a+IGfAVdDiVxnf/pbMQ8TVzB44MGHJYQUvTmJJF1p3SFjxocBA
-	jSzsDKFOiLmuUaaLl5RA8UM9qEElv0yHYoX54ypZJZOximUDRv/ey9zihlRXfBkRFbUaOtaXhuB
-	3n2AcDCDToopZZRn2+jli61n8ybDalpZ8r5/JnGvWfhiZO7DCzqJptMk/A66QAqBHAtLbVMU1tr
-	5899kxPONtYunaMtADnesMG97mjVwHryGup56BMbbTfiKpxuVp1p/T6/ydCUVyMg3IK9wL8fpLH
-	scC3bGG0p4j+ZQr1VH4CCRH20Bp+K2u7Z07kDYp/vnFQFjpioYNoWlr8nABpe3Qd33DeWN792hA
-	O/kbNC7TNXJVNfx4F2BbjHTe3IYLyupmELIFXoz4koIKrq6vd+A8caq35B+gcg==
-X-Received: by 2002:a05:6000:4a0e:b0:490:2033:1477 with SMTP id ffacd0b85a97d-4d1eb403ae9mr28039160f8f.56.1796726539486;
-        Tue, 08 Dec 2026 02:42:19 -0800 (PST)
-Received: from [127.0.1.1] ([2001:861:c12:13d0:cda8:4192:43e5:8e34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm29031670f8f.28.2026.12.08.02.42.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:42:18 -0800 (PST)
-From: Nicolas Belin <nbelin@baylibre.com>
-Date: Tue, 08 Dec 2026 11:42:06 +0100
-Subject: [PATCH] firmware: arm: scmi: Mark the mailbox P2A channel free at
- setup
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NfBzsfPt
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 84CFD1476;
+	Tue,  8 Dec 2026 03:51:55 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CA54E3F86F;
+	Tue,  8 Dec 2026 03:51:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796730718; bh=+fXIjYEwz+wTpxfCfJjZ53kIMgkd4YoiMuQ7SM1FzVk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NfBzsfPtRpJF+M+ye9ZkWb9dG9Kxf7XoYCPYwqf1+HVoc7nSySH0fR2TiMKRXnQt6
+	 +L3R5P57ljstmTJitAGNNqpeBabrnJa1UZ2gLzcvsyPjOCSoQH1HU2rZg6iK4VxHUc
+	 oiduF03SOe2V3Y4wCnUpu3WjU6WdBZuP22Ej45vc=
+Date: Tue, 8 Dec 2026 11:51:49 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: Nicolas Belin <nbelin@baylibre.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Jonathan Cameron <jic23@kernel.org>, arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, clegoffic@baylibre.com
+Subject: Re: [PATCH] firmware: arm: scmi: Mark the mailbox P2A channel free
+ at setup
+Message-ID: <axfvVUdsGCdCSnA-@pluto>
+References: <20261208-nbelin-scmi-p2a-free-v1-1-030e1cbdf4de@baylibre.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -91,55 +62,95 @@ List-Unsubscribe: <mailto:arm-scmi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:arm-scmi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-nbelin-scmi-p2a-free-v1-1-030e1cbdf4de@baylibre.com>
-X-B4-Tracking: v=1; b=H4sIAP3eF2sC/x3MQQqAIBBA0avIrBvQWVR0lWhhOtZAmShEIN09a
- fkW/1conIULTKpC5luKXLHBdArcbuPGKL4ZSFNvSI8YVz4kYnGnYCKLITOjGQdvnR6cDT20NGU
- O8vzbeXnfD+KAxlVmAAAA
-X-Change-ID: 20261208-nbelin-scmi-p2a-free-187dac07caf6
-To: Sudeep Holla <sudeep.holla@kernel.org>, 
- Cristian Marussi <cristian.marussi@arm.com>, 
- Jonathan Cameron <jic23@kernel.org>
-Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- clegoffic@baylibre.com, Nicolas Belin <nbelin@baylibre.com>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-nbelin-scmi-p2a-free-v1-1-030e1cbdf4de@baylibre.com>
 
-The platform only writes to a free P2A (platform to agent) channel, and
-the agent frees it after reading each message. Nothing sets a channel's
-initial state, so it can start busy, for instance when its memory is
-left uninitialised. Such a channel is never freed, so every message
-sent on it is dropped.
+On Tue, Dec 08, 2026 at 11:42:06AM +0100, Nicolas Belin wrote:
+> The platform only writes to a free P2A (platform to agent) channel, and
+> the agent frees it after reading each message. Nothing sets a channel's
+> initial state, so it can start busy, for instance when its memory is
+> left uninitialised. Such a channel is never freed, so every message
+> sent on it is dropped.
 
-The agent owns the P2A channel while it is busy, so free it at setup,
-before its mailbox is requested.
+Hi Nicolas,
 
-Fixes: 4d09852b6f01 ("firmware: arm_scmi: Add support for notifications message processing")
-Signed-off-by: Nicolas Belin <nbelin@baylibre.com>
----
- drivers/firmware/arm/scmi/transports/mailbox.c | 3 +++
- 1 file changed, 3 insertions(+)
+Correct, but the SCMI Platform server, which would have been up an running
+before the Linux Agent, and which DOES own the P2A channel initially, should
+have initialized that bits to zero right ? since the platform is definitely
+the initial P2A owner at the end of boot.
 
-diff --git a/drivers/firmware/arm/scmi/transports/mailbox.c b/drivers/firmware/arm/scmi/transports/mailbox.c
-index b12bd07c2867..2c2c904236e0 100644
---- a/drivers/firmware/arm/scmi/transports/mailbox.c
-+++ b/drivers/firmware/arm/scmi/transports/mailbox.c
-@@ -212,6 +212,9 @@ static int mailbox_chan_setup(struct scmi_chan_info *cinfo, struct device *dev,
- 		return ret;
- 	}
- 
-+	if (!tx)
-+		core->shmem->clear_channel(smbox->shmem);
-+
- 	cl = &smbox->cl;
- 	cl->dev = cdev;
- 	cl->tx_prepare = tx ? tx_prepare : NULL;
+Moreover the P2A channel is unidirectional so the channel busy bit could
+only have been set previously by the platform, thing that is not possible
+if the platform has just boooted, so it SHOULD be safe for the platform to
+just zero initialize that bit on start...
 
----
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-change-id: 20261208-nbelin-scmi-p2a-free-187dac07caf6
+Having said that, this is clearly the best way for the Agent to setup
+things properly workarounding FW BUGS...
 
-Best regards,
---  
-Nicolas Belin <nbelin@baylibre.com>
+BUT...
 
+... what if there was really an initial Notification sent by the
+platform BEFORE the Linux Agent booted and that notification is now
+pending in the P2A buffers ?
+
+This patch solves the issue on a non-INITIALIZED channel with spurious
+bits BUT kills any early pending notification delivery, or am I missing
+something ?
+
+> The agent owns the P2A channel while it is busy, so free it at setup,
+> before its mailbox is requested.
+> 
+> Fixes: 4d09852b6f01 ("firmware: arm_scmi: Add support for notifications message processing")
+> Signed-off-by: Nicolas Belin <nbelin@baylibre.com>
+> ---
+>  drivers/firmware/arm/scmi/transports/mailbox.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/drivers/firmware/arm/scmi/transports/mailbox.c b/drivers/firmware/arm/scmi/transports/mailbox.c
+> index b12bd07c2867..2c2c904236e0 100644
+> --- a/drivers/firmware/arm/scmi/transports/mailbox.c
+> +++ b/drivers/firmware/arm/scmi/transports/mailbox.c
+> @@ -212,6 +212,9 @@ static int mailbox_chan_setup(struct scmi_chan_info *cinfo, struct device *dev,
+>  		return ret;
+>  	}
+>  
+> +	if (!tx)
+> +		core->shmem->clear_channel(smbox->shmem);
+> +
+
+Indeed, here you are clearing that bit even BEFORE requesting the channel
+so before any possible P2A Notification related IRQ is served (in the hyp it
+was a real pending Notification)...
+
+...but in turn this opens a can of worms I think because the SCMI core
+initializes all the available channels BEFORE allocating the pool of free
+xfers...so any such early pending notification would be lost anyway O_o
+(in that case a clear channel is issued from the core before bailing out)
+
+And having a look at that logic, it seems apparrent that indeed the
+channels needs to be created BEFORE scmi_xfer_info_init() is called to
+allocate xfers (like it is now) BUT at the same time those channels
+should NOT be activated until after xfers are allocated...logic that is
+currently not existent...
+
+So, on one side your patch kills a possible early pending notification
+while trying to fix a FW BUG where the platform did not properly clear
+those bits, while on the other side we would fail to process such first
+early initialization anyway. (but clearing the channel)
+
+Am I overthinking ? :P
+
+Last but not least, this patch workarounds the problem at the transport
+layer in the mailbox transport driver, while this bug would affect any
+SHMEM based transport, so if we decide to proceed on this path and have
+the agent clearing those bits at channel setup time while ignoring any
+possible killing of real early notifs, I'd say that would be better to
+for this clear-ops to be done at least somewhere in the core, after
+channels_setup is performed for all transport, by using scmi_clear_channel()
+
+...and I would also throw a nice FW_BUG printout whenever that bit is
+found set on agent initialization before clearing it...
+
+Thanks,
+Cristian
