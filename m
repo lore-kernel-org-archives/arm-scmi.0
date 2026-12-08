@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757118;
-	b=XvIXhf1NQzG16RfVD1lxoFZNw5qn7/uqPRiAvebwoyMBrnzC/Es01opQQGAFgt0stjnv
-	 AyRtEEVRh7Yx3kFAz5j7ADCGxVuPu0lq8UIilJLaZsMCLYFc0IuNVmk+yZMI0zHJCuwdL
-	 gUoeZ7uw0igp5Cfs5OBBoCC8PB65nCc+yz4acTCyZEmtAv51n5aHxFcxljJA5zkE5shL5
-	 g1RnUMWl3GlHwebB09uSnmTpz+6xYLPCVfA9V8FtgnVXGLxBNFoS8htTG2v6lLtuzwdDe
-	 ht5WZYY3twOr7v+332b4u2zUbkocO8v3cUNTVIkKnhYPxV9HCUVp17iA8PJaBxOtcxg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757118;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4kzlg4n6Cf+3QovgnpdTtQTsocLtK62tFaJ3b5vXrIk=;
-	b=kKod3FZeozVhMhtqVYIGyWME8GIuqljxv6dlL2sKX/DCRNM8dj7omY0tRjEUYiNO6DN0
-	 Kmigew8ok0uhSm7gFNuC3K5OZ3Q3ErMIRzwNoS0titX+FSH4mif9LlNB7dwuJC8LJqzby
-	 Q2WgtzA8LJEpEqmY5SWuyRhVbGuA3OxGgSXO42jllIAAwxa9kQMf2xcZo0n4bgcfyDjK9
-	 eZoenWxAx5XgFYcnx4WOX1Zk+oCm+yjMgAoGowzQ9hYTknCgr6kfb6vMwfjNHYGqPA8Po
-	 dyowg0F8Ixk09JLlaPv5ZXHyt3S1QT35GWclZM8Ks/WZL6WpSyPxaaOzjZ8CiZ+xPrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaiEScTO;
-	arc=none smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796761362;
+	b=iziguKkE5AH1d+fiX/v2DCHJV9wAeyCXSqRdKZ1fhfV4xn2+uY3BKiVUHXr6rDbA4oyT
+	 wYP2XhpENqOMR+U54OGDyze3EdcpI2WPt8fwA/54WWfD4oQWbtSAE+649/TZsgbeY90x5
+	 +6v1aE/1tGJ7wN21o+M6jv55geiKMBSr3jP5iHdQobi9hTBOtolLDx+lVwhJsVS6Lno4P
+	 XGKE4Mm2ZRWAoubidhJdJmhFTeB0j4BZv8pmHDXkQeApBZL0j/pvR6nW2NW1Lt0ekUDYU
+	 SIDGyFDwxcUCsaixwCOL+AU6UFnT1QvRlaSmQU99vTzjt8Sx6gPYOiEpNUy/O7yvP/w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761362;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DE10ytacMweHyzx5qmLIVHUEo3p/Uo2zfEiwsd8oLRM=;
+	b=Zqa82Y71uCI7H8GVc737XNxFHdPkhEXNaWS02ZFq3niW3hnHVvIe0O108/T5XkYgIVIa
+	 fv+UbK3uYkxm0N64CwDVRGi7HA5N9bZQMrDX3Y6WUWbDpjA6BCRsdIrpZ6XAimS5VVADf
+	 gS2kBU8KeNkneJ2L63LeOvCjA4/kuWDUuDqU2/3B76aFdGHbGZXWoQMLxOFsf5IigV0QA
+	 rE+YqwzT5lIOBKXDrKEWQT9x4Z8wDMQesrX4OYRseQqviGIPYF2T5j0WVx6U0M2DORfui
+	 pwkp9nrCmVAcPQcDUwWCKEO0ecZXwY6qbnA0ymimT1rMky9VTAKst7xvlVp72kqJ3og==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i7fcJE/J";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5922A606A31D;
+	Tue,  8 Dec 2026 20:22:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7fcJE/J
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796761362;
+	b=1ieSEhAcES5Lr755mZXf35f57f5IuyiSlqrDpq3flX8nZqgPVqhOL7HzhqlGGlUZD6Vq
+	 2/sGmY/4LVN2tk1NBOmtGTlI6vwOEcAN+4+0tkH0AbFQoF15knUKWN2XjJlXWPY9Slvlo
+	 3D7QRYAVCIO54J9IDwhrOjR1Gywa+S8WhpZp6VeQpX1ksTSlih0gZKUurn0ye8ry40T8T
+	 5Rc+ONgZKeixkqVYQytyMRyLYLdYdY7eEd8MULlLB5q5dMRCVDZCxidUQn4II6St4IR5U
+	 3X7P65M9XfYwxHwt9NAkWByGPfjNiU8ZNx6jy0HWA4jnx92W6o9GZJCXq1RGRaYSj0A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796761362;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DE10ytacMweHyzx5qmLIVHUEo3p/Uo2zfEiwsd8oLRM=;
+	b=dWSbLxbazQ5EwfDkQh1gPaeN/NOv5RpWe3OA62G4uNus5mf0/PZKys8veveykrsdoBZe
+	 dy8YDed6rze/l25FeqNwOuY1Nv0j+FV9KhjPWb1eW3oIsKh8lDl+bZmPCA0hU+81Fbvt1
+	 Z2O8U9tJq5EM/CehzFe/6kjL//KaKGj/VsLNEs/9JYPLnx3D6NdTZS/ukB9p1EaT2FI+7
+	 4MGX5ZfGxrVCNr/YfzPb7WNYmmqlbsraN0oEeoAgKwVH35JLqa3F3DW1DDZ7RtMVgpHh4
+	 +Tq7F3j4qpvp0XIatUovcW4GObnwd5FODO5vlA6+oxaHuGSQ0h2VPvfIpedoJbJki8A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21852606A31D
-	for <arm-scmi@vger.kernel.org>; Tue,  8 Dec 2026 19:11:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21852606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IaiEScTO
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67db763cec7so180044d50.1
-        for <arm-scmi@vger.kernel.org>; Tue, 08 Dec 2026 11:11:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796757117; x=1797361917; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4kzlg4n6Cf+3QovgnpdTtQTsocLtK62tFaJ3b5vXrIk=;
-        b=IaiEScTOXL2NopvAtw1UIhpCK/XujD82ujkhr87OKq2uxWinVsv23k5P0deTIiqgUX
-         4KSomGuVEbav5veMQJlptebVQbespKXTjJjdWxvxSCuaPrQ4MevVfxMn3p10wyQKT01T
-         Y7MlJN4jevJRJIDsRuzyYqXjc9QjKsqSaMEbzzAHY3njRrC+mB5TX6q/u98lMlwLAoaJ
-         nESmtjLhul0bsROQQTmD6zvoFV0mSMrSqP1YWOgCSr7FW9KrVJnWw9kK+kfuNPRZKypc
-         gZ5OEidjpcm5wXYzC3cAQ11lxVQwn/x36rF4xprdUOMizPeTjxxOgNtFuKI5smno1axb
-         XbfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796757117; x=1797361917;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4kzlg4n6Cf+3QovgnpdTtQTsocLtK62tFaJ3b5vXrIk=;
-        b=xwh3qRRoK7Ajv5tBXSteaWdGjeejMtmJoAV9u/KDUeq6zmaatTIgsMvAZKEwoXqskw
-         1DZAG+o1/bkrhtDbBXykiLIDcod+Q3uucPErh5OQYnGFaqrX5EbVh+3g2Yzpxmb4LKPL
-         j51/Ca5SYo6vbuKaswDS7Tmlfw6uaDpKeskOX2Z85rObnGqdRdsWKduTW93dOCvryaK3
-         9cMmW8HkMgvjm9uiTCSBaS02aHrN78IaiS3bbgVlM5YC5FPke2ap8jLdNqU6AKNJF1Oq
-         GBcmIsUgmS//t04Zor/15AwJvd3VfCnuDKz18hdoIiD26vQbPLuqh7OtMBkTryL1+wF0
-         jZoA==
-X-Forwarded-Encrypted: i=1; AL+hErFqVQQtoJ/Y70juKiBqO4yPogyqyAtr9Tb9T0lZWi00IXfoOR5OUKJwlsT8fMhD+mO3viDH87J6Lg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uECcNjppTlbQsg6GAGrDaUA4SwNNb8+Rg6xyx6Y5pbS8CdfQ+t1
-	BJPhj8v2cHeSz2LD41h4qNbhECbVE5cA8DU3p1tSBzuwMssLVGRFPwXm
-X-Gm-Gg: AZFdTZdsoWgOwmV0C8qnlVEKIw6a5LtjwxeH9UvQwt0n5aQuWNLY2QaNxidQrtlhNM1
-	nPi3N7+DiWFvKdw4VL/bN9N3EHMweNlFADeGSwSa81PDkrIXIPKdR5GXYBmjskVPnrLEYfS8du9
-	unSZKbar9deFQ/zbGlAQxkOVuTbhV+l1U96mmUS1nb17CTkcU7GtepfU+YMer/wZvxy2lOXs17F
-	obPyB75XbXrZni4MFIY3L+9kZIbrHTzje6vyLN35ZCEGLi8ANgLpVN+codfDFqFiu2FQ++N9RwI
-	XTL+tjpcp/Po3ufZbS33OmFYtbZPCSc7O+ZKUuPK+8XVNIGpVXxC7nKgSMQrEQDjSDTuE9q7MxP
-	4rzrmJa/Ty94k9wW9V/Ko3f4Qzg+wMphyV8V2vzOx83T7pKi82SxxDcxE9NHoNY+98fRrT4dm/7
-	IpXlhMZVvPXBFsecEL+LsFpgszuxvgXx13KcmUHWpg8TYNmyVBgQaNGHN2Jn2LAdGZdfkWaAxhh
-	uZpph3I84WyF25maQvKVSTm7tV+Cy/dY8eljeJgnaSHyCCIeUwA3d1cJoCvavsZNnVrCQbDd5ZR
-	iAnT6834qfSO3ftJzen9uMePZ1kIkZVfJa9RtkHNZbdoaSwi0ONxYY3MOdnRTFtcL06C8aqsKwb
-	iD4E/y9rCQanpC1mPQsvE8kg49eyr6FXuZJG9br/OBWq2yOhaRQsQ131SetJC
-X-Received: by 2002:a05:690e:1509:b0:679:887f:a2af with SMTP id 956f58d0204a3-6802db14520mr11099d50.126.1796757117044;
-        Tue, 08 Dec 2026 11:11:57 -0800 (PST)
-Received: from zeppelin-x.sky.internal (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadb49esm216439d50.10.2026.12.08.11.11.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:11:56 -0800 (PST)
-From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-To: Cristian Marussi <cristian.marussi@arm.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
-	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-	Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	arm-scmi@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [BUG] x1e80100: SCMI perf fast-channel level requests closer than ~500 us are lost; CPUs stay at the lowest OPP
-Date: Tue,  8 Dec 2026 14:11:52 -0500
-Message-ID: <20261208191152.1085756-1-felipe.infante.de.castro@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <axhBw5Dn3V5I5dj3@pluto>
-References: <20261208040333.303678-1-felipe.infante.de.castro@gmail.com> <axhBw5Dn3V5I5dj3@pluto>
+	by smtp.kernel.org (Postfix) with ESMTPS id AF0ED1F0092B;
+	Tue,  8 Dec 2026 20:22:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761362;
+	bh=DE10ytacMweHyzx5qmLIVHUEo3p/Uo2zfEiwsd8oLRM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=i7fcJE/JRtPBYqbhhRecErz2c1n8LnvQ+MC2IXBN22bMgU334CCy6r+eDOCF8yEOt
+	 ZLGd3n2jEpUGaM+2ibz3R2qKNS1yVlT2HPSFnKTkYKxh6aoiWBsFiqxKTHCrFwQL49
+	 UXn1Zl23M0VNQNeqwRqScPbPV4DO7ivHtJYmrECwxkF+31ZRbmvyMVLx1irDPXLUqR
+	 OBzM6ihafbiHzI6ecNctDj5eCrTHCBHOPdkbeO3y0No14HuDc9IHIgKCJYmaOfCfRP
+	 NqEsfqABXy6f+aVn4WBkK3+Md+8wy0Q2q+viuB0YDavvyJphRcB4y11aeJSibhH1zZ
+	 Kij/G/L59ul/A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 410A051533;
+	Tue,  8 Dec 2026 20:22:41 +0000 (UTC)
+From: James Buck via B4 Relay <devnull+jbuck2005.gmail.com@kernel.org>
+Subject: [PATCH 0/2] hwmon: (scmi) Keep sensors on platforms without
+ SENSOR_CONFIG_SET
+Date: Tue, 08 Dec 2026 15:22:39 -0500
+Message-Id: <20261208-scmi-cfg-v1-0-05705bc92b5b@gmail.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -104,43 +84,76 @@ List-Unsubscribe: <mailto:arm-scmi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:arm-scmi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwML3eLk3Ezd5LR03bTEpBSLJKNEw9RESyWg8oKi1LTMCrBR0bG1tQB
+ 3SIZ0WgAAAA==
+X-Change-ID: 20261208-scmi-cfg-fabd8b2a1ea9
+To: Sudeep Holla <sudeep.holla@kernel.org>, 
+ Cristian Marussi <cristian.marussi@arm.com>, 
+ Guenter Roeck <linux@roeck-us.net>
+Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-hwmon@vger.kernel.or, linux-kernel@vger.kernel.orgg, 
+ James Buck <jbuck2005+linux@gmail.com>, stable@vger.kernel.org, 
+ Marek Vasut <marek.vasut@mailbox.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761360; l=1939;
+ i=jbuck2005@gmail.com; s=20261208; h=from:subject:message-id;
+ bh=wibCjZKFlSy67kQYJXa/JtbhzsXx+2C6dDfZBWXm+bg=;
+ b=jBQhqJcQqe1nybww8Pwp1FfZv1I/XNOqGRGkKa9D4BqGHWqlHCk53FNECkBp5280Rs1dWXqoT
+ apsGIpyKGPQA8vNSRx8IMuK2ctOEux9WvmGOKzaz6CES4V/GLIMo3oj
+X-Developer-Key: i=jbuck2005@gmail.com; a=ed25519;
+ pk=LmNzr/W1tT/QVymgnQF1QVNS3MKhPSgg38UOQ0gYYGw=
+X-Endpoint-Received: by B4 Relay for jbuck2005@gmail.com/20261208 with
+ auth_id=1805
+X-Original-From: James Buck <jbuck2005@gmail.com>
+Reply-To: jbuck2005@gmail.com
 
-Hi Cristian,
+Since v7.4-rc3 (and 7.3.7 in stable), scmi-hwmon enables every sensor
+with SENSOR_CONFIG_SET before it exposes the channel, and leaves the
+sensor out when that fails. Platforms whose firmware does not
+implement SENSOR_CONFIG_SET (it only exists from version 2.0 of the
+sensor protocol) fail it for every sensor, so they lose all of their
+SCMI hwmon channels and thermal zones. The thermal zones have been
+lost since 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they
+can be read"); 68af85b730f9 extended that to the hwmon channels.
 
-On Tue, Dec 08, 2026, Cristian Marussi wrote:
-> Nice analysis ! I have no clue if the FW has such a limitation on the
-> FCs minimum update interval (but it is plausible) and my guess is that
-> yes you will need most probably a Quirk at least up until this FW version
+The CIX Sky1 firmware on my Orange Pi 6 is such a platform.
 
-Thanks for looking at it.
+Patch 1 makes the sensor protocol ask the platform once, with
+PROTOCOL_MESSAGE_ATTRIBUTES, whether SENSOR_CONFIG_SET is there, and
+return -EOPNOTSUPP instead of sending it when it is not. Patch 2 keeps
+the sensor in scmi-hwmon in that case.
 
-I will send an RFC quirk then. What I have in mind is small: when the
-firmware reports no rate limit for the PERF_LEVEL_SET fast channel, set it
-to 1000 us in scmi_perf_domain_init_fc(), so that scmi-cpufreq passes it on
-as transition_delay_us the way it already does for a reported value. In my
-measurements 500 us still lost 1 request in about 1500 samples and 1000 us
-none.
+Patch 2 needs patch 1, so it may be simplest to take both through one
+tree.
 
-> I suppose such a Quirk will be probably be forever even if/when FW guys
-> will fix this and start reporting rate_limit_us.
+Tested on an Orange Pi 6 (CIX Sky1, sensor protocol 1.0) with 7.3.8:
+all 20 SCMI sensors and 13 thermal zones are registered and follow the
+load.
 
-Understood. Since the quirk would only fill in a limit when the firmware
-reports none, a fixed firmware that starts reporting one would keep its own
-value, so matching "0x20000-" forever should do no harm in that case. A
-firmware that fixes the drop without reporting a limit would keep the 1000 us,
-which costs some responsiveness and nothing else.
+Based on v7.4-rc6, as fixes for the current cycle; both patches also
+apply to hwmon-next. On Sudeep's for-next/arm_fw/updates, where SCMI
+moves to drivers/firmware/arm/scmi/, patch 1 conflicts in one context
+line only (devm_kcalloc() vs devm_kzalloc_objs()). I can send a version
+on that branch if that is preferred.
 
-Two things I cannot answer from here, for the Qualcomm folks on Cc:
+---
+James Buck (2):
+      firmware: arm_scmi: sensors: Report a missing SENSOR_CONFIG_SET
+      hwmon: (scmi) Keep sensors the platform cannot configure
 
-  - Is there a known minimum interval between fast-channel level writes in
-    this CPUCP firmware, and is 1000 us a sensible value for it?
+ drivers/firmware/arm_scmi/sensors.c | 12 ++++++++++++
+ drivers/hwmon/scmi-hwmon.c          |  7 ++++++-
+ include/linux/scmi_protocol.h       |  3 ++-
+ 3 files changed, 20 insertions(+), 2 deletions(-)
+---
+base-commit: a881f0a88e12fc971c84ea699875540ecc3681e0
+change-id: 20261208-scmi-cfg-fabd8b2a1ea9
 
-  - Is it specific to X1E80100? I can only measure a Surface Laptop 7, so I
-    would limit the match to "qcom,x1e80100" unless you tell me X1P42100 or
-    others behave the same.
+Best regards,
+-- 
+James Buck <jbuck2005@gmail.com>
 
-I will test the patch on this laptop before sending it.
 
-Thanks,
-Felipe
