@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796742357;
-	b=OyOyWIPDGAe1xa10fqZ8dR9C5UIyRkjNSh7XLyDCuCLSu/EH23hsS/1yyi8N8GTocvcC
-	 EKJ4rBvkhcCK+YVZvSOf+d/u0Hkz2uoh6bCnN2MK9JPV8iDTyIMGVFf2ZTFJJVVEf2gaJ
-	 CIyRHIYzhEU83EiD4PsRcrl7KVt+l1tjw+kmsxf5/Y6ieOMYxNKacCOy2PHzHb22KZ+FW
-	 7wHgXUQoLsgdXu972c8p//61HnTpYAR6SNnsOMd8Lqphxm2CvHAkNQtGwbOBTgUVCCYtq
-	 A8eSTCPvx8j05Ks+TB4iyZK4iDv7rigNrrzlgoj+f5nrpBZ6/lRcfI2+DbOUTe9H83w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742357;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XT/Su7PVIRp2MNclAynypho73a4stluDO3FaEJMUko4=;
-	b=sbxGNzjcFxBAVu7IkQzgh+APEPU+vGvNEZFXdjvt+waZcAJH3wU57iF00Vk7opW0kk1E
-	 KI5UHQ9wVvW49OTvZ4aAtElRaW6WxCu6ZT9x9Jw21pzoNYujIBIpKKgI3a9KeZgJt5QRC
-	 BRrrryZVypnjncmBT5MJCRuTDPJlS63PFLjanmAY2waWAWOFrS4RI5ouUGPwgBPCJa/9a
-	 QyLGe5f4a5GX1sEkvb83FlVIfjonN1E9lEEHz5/+k0lD1u2jh2jQQsNMUwOpPMhiDFI8N
-	 +ZqRjrVMbZtV3brTMz97vQeFHHzhOyOhZf9x3A7C2f0hvoSaaOFrB5qJoQDaxZ52pxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=i0k7GX6k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9808B606A31D
-	for <arm-scmi@vger.kernel.org>; Tue,  8 Dec 2026 15:05:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9808B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796751817;
+	b=Rf7hGsUZe+ewceXTRwNG9hNzbU8J1N81TkkVlrQOsGx0piY6WYypjefIUiJ80zIeMVjG
+	 Lcna2d//1E4JOlEEQHB7TGxLolKNJv2bcXGgX7drf6EzHx+tCgBxvyn35Rfq2Lb5TkQh9
+	 L0Dw5gDNbF6c3N2qASWfQiVhQqZ0mzJPTE+Gun0d9HxxRAdnjc+eDyTDEYHB7Gx7BAK1U
+	 4QA5VpGvb6wXWWipdlPNu1UlPo+ezIrelUmSIjKE9Pb6E4xj4Tgp7fJxkHCkSCG26AHM8
+	 SK8qGyAVvqBwmjFiPOYLngksFAUcwoNSxWFLlx1pEsDQunfhlgtyg3ooBzX1H4isF2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751817;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=z6rgSWhJXkwgxEtVcXB7Hl3HDHGASg10rvd6j5Ikd9E=;
+	b=IjlLTRyjQ4UlePt6roeIDEv5qDG73oB5uvTf8ScKiDTeddwAGnOa9SvCNBfoeVJKd2rR
+	 F5pRfA+hWDjTNArJgOA6jWfWtXDMLQjn8dgO1DACiVcG8P8nEbq/pZn8zKmiANCt7JqP7
+	 UgdY+tHsiKqLUEOWtJ8yHxw+GpZypwnCWLDLBjDFUu6aolZXZxZNgvKM5/TOPVgeJM5KI
+	 BMG2dKSOVhTh6dt2a+XL0fA+uyhxMaFqYrlUV0vL7BmgKNQxB9KL/z2bjPtcyhPQSkmNg
+	 mcHIyYlAp3RsL1haL/YytMjqN3QJBWNNfItypo+hSvfqqXBl2REO/BsuYaYLPOLvqDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZspE7JDt;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35D33606A31D;
+	Tue,  8 Dec 2026 17:43:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35D33606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=i0k7GX6k
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so7587043c88.1
-        for <arm-scmi@vger.kernel.org>; Tue, 08 Dec 2026 07:05:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796742356; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WgEsvPyhAYenP6UwDCp3j4plGYwznT0t7POYqXwr/NFoxiRGH+as49CuR19Gm9pdpe
-         SFEAG0A7TQy0SlbsqsuE50PBG/70X6Bjf8ih56xNwn4G3jzhdlFgz0DShRxe6nbTQwav
-         1tToRdcXU1RpFFeFL2oiM1blYEXLf37hnaaAgt0ewUOm0UrLdnwBGKVLcxLhBPXzaNS1
-         Kn2jl9kC/cAvHw41/YmkuhjcaVn8YPhjpdQxnNqrwO/J26jdJNklfkSTtNqEoN6LbqXX
-         ysv2dQk/VPutDr1kclUYitjlBTezgxUOcBOMcJ+7GeQkVwUnoo6E1bhd3dkumRNpq6EF
-         IlOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=XT/Su7PVIRp2MNclAynypho73a4stluDO3FaEJMUko4=;
-        fh=pJhqSe5DiO5FAVLTe9Fl2loL/aX0gKYlqeFy8blRUe8=;
-        b=lEbvCrWpx8my4kb6lapDHxal7Sk0X6r5n393S7MuRemgmPwUf4rNIj1ypWglVZT6Sx
-         r6E20fqaJx0/jNgPz67a1zT7Br6zjDhsNIqvoVW2xsf+ojr933pM71Gb2jDQ2cFmlQL0
-         D26ZoLvL8uckLiPth9bOm6PPjShHV4UDclsOJL63xWaep4uGV1/zL3lYlTsSJRd89y3a
-         gYVJGo9o6cTkbaL+0s17k1QWfC6hJhBSJ2HQJZBvYOt3U3VwYZGyAJfDYYldi3LtarZR
-         oEtsoP+JjX3040AqdIr6pKRWsatKNUYnChe72yBPbmoFI+tLrgF9khPZlxVwjRIesTce
-         qW8g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796742356; x=1797347156; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XT/Su7PVIRp2MNclAynypho73a4stluDO3FaEJMUko4=;
-        b=i0k7GX6kvTrhmemnQG2/Fo/uEjxTZBjRAfclX+R6PBRW3AtrdjY3Pu+ubn1isExMGJ
-         N6cIeRH2psNirHGOxUHWXKAKez7Gd57LkK0f2m0vtkuLQfztLn00kw6mo4j4pVzXl6iS
-         gqA1D1IEtjU4ukEwCRwUP1Tik+lrZ2mCCgpOqKo9JJGmP/HS14boLYHIsNaUm7+prrYN
-         BKibVR7CxrfWsVhNF24vFMRvYPhDxPd5F9cBKeR+QUzgdkwIcvFPCWrt43ib2JU8Mu4Z
-         Zz6efcQciqUbk7AvjCFxeTFBqfcXSh5pce6Rd+45wV/2LfRj8//s2Mgh8QaAfkIzE1vH
-         ECsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796742356; x=1797347156;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XT/Su7PVIRp2MNclAynypho73a4stluDO3FaEJMUko4=;
-        b=SRjmEX/jhASg7GXfReC3EIIyE+RHWhjcRG7TRS/OitvNBSaFx/bLCbNr08lJm0rmqz
-         c7IARrgRLjCErwTcbjipecwNmwaEZaCFJVN/SyJfAwCRANZYlHZEkhB+WZGbwnDsGoTJ
-         e9mxdwYANIIINTcC5OR3454mSiE+pcVH3124d4CWfYiWuSLHRoyEjdvSIlAi/e64h/eF
-         J3JVat4E/O8u2KETcw5NHw+eOeARMl83LZ9AYbiOyegaKDfZ6QedNWrO0+fXmCT6q6D3
-         XOuLUAYxxfZH+MHhboF/XV58Oq96RIhiMnGQdEkK0wMDs6j+cpKL8Hv+FjeeyECo+1DY
-         S9Iw==
-X-Forwarded-Encrypted: i=1; AL+hErEK+bX/ebt46NfUJ2nwrRQ5bKeS0c3yzLRkobYaqFM5ZyEnvpSe7SOZ//eNopAR3dg5znRMRJuzTg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8svlkLTIEJA20VcyRM7kl4hgkHwNqCz+8GjJRHr6PoqIzqotSd
-	y51wuY1mQ57+WhHd1/SeTx1kiargGqfhs285GixFFfmPa6TSZTxH27eyS//1u0lGLSufn+j/o5Q
-	DNizroJteAhBx21Vspk0RuAhQeIz1LRoEF+P4OX7bew==
-X-Gm-Gg: AZFdTZfgAc2R335ox6UyGxoGP5wKlK2oRzDe5SCiC18D5G7dh+e22YqIpJGXjKS5EP8
-	UTXIvrrlO/Ip+2mqaox25kK7OUkMtJ40fHFzHGctxwLBwH6AB9YqzYLi0C19ufppfveK5aN/0kQ
-	rQceUo5SVzJc7N08C0KEZu0A3oZmQc6mw20xme0mPbe5q3ay580qNqBOVvpdyvliGUKp+vst4gu
-	HviBA3nON+wtUCmWlIwxlnwznJTNkCWo6dkZmy58DneJbkhM2NlkEr0CvfNGQhbxQZa/s4WXi4T
-	QhvEF7UOOF9DekeuQLKEDP2OuIeAqSB8EsWT8RZJIi14uJ2/RrMBU56E2rHQBnq2aHejvEvNOSa
-	Xr/mx31XA2Ea2zyimjYLa6haq/yVS3YhOBvooYpOmy/ReFb8cjCCA9lenPEUgl/h79AwhdWXxbs
-	uHXcHakWwD0VpdSfzWoT3r/cNf
-X-Received: by 2002:a05:701a:845d:10b0:15e:6541:3099 with SMTP id
- a92af1059eb24-1b5d70c485fmr15656500c88.7.1796742355416; Tue, 08 Dec 2026
- 07:05:55 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZspE7JDt
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A8CCD1476;
+	Tue,  8 Dec 2026 09:43:33 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7DC4B3F86F;
+	Tue,  8 Dec 2026 09:43:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796751816; bh=EjG+Tq1efBEl1S6FlSFhueDXrsVOeLc5tRBhDqctIWI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ZspE7JDtnj4svXJFGENv8hcq2tufk+kEkL8RXSqHG9s/dFawYFQ8pltMqTRQYK8Zk
+	 hErB804bAvqxi+OBBPRHgL5TsFhpuEjbzqgdANmsUh1CrKTeHN+9X8cuKHnNUKRDv3
+	 iW533vQxKntHaMeUFAjMgmq7wMevuvVnBXL4v/HU=
+Date: Tue, 8 Dec 2026 17:43:31 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>, arm-scmi@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+	okerixx@gmail.com
+Subject: Re: [BUG] x1e80100: SCMI perf fast-channel level requests closer
+ than ~500 us are lost; CPUs stay at the lowest OPP
+Message-ID: <axhBw5Dn3V5I5dj3@pluto>
+References: <20261208040333.303678-1-felipe.infante.de.castro@gmail.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -105,151 +66,119 @@ List-Unsubscribe: <mailto:arm-scmi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:arm-scmi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208-nbelin-scmi-p2a-free-v1-1-030e1cbdf4de@baylibre.com> <axfvVUdsGCdCSnA-@pluto>
-In-Reply-To: <axfvVUdsGCdCSnA-@pluto>
-From: Nicolas Belin <nbelin@baylibre.com>
-Date: Tue, 8 Dec 2026 16:05:43 +0100
-X-Gm-Features: Aa3M54rCIZj8Ter2sjKV7V5ak0wlZL8RFoxIcgb9iTjBujb-MQr4NRLzV9MenHM
-Message-ID: <CAJZgTGFCHvsfWwh+_PLc3O8LX+Ay+U_FNSsc--40BNqLRycQ8A@mail.gmail.com>
-Subject: Re: [PATCH] firmware: arm: scmi: Mark the mailbox P2A channel free at setup
-To: Cristian Marussi <cristian.marussi@arm.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>, Jonathan Cameron <jic23@kernel.org>, arm-scmi@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, clegoffic@baylibre.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208040333.303678-1-felipe.infante.de.castro@gmail.com>
 
-Hi Cristian,
+On Mon, Dec 07, 2026 at 11:03:33PM -0500, Felipe Infante de Castro wrote:
+> Hi,
+> 
 
-Thanks for the review,
+Hi,
 
-Le mar. 8 d=C3=A9c. 2026 =C3=A0 12:51, Cristian Marussi
-<cristian.marussi@arm.com> a =C3=A9crit :
->
-> On Tue, Dec 08, 2026 at 11:42:06AM +0100, Nicolas Belin wrote:
-> > The platform only writes to a free P2A (platform to agent) channel, and
-> > the agent frees it after reading each message. Nothing sets a channel's
-> > initial state, so it can start busy, for instance when its memory is
-> > left uninitialised. Such a channel is never freed, so every message
-> > sent on it is dropped.
->
-> Hi Nicolas,
->
-> Correct, but the SCMI Platform server, which would have been up an runnin=
-g
-> before the Linux Agent, and which DOES own the P2A channel initially, sho=
-uld
-> have initialized that bits to zero right ? since the platform is definite=
-ly
-> the initial P2A owner at the end of boot.
+> On a Microsoft Surface Laptop 7 15" (X1E-80-100), a CPU cluster sometimes
+> stays at its lowest OPP (710400 kHz) although the last PERF_LEVEL_SET the
+> kernel wrote to the fast channel asked for the highest one. Since the
+> governor's request does not change, nothing is written again, and the
+> cluster stays slow until the next change of request. It looks like the
+> firmware drops a level request that arrives shortly after the previous one.
+> 
+> Setup
+> 
+>   Kernel: 7.3.6 distribution kernel (Omarchy 7.3.6-43), not mainline. It
+>   carries the "cpufreq: scmi: boost" series from Qualcomm among other X1E
+>   patches. I can retest on mainline or linux-next if that helps.
+> 
+>   arm-scmi: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
+>   Quirks enabled: perf_level_get_fc_force, clock_rates_triplet_out_of_spec
+> 
+>   scmi-cpufreq with fast switching, schedutil. The firmware reports no rate
+>   limit for the domains or the fast channels, so transition_delay_us is 0
+>   and schedutil/rate_limit_us ends up at 45 (cpuinfo_transition_latency is
+>   30000 ns).
+> 
+> How I measured it
+> 
+>   A user-space probe pinned to CPU 4 sleeps 5-100 ms, then spins for 3 ms
+>   counting loop iterations, and reads scaling_cur_freq before and after and
+>   cpuinfo_cur_freq after. A sample is "at the lowest step" when
+>   scaling_cur_freq was the same before and after, yet the loop ran at the
+>   speed of 550-850 MHz.
+> 
+>   Alongside, a trace of scmi:scmi_fc_call, power:cpu_frequency and
+>   power:cpu_idle (CPUs 4-7), trace clock mono, 123 s, uclamp.min 1024 on the
+>   probe so the request is the top OPP. Perf domain 1 is CPUs 4-7; it got
+>   36562 PERF_LEVEL_SET calls in that time.
+> 
+> Result of the trace
+> 
+>   2045 samples with a steady scaling_cur_freq; 180 at the lowest step.
+> 
+>   In all 180, the last PERF_LEVEL_SET for domain 1 before the spin was
+>   level 15 (4012800 kHz). In 178 of them the request before that was
+>   level 0 (710400 kHz). The fast-channel readback after the spin
+>   (PERF_LEVEL_GET) was level 0 in 175 of the 180.
+> 
+>   In the 1031 samples that ran at full speed, the readback was level 15 in
+>   1029.
+> 
+>   Rate of samples at the lowest step by the time between the last two
+>   PERF_LEVEL_SET calls before the spin (last one = level 15):
+> 
+>       0 -  100 us:   42 of  92  (46%)
+>     100 -  200 us:   69 of 382  (18%)
+>     200 -  500 us:   62 of 309  (20%)
+>     500 - 1000 us:    5 of 286  ( 2%)
+>    1000 - 2000 us:    1 of 340
+>        > 2000 us:     1 of 634
+> 
+>   One example (times relative to the start of the spin):
+> 
+>      -2496 us  PERF_LEVEL_SET domain 1 level 0   (from CPU 5, idle)
+>       -946 us  PERF_LEVEL_SET domain 1 level 15  (from CPU 6, idle)
+>       -586 us  PERF_LEVEL_SET domain 1 level 0   (from CPU 1, idle)
+>       -451 us  PERF_LEVEL_SET domain 1 level 15  (from CPU 4, idle)
+>          0     spin starts; runs 3 ms at about 700 MHz
+>      +3008 us  spin ends; PERF_LEVEL_GET reads level 0
+> 
+> Raising the governor's rate limit removes it
+> 
+>   Same probe without tracing, Performance profile, 2 x 60 s per setting:
+> 
+>     schedutil/rate_limit_us    samples at the lowest step
+>         45 (default)             35 of 1502  (2.3%)
+>        100                       36 of 1546  (2.3%)
+>        200                       17 of 1445  (1.2%)
+>        500                        1 of 1542  (0.1%)
+>       1000                        0 of 1322
+>       2000                        0 of 961
+> 
+>   It is independent of boost (same rate with cpufreq/boost at 0) and it also
+>   happens with lower caps on the request. Disabling the cpu-sleep-0 idle
+>   state reduces it to about a third; I do not know why.
+> 
+>   For a steady single-threaded load the effect can last the whole run: a
+>   pinned one-second "openssl speed" run now and then comes out at 18% of
+>   its normal result.
+> 
+> Question
+> 
+>   Is there a minimum interval the X1E firmware needs between fast-channel
+>   level writes? If so, should it be reported through the fast channel's
+>   rate limit, or does this want a quirk that sets one (500 us or more, from
+>   the numbers above) for this firmware?
 
-Zero is actually the problem: bit 0 of the channel status is "Channel
-free" (4.1.2), so 0 means busy. On our platform the boot loader zeroes
-the SCP memory before starting it, and SCP-firmware only initialises the
-channels it completes, so the agent finds its P2A channel at 0, busy. To
-leave it free, the platform would have to write 1.
+Nice analysis ! I have no clue if the FW has such a limitation on the
+FCs minimum update interval (but it is plausible) and my guess is that
+yes you will need most probably a Quirk at least up until this FW version
 
-The spec does not say who initialises the channel status, only that a
-busy channel is owned by the callee and that the callee marks it free
-(4.1). Could this be settled in the spec, with the role of the platform
-and of the agent before the first message?
+ arm-scmi: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
 
->
-> Moreover the P2A channel is unidirectional so the channel busy bit could
-> only have been set previously by the platform, thing that is not possible
-> if the platform has just boooted, so it SHOULD be safe for the platform t=
-o
-> just zero initialize that bit on start...
->
-> Having said that, this is clearly the best way for the Agent to setup
-> things properly workarounding FW BUGS...
->
-> BUT...
->
-> ... what if there was really an initial Notification sent by the
-> platform BEFORE the Linux Agent booted and that notification is now
-> pending in the P2A buffers ?
->
-> This patch solves the issue on a non-INITIALIZED channel with spurious
-> bits BUT kills any early pending notification delivery, or am I missing
-> something ?
-
-Notifications are disabled by default on initial boot of an agent (e.g.
-3.4.2.7, "On initial boot of an agent, these notifications must be
-disabled by default to that agent"), so the platform has nothing to send
-to a starting agent.
-
->
-> > The agent owns the P2A channel while it is busy, so free it at setup,
-> > before its mailbox is requested.
-> >
-> > Fixes: 4d09852b6f01 ("firmware: arm_scmi: Add support for notifications=
- message processing")
-> > Signed-off-by: Nicolas Belin <nbelin@baylibre.com>
-> > ---
-> >  drivers/firmware/arm/scmi/transports/mailbox.c | 3 +++
-> >  1 file changed, 3 insertions(+)
-> >
-> > diff --git a/drivers/firmware/arm/scmi/transports/mailbox.c b/drivers/f=
-irmware/arm/scmi/transports/mailbox.c
-> > index b12bd07c2867..2c2c904236e0 100644
-> > --- a/drivers/firmware/arm/scmi/transports/mailbox.c
-> > +++ b/drivers/firmware/arm/scmi/transports/mailbox.c
-> > @@ -212,6 +212,9 @@ static int mailbox_chan_setup(struct scmi_chan_info=
- *cinfo, struct device *dev,
-> >               return ret;
-> >       }
-> >
-> > +     if (!tx)
-> > +             core->shmem->clear_channel(smbox->shmem);
-> > +
->
-> Indeed, here you are clearing that bit even BEFORE requesting the channel
-> so before any possible P2A Notification related IRQ is served (in the hyp=
- it
-> was a real pending Notification)...
->
-> ...but in turn this opens a can of worms I think because the SCMI core
-> initializes all the available channels BEFORE allocating the pool of free
-> xfers...so any such early pending notification would be lost anyway O_o
-> (in that case a clear channel is issued from the core before bailing out)
->
-> And having a look at that logic, it seems apparrent that indeed the
-> channels needs to be created BEFORE scmi_xfer_info_init() is called to
-> allocate xfers (like it is now) BUT at the same time those channels
-> should NOT be activated until after xfers are allocated...logic that is
-> currently not existent...
->
-> So, on one side your patch kills a possible early pending notification
-> while trying to fix a FW BUG where the platform did not properly clear
-> those bits, while on the other side we would fail to process such first
-> early initialization anyway. (but clearing the channel)
->
-> Am I overthinking ? :P
->
-> Last but not least, this patch workarounds the problem at the transport
-> layer in the mailbox transport driver, while this bug would affect any
-> SHMEM based transport, so if we decide to proceed on this path and have
-> the agent clearing those bits at channel setup time while ignoring any
-> possible killing of real early notifs, I'd say that would be better to
-> for this clear-ops to be done at least somewhere in the core, after
-> channels_setup is performed for all transport, by using scmi_clear_channe=
-l()
->
-> ...and I would also throw a nice FW_BUG printout whenever that bit is
-> found set on agent initialization before clearing it...
->
-> Thanks,
-> Cristian
-
-Agreed, I will move it to the core in v2.
-
-I would rather not print a FW_BUG, as the channel is busy at every boot
-on our platform. What do you think about that?
-
-The channels being active before the xfers are allocated looks like a
-separate issue to me, so I would leave it out of this patch.
-
-Would that be fine with you?
+...but given that AFAICR the above reported FW version 0x20000, derived from
+BASE.impl_version, has NEVER been properly updated in the past even when the
+FW had been updated and bugs fixed, and give that is all what is needed for
+Quirks to be matched against a FW, I suppose such a Quirk will be probably
+be forever even if/when FW guys will fix this and start reporting rate_limit_us.
 
 Thanks,
-Nicolas
+Cristian
