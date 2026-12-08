@@ -1,98 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796702620;
-	b=KeF8RLRRYms1U5BdEzGwe3DOA+VCFEIehnuQHBQQABbXNvLjJOOay+qbYrBrsQtgA+T3
-	 JQi3+gFfLz/otQNOIfppHZyOVJ3rmBHDu9pmCHHokESh1RYIQra0POzLEu3SaWJRxH0Ej
-	 MMPYp1zxqL+nfYqb8zdGqRo7gEwGD45nFPOhXZrs9jix5D4D0LR6Fn7eLJMcZ44a2cx3X
-	 fYb1bwCvqXbQTIamH1AnscH2eLjJXtwQsJNqXV9CJqJcWotkEenYsm4MDiWAZOMHKlMwf
-	 t8IeqNc4sgRw/A/ngpMYEjHNR6MlFuFj53OMgGWFjys1RNSGknSEJS9xSqrnf3dOjFw==
+	t=1796726542;
+	b=FMg2w1WBsRQ4J1QsQos2RENljGr7Z/f5AUmBn48y05/FB4vQVjQo4MSyGtjrEuHttt29
+	 qLMlTR1NIQhbjeyMxhuKBVjfE6kBfZjdLfe3JF1kRLaO96V9XWFqBs4IVsZcocxIl2rSY
+	 MDd2MqZvxVIuFAPu5t8VfsOJ90Zi4O/EXX4mO3IJ2zhXwzhDiN5o4Uhl705wMFtwSBt3v
+	 Mrr1eZ2HBXIAvgEhJtvVSzCCI8h7A6t8T32Zdv2MBvSF6j7zTzFN0FDlkfo5OXx9Cet9u
+	 3Ketv2Xgm0LQnVAKKniKfs2+RkgWYXjoFGEX2HZohOg9ZZj5uuFdqWephXwQufe3CUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796702620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vGNwGhNSVzqxPwFs+DM7daijJevjV+uumY1ghCg/ZxQ=;
-	b=ybitRfuW8IVBJwlDGYXmdLWKgM5BOjHTqgPsTHeS526WOubt0kR5ZuarBKsTEQoGEGEG
-	 heL4hGWtWxbqLKUsR0geKnn9Y72Vc94W3oN0XW6gBY5BXtScLfqLWWNxfPEUQBRZpQeGb
-	 nnjAX1Is7DOesTyt7nIWhR9qj7qyZKrYP3UhfhMPY9+d8cMvzW4j7vtfzrrVKGNfk+Uyi
-	 5oHnN1T1ehFMoSI7d6knuFzZphE0GoSQTdHHA8+bAGyOKCfUOD9cy6THN4pYyRCAEFBF0
-	 ohFeMfQhKG2JEdcpMQblVwqb4AbP24dfXLcxr3/VcFmeXN/NvyqLWlF8m2GBKvb3QEg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=GKR5XFxBHeoR9y27J4BDP3NtE9EFM+SdpvPLzw0Bmt8=;
+	b=LcrdsnoRO0aF+K4znESG2E/SG2ECvoGVL1bnqAWnBv7IjsFvMxl9XccpTc5zhkSaOulH
+	 qjJYl20pkDODm9QCYilxcF3tC3Vd2H8SQF4bn0ZA0lIPkvU/NlxyLPUPUbVT1cDsWl/40
+	 /VcRtrcu4qlBaHHno1Lcg+bLs1BmSlWRAYLFq3aAz2OKEGXPPFb2l4Wy/JRo8lmNg7VkZ
+	 4d0KU6nAoRGyVZD3Fxh7v5uIyKCyGWefCSa4bdMg/hkwmMJquao+7xWIzi15wgUeEG0Ci
+	 37a8rDyyxkLrpfIPTvlO2pcM6IkcpCM28hCozfCE8ub9ui6EoRHe1b+s2o/5KV2q4bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAud668S;
-	arc=none smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FLgBMCTG;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9136E606A32F
-	for <arm-scmi@vger.kernel.org>; Tue,  8 Dec 2026 04:03:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9136E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50876606A31D
+	for <arm-scmi@vger.kernel.org>; Tue,  8 Dec 2026 10:42:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50876606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAud668S
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67da62357acso425142d50.0
-        for <arm-scmi@vger.kernel.org>; Mon, 07 Dec 2026 20:03:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FLgBMCTG
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a32576da88so2621921f8f.3
+        for <arm-scmi@vger.kernel.org>; Tue, 08 Dec 2026 02:42:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796702619; x=1797307419; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vGNwGhNSVzqxPwFs+DM7daijJevjV+uumY1ghCg/ZxQ=;
-        b=OAud668Sl9YHhY+KpKcIH2qaIXT0HL/qHHyo0QfAP6OmWL3Gsr+lawvub/zczUg1RB
-         SdOo5SjIH4Tr+T4sogecq+Eeox1DaepOrFjP+jy6+Yidjx+JyAYeuEy4AXwrhfVtEVx2
-         GKEAqiQtyjUO0xClY6cu+E4P7oTwTWhRwTixJ0Hzqs/BNf1wtybQLfZWw42ikxZXJlLX
-         fvyhxzLsNzMlwR5JuTysmynb7K/wsrf+5C8Dr+8Kv42urqwFikSG8Z1/gGLavx9Hgf8G
-         dsLLfLS8zLqCSTtyNcaDLFiejxIMVdvVIA7GmixisP8AU3dkCVTwugj0+29EA27uKlLC
-         skhQ==
+        d=baylibre.com; s=google; t=1796726539; x=1797331339; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GKR5XFxBHeoR9y27J4BDP3NtE9EFM+SdpvPLzw0Bmt8=;
+        b=FLgBMCTGvB8qlfKvs87P/X+X3cXK8r+b77/vDH0bklb9p/AgNvD9xMoksbhu7/1Sb8
+         khGaXLQsbFW2YZ1WDCRvG/GvU8wtb3J2DJm4cUcBPODIOteMeRYRf5nyR5/yXn+zmYIy
+         LYIbvIJ1ZLLY6IVZUfyKls/Dk7sgEoHWk3Xmquv06gGwV7qahYvsKnBoRSbcKo94pOxA
+         AzItZVMljjE7/5qZ5yLs98NApQ9QeD1lSmMofRuXoiqwj76zXGTyLusP/chuG+0itWzc
+         6GU/WGuj8eFGxwVnIHEEWQ5N6CeXMejFwF14O+aE3PRYREEmijwChDoUw/vmIpBcM2XC
+         1fcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796702619; x=1797307419;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vGNwGhNSVzqxPwFs+DM7daijJevjV+uumY1ghCg/ZxQ=;
-        b=aEi5yStV4asQp/aT9aY6k/Eb0nhVNw5Gzzgd1V/uCJJGCtYd+ooaiEEfjqSK31VvQM
-         +67Y3H3rDuW5HcIgrPAVd40QzyWJVezkYV39nZgTGeaKD3GtL2fANBW53foCCnuvuqOu
-         efdSC8ye1thF0R0d2PavsPtYPN3aLcQhDnCaCerxSeuYNq2SxURFF9ssPnBatlCSfLRf
-         SZEEpwjm4y2n/zJCMSVr5cL6Qa15jaRpHHPe/4eLEMbBdmixwP89RrFy2iBArILCgQje
-         e8Ne0he5A6laRq0hfszzWsafr/U67PT4J4xzA6zatyykbjjn7BkY9C9iwNt5Xbs6qTeE
-         VIvQ==
-X-Forwarded-Encrypted: i=1; AL+hErFTVtHzG7Dla+ZB/r+zZ5bwIrKS/sVSR01rk+/tGdA5ngMJF5xP4UstkDt3TOPC8niaPfMpD1bJBg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEe5/yUbALGMlSU3XuPPaAqX2RiDGwnEyvhKJpxibSqoxlCk8uO
-	bdvigc8DPbrVVkUBYmiLmdnCYN6huTcLy+9gBvotdjiTvwNsU0tKqRt0
-X-Gm-Gg: AZFdTZf8FOIO3JrCOlqR0eiex2kljQoRyn5y8XxltjIiRc/3JbY3XE5DZdm/uZSKMig
-	d0vsShaKY2X5WMvOnMj7mFSnJcMwha7BAtrUfRwIlrbqLwr0kzP96F4g+6n5ZI7ruIvaOMqogFp
-	N2Q38gLucNWuvCwXJeHuQhBUpYYY3clKYco5A0rQ+W0uCRXm5PmtgHTcNrS2HBlDu22UGIRBpnB
-	kXYGRTeOw5RkJ2dvHiecRuEBx+P4YVJqKnFiUHlY+eCkpDyEQ/N4mQT0ApNni/1Uv0+Qgkk3guM
-	Gq9QmBhe6WX5mFOtaUQWYu0G1UHYb6Jxgn0IilIOhxJGwoqOm7SWthyDlOAYn1fSgCWgSQ4etos
-	E9UFh0oxBw6TzFkOivK1QMZFAdtkXmVI450p0dkRdtNTdmz5yDlTEO074ANfGPgJmSpcGfDgnA5
-	SYr7uFbmZmp0QT0L4lGOLVi8Ld0ZD6aSAzkqRyatRsEp5BVBve+lNBHXaKv3FhZKjmWlmhhTlF6
-	r8mQs0WU2VPbnrhvVgadmdEbfpdAFx/8OCZcxsOfqTyu9vCq0jR0nqyADx/2PuiV+UINAxd0d+r
-	izvqx8BFbt2eFhiu23HjWqb1/Dd9ZMQuApLEtUPXnRKJtgY2F+pO6vnXEmc3hvbVrO3qBmn48QR
-	Yi0qL2crlwrfyYoBF2ubQPdtetMCVBzjOCY/xgrsvTnY19t1E2K2N1b43pK7S
-X-Received: by 2002:a05:690e:1242:b0:680:168a:99dc with SMTP id 956f58d0204a3-680168a9f62mr1063163d50.23.1796702619579;
-        Mon, 07 Dec 2026 20:03:39 -0800 (PST)
-Received: from zeppelin-x.sky.internal (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd2c6fcsm5691609d50.22.2026.12.07.20.03.38
+        d=1e100.net; s=20260707; t=1796726539; x=1797331339;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=GKR5XFxBHeoR9y27J4BDP3NtE9EFM+SdpvPLzw0Bmt8=;
+        b=l93DE8wZN4BY1VvWiAV7LLW4yyecsezv2ltLCsQayio1UYa+eTcn/EwfYeLKYg63ge
+         x1uRuI8bTlMDmJhsLf6KCuNT+mkel73U1FJ5fJJ/sBaKaoZk82w0l45mzAR8hrAghIlP
+         6ejPwBkHn4842UHDVT89xyOLsgOTpnWehFqVm6GpY5VSRB8IY697ljkbKsojqTQRtVdR
+         U3yBNJWnk/8/8WwcwrsO0ummbuDlAHYwTn+AWnpYf0jnMOXfStZ8pOnymCq3QApeu51c
+         iX7bjPAkEdB86eQ3lpYjeODPPGOJxPQwD7/xtjizoy0UMtPycwrL33XRJ5VqaHu+PBfb
+         nRNw==
+X-Gm-Message-State: AB4q+uG/srw4OvCajkOFQI7Jgn3zOUHg5le5IRmRaSHzZI66bAlAfLRi
+	Km6XXrIQ8EYzEYbgR4UCNX6+Xu/kJb7VqGpkUbTpkQg1yHqUULS5n2FUQt3CODosbITG0WO+ypk
+	zIMmY
+X-Gm-Gg: AZFdTZfvlc8zPIPbMm74JBsVh2QtOU8GvZa3OYABoKutb1x9fKFj5ROyaLV2o7FM0nm
+	hFyxoFRntNjTLdw2TPsdMJJwUMbEuMBhaAOYNivSHwbIa4fPX6t0IRSEbHiZVMy6Wktlllrpa/+
+	fpAhatDW4NdTVD0FfYy/sscfDuWL4EuIOsg/gnhTblpO4h6R2f7woryVyfbJI+tI9NnjFIszFmy
+	3+HTeYwFnxCOPCrufccj+XVx8a+IGfAVdDiVxnf/pbMQ8TVzB44MGHJYQUvTmJJF1p3SFjxocBA
+	jSzsDKFOiLmuUaaLl5RA8UM9qEElv0yHYoX54ypZJZOximUDRv/ey9zihlRXfBkRFbUaOtaXhuB
+	3n2AcDCDToopZZRn2+jli61n8ybDalpZ8r5/JnGvWfhiZO7DCzqJptMk/A66QAqBHAtLbVMU1tr
+	5899kxPONtYunaMtADnesMG97mjVwHryGup56BMbbTfiKpxuVp1p/T6/ydCUVyMg3IK9wL8fpLH
+	scC3bGG0p4j+ZQr1VH4CCRH20Bp+K2u7Z07kDYp/vnFQFjpioYNoWlr8nABpe3Qd33DeWN792hA
+	O/kbNC7TNXJVNfx4F2BbjHTe3IYLyupmELIFXoz4koIKrq6vd+A8caq35B+gcg==
+X-Received: by 2002:a05:6000:4a0e:b0:490:2033:1477 with SMTP id ffacd0b85a97d-4d1eb403ae9mr28039160f8f.56.1796726539486;
+        Tue, 08 Dec 2026 02:42:19 -0800 (PST)
+Received: from [127.0.1.1] ([2001:861:c12:13d0:cda8:4192:43e5:8e34])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0c9sm29031670f8f.28.2026.12.08.02.42.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 20:03:38 -0800 (PST)
-From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>,
-	Sibi Sankar <sibi.sankar@oss.qualcomm.com>
-Cc: Cristian Marussi <cristian.marussi@arm.com>,
-	Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	arm-scmi@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	okerixx@gmail.com
-Subject: [BUG] x1e80100: SCMI perf fast-channel level requests closer than ~500 us are lost; CPUs stay at the lowest OPP
-Date: Mon,  7 Dec 2026 23:03:33 -0500
-Message-ID: <20261208040333.303678-1-felipe.infante.de.castro@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Tue, 08 Dec 2026 02:42:18 -0800 (PST)
+From: Nicolas Belin <nbelin@baylibre.com>
+Date: Tue, 08 Dec 2026 11:42:06 +0100
+Subject: [PATCH] firmware: arm: scmi: Mark the mailbox P2A channel free at
+ setup
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -102,108 +91,55 @@ List-Unsubscribe: <mailto:arm-scmi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:arm-scmi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-nbelin-scmi-p2a-free-v1-1-030e1cbdf4de@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIAP3eF2sC/x3MQQqAIBBA0avIrBvQWVR0lWhhOtZAmShEIN09a
+ fkW/1conIULTKpC5luKXLHBdArcbuPGKL4ZSFNvSI8YVz4kYnGnYCKLITOjGQdvnR6cDT20NGU
+ O8vzbeXnfD+KAxlVmAAAA
+X-Change-ID: 20261208-nbelin-scmi-p2a-free-187dac07caf6
+To: Sudeep Holla <sudeep.holla@kernel.org>, 
+ Cristian Marussi <cristian.marussi@arm.com>, 
+ Jonathan Cameron <jic23@kernel.org>
+Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ clegoffic@baylibre.com, Nicolas Belin <nbelin@baylibre.com>
+X-Mailer: b4 0.17-dev
 
-Hi,
+The platform only writes to a free P2A (platform to agent) channel, and
+the agent frees it after reading each message. Nothing sets a channel's
+initial state, so it can start busy, for instance when its memory is
+left uninitialised. Such a channel is never freed, so every message
+sent on it is dropped.
 
-On a Microsoft Surface Laptop 7 15" (X1E-80-100), a CPU cluster sometimes
-stays at its lowest OPP (710400 kHz) although the last PERF_LEVEL_SET the
-kernel wrote to the fast channel asked for the highest one. Since the
-governor's request does not change, nothing is written again, and the
-cluster stays slow until the next change of request. It looks like the
-firmware drops a level request that arrives shortly after the previous one.
+The agent owns the P2A channel while it is busy, so free it at setup,
+before its mailbox is requested.
 
-Setup
+Fixes: 4d09852b6f01 ("firmware: arm_scmi: Add support for notifications message processing")
+Signed-off-by: Nicolas Belin <nbelin@baylibre.com>
+---
+ drivers/firmware/arm/scmi/transports/mailbox.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-  Kernel: 7.3.6 distribution kernel (Omarchy 7.3.6-43), not mainline. It
-  carries the "cpufreq: scmi: boost" series from Qualcomm among other X1E
-  patches. I can retest on mainline or linux-next if that helps.
+diff --git a/drivers/firmware/arm/scmi/transports/mailbox.c b/drivers/firmware/arm/scmi/transports/mailbox.c
+index b12bd07c2867..2c2c904236e0 100644
+--- a/drivers/firmware/arm/scmi/transports/mailbox.c
++++ b/drivers/firmware/arm/scmi/transports/mailbox.c
+@@ -212,6 +212,9 @@ static int mailbox_chan_setup(struct scmi_chan_info *cinfo, struct device *dev,
+ 		return ret;
+ 	}
+ 
++	if (!tx)
++		core->shmem->clear_channel(smbox->shmem);
++
+ 	cl = &smbox->cl;
+ 	cl->dev = cdev;
+ 	cl->tx_prepare = tx ? tx_prepare : NULL;
 
-  arm-scmi: SCMI Protocol v2.0 'Qualcomm:' Firmware version 0x20000
-  Quirks enabled: perf_level_get_fc_force, clock_rates_triplet_out_of_spec
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20261208-nbelin-scmi-p2a-free-187dac07caf6
 
-  scmi-cpufreq with fast switching, schedutil. The firmware reports no rate
-  limit for the domains or the fast channels, so transition_delay_us is 0
-  and schedutil/rate_limit_us ends up at 45 (cpuinfo_transition_latency is
-  30000 ns).
+Best regards,
+--  
+Nicolas Belin <nbelin@baylibre.com>
 
-How I measured it
-
-  A user-space probe pinned to CPU 4 sleeps 5-100 ms, then spins for 3 ms
-  counting loop iterations, and reads scaling_cur_freq before and after and
-  cpuinfo_cur_freq after. A sample is "at the lowest step" when
-  scaling_cur_freq was the same before and after, yet the loop ran at the
-  speed of 550-850 MHz.
-
-  Alongside, a trace of scmi:scmi_fc_call, power:cpu_frequency and
-  power:cpu_idle (CPUs 4-7), trace clock mono, 123 s, uclamp.min 1024 on the
-  probe so the request is the top OPP. Perf domain 1 is CPUs 4-7; it got
-  36562 PERF_LEVEL_SET calls in that time.
-
-Result of the trace
-
-  2045 samples with a steady scaling_cur_freq; 180 at the lowest step.
-
-  In all 180, the last PERF_LEVEL_SET for domain 1 before the spin was
-  level 15 (4012800 kHz). In 178 of them the request before that was
-  level 0 (710400 kHz). The fast-channel readback after the spin
-  (PERF_LEVEL_GET) was level 0 in 175 of the 180.
-
-  In the 1031 samples that ran at full speed, the readback was level 15 in
-  1029.
-
-  Rate of samples at the lowest step by the time between the last two
-  PERF_LEVEL_SET calls before the spin (last one = level 15):
-
-      0 -  100 us:   42 of  92  (46%)
-    100 -  200 us:   69 of 382  (18%)
-    200 -  500 us:   62 of 309  (20%)
-    500 - 1000 us:    5 of 286  ( 2%)
-   1000 - 2000 us:    1 of 340
-       > 2000 us:     1 of 634
-
-  One example (times relative to the start of the spin):
-
-     -2496 us  PERF_LEVEL_SET domain 1 level 0   (from CPU 5, idle)
-      -946 us  PERF_LEVEL_SET domain 1 level 15  (from CPU 6, idle)
-      -586 us  PERF_LEVEL_SET domain 1 level 0   (from CPU 1, idle)
-      -451 us  PERF_LEVEL_SET domain 1 level 15  (from CPU 4, idle)
-         0     spin starts; runs 3 ms at about 700 MHz
-     +3008 us  spin ends; PERF_LEVEL_GET reads level 0
-
-Raising the governor's rate limit removes it
-
-  Same probe without tracing, Performance profile, 2 x 60 s per setting:
-
-    schedutil/rate_limit_us    samples at the lowest step
-        45 (default)             35 of 1502  (2.3%)
-       100                       36 of 1546  (2.3%)
-       200                       17 of 1445  (1.2%)
-       500                        1 of 1542  (0.1%)
-      1000                        0 of 1322
-      2000                        0 of 961
-
-  It is independent of boost (same rate with cpufreq/boost at 0) and it also
-  happens with lower caps on the request. Disabling the cpu-sleep-0 idle
-  state reduces it to about a third; I do not know why.
-
-  For a steady single-threaded load the effect can last the whole run: a
-  pinned one-second "openssl speed" run now and then comes out at 18% of
-  its normal result.
-
-Question
-
-  Is there a minimum interval the X1E firmware needs between fast-channel
-  level writes? If so, should it be reported through the fast channel's
-  rate limit, or does this want a quirk that sets one (500 us or more, from
-  the numbers above) for this firmware?
-
-  I use rate_limit_us = 1000 as a workaround. I am glad to test patches or
-  to collect other traces; the raw trace (5 MB compressed) and the probe
-  are available.
-
-Thanks,
-Felipe Infante de Castro
-
-The measurements and this report were prepared with the help of an AI
-assistant (Claude Fable 5.2); I ran everything on my own laptop.
