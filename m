@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984209;
-	b=TYCTDFT29aROErMAGbnQkVNrlW60aQ4baTQD4/nwpRK2/ZFETAYoxkk4Z7LAwGpHyJFL
-	 HAlcKU29imXlUIBxI0ztdsi5bYWvGRtWPegsvXaI8cUELAroDgJDKW4FZhon0VY6PnBl7
-	 NwyNO+VmV2nhiq+TrmaAPhW74SeGMuaxDJZP4WTD8PfRwHt/6o7zUb+OMNfwpdRdNpFVb
-	 cjg4kibqVaO9aAhrKKYNBDUEhEmqN2dsGwV9HbY2n0YYKmIaXEJJeUPYPR2KjGXs8G1Sb
-	 L/iZR49fPKWpMZcfzee/Yex5d15MgOn+0zHfOMRjqbWwDCqOBfC0tJXSlzQM8pGfang==
+	t=1796984212;
+	b=LKiqSdxf/aLPIJpMnl6ayQ9FlMqkVEY9ArhQ0PaYDPpWkykMP+t1y5J1xDp503J/tyfa
+	 31vQC/KKkfmc6nkRRN/s10Mhd7ujvJOwbFdNDbQFbaXqXRWW7/tKCEqN4G0JQRd/fks/C
+	 ftTAQzHSTRYvYkhAFQ4AhCrNpkgb9SkLjtOhKg2NhnaDtmkHu5FXZeFI37lFX0/ZI96KM
+	 UAxb1WKRxG9AMAZ0pV40iBUnDT7j/B3fIyjaDlCL8VwtGVDbI0Q0SKaZmvuXPXFOo5epx
+	 dd0T0zWAkBd5K18JoBA+xVjjNar94LJMZG6B/OTBWU6A9ZSkwxdFf4C9eJr3+ZCxA7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984212;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AJ84lZil9KVbwjAv85JRNiAmLGtKJLsbirb+qbEuIdY=;
-	b=tNvHOA5SSgSQO/WUfVCnuNEy82TJfHioRQlHedOlad+huZKWdkYBa1fU0nTjfGfSyX37
-	 N3rjfxfgJrp7tXjjQspQSKIxTA34SJJ8kEnJMvEreYqY0eH5i3yTPpb+qvwDML/hkdJl1
-	 euNstoo5ueZiY6XSD1XSwUNF7EgKpoU08Ad87OJhvQWvAq/oZtiyWLtjXPNVCQ+3dNh1Q
-	 3cII5WU1hJjCOqs0br22GV9O+1LR79E+nZ8ZyRWGbPumu7rxvdh+gyuNC/X4SJbbCpxd3
-	 I3qQMicGN4iBkbPw7hyZFKMdbSaYKsIphgtboMyQ765oFDb0stAqwAzWs0SRgTiANfw==
+	bh=FbrZ2aL1QErZMhE8ZDDa/HEzH1NTgeSoIa7DC9tScFM=;
+	b=IIWCLL2XfRvO1k7OVJYXh+9OFHyVGTKNjQXS+wvegGxepTH29B6VKvRCDfbyiKbX5cBb
+	 r0OEsbFFuT0I0UYoNKxRwFhhBNoWg90Bk3PGF6T8WzhNRCpxWBmBoauqxpKV0vFi0rMN6
+	 PsdXStTfnZfNMnr4aluTDg95mOS4rtt06UDnaGtOTIXKrVN7S0z8HseE9o0emxKZNQBdO
+	 uMXiW+8ZXTXNrUfX0c+GjpblvEileNtRlPyVVAOusLWtEopStG2c2fKg//sa36IcPuwtw
+	 mq7z+uNs24e0i3e+LwuSK1yxk83aLja6+YRoyO212BFHeqBQmyCwzybmivm/gEdqULg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FQMNOdhC;
-	arc=none smtp.remote-ip=115.124.28.123
-Received: from out28-123.mail.aliyun.com (out28-123.mail.aliyun.com [115.124.28.123])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=UCBkamiS;
+	arc=none smtp.remote-ip=115.124.28.217
+Received: from out28-217.mail.aliyun.com (out28-217.mail.aliyun.com [115.124.28.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F9E606A325;
-	Fri, 11 Dec 2026 10:16:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F9E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E63D606A331;
+	Fri, 11 Dec 2026 10:16:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E63D606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FQMNOdhC
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=UCBkamiS
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796984204; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=AJ84lZil9KVbwjAv85JRNiAmLGtKJLsbirb+qbEuIdY=;
-	b=FQMNOdhCpQ1oYc8u546XYQ4Mu4QOeyrro4QeOLXM60clTdj80AwET57Scla4CHh/5VAYZYrHQP0xaQMu1MFtyV9bHtclWG3/1pj9ARSqj8FvfRzznC4YVmCf/OtquhsSAS79U68BN94GE+Tc9hhI56TU85XhommtebYnI3F6Gdg=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09466518|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.211707-0.00904368-0.77925;FP=11625262027392122055|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLY.w5j_1796984203;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLY.w5j_1796984203 cluster:ay29)
+	t=1796984203; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=FbrZ2aL1QErZMhE8ZDDa/HEzH1NTgeSoIa7DC9tScFM=;
+	b=UCBkamiSC6cKIMvaIDdwf5df1TrM1ZSCNJmCW0w8KpjuDtYA2Zp96tmIfLnkIsTIkxyX16xxRI5ZVCTlnbjQCZMS+GhSxKOaDOz7PWl5smXItRQIPCEpRRupmGezL45hHjIeTAVq02XA+ttHvCq+YEd40LP+qSTicapotrXhtIw=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07983882|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0140077-0.00253553-0.983457;FP=12116189435455508171|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLbD2Kt_1796984202;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLbD2Kt_1796984202 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:16:43 +0800
+          Fri, 11 Dec 2026 18:16:42 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
 To: sudeep.holla@arm.com
 Cc: guozh23@xiaopeng.com,
@@ -49,9 +49,9 @@ Cc: guozh23@xiaopeng.com,
 	linux-kernel@vger.kernel.org,
 	Liu Chao <liuc63@xiaopeng.com>,
 	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] firmware: arm_scmi: reject a clock description without rates
-Date: Fri, 11 Dec 2026 18:16:43 +0800
-Message-ID: <20261211101643.1859615-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] firmware: arm_scmi: check the number of update intervals of a sensor
+Date: Fri, 11 Dec 2026 18:16:42 +0800
+Message-ID: <20261211101642.1859582-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
@@ -66,37 +66,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-The supported rates of a clock are collected into an array that is sized
-after the number of rates the firmware reports, and the first entry of
-that array is read as the minimum rate.  A description that reports no
-rate at all leaves an empty allocation, so the driver dereferences the
-zero sized pointer it gets back while looking for the minimum.
+The reply to the update intervals request carries a count of the
+intervals it holds, and the driver walks that many entries of the reply
+to fill the interval array of the sensor.  The count is taken from the
+reply itself and is only limited by the number of intervals the sensor
+announced, not by the length of the reply, so a reply with a count larger
+than its payload makes the driver read past the data that came back.
 
-Fail the rate description when no rate was returned.
+Reject replies whose interval count does not fit into their payload.
 
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 ---
- drivers/firmware/arm_scmi/clock.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/firmware/arm_scmi/sensors.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
 change applied (zero warnings).
 Requires an SCMI platform firmware behind a mailbox transport; not exercised at runtime.
-diff --git a/drivers/firmware/arm_scmi/clock.c b/drivers/firmware/arm_scmi/clock.c
-index 0278705d809e..ad9272ae5570 100644
---- a/drivers/firmware/arm_scmi/clock.c
-+++ b/drivers/firmware/arm_scmi/clock.c
-@@ -622,6 +622,9 @@ scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
- 	if (ret)
- 		return ret;
+diff --git a/drivers/firmware/arm_scmi/sensors.c b/drivers/firmware/arm_scmi/sensors.c
+index b14bb1146356..df61d63215d6 100644
+--- a/drivers/firmware/arm_scmi/sensors.c
++++ b/drivers/firmware/arm_scmi/sensors.c
+@@ -299,6 +299,18 @@ static int iter_intervals_update_state(struct scmi_iterator_state *st,
+ 	st->num_returned = NUM_INTERVALS_RETURNED(flags);
+ 	st->num_remaining = NUM_INTERVALS_REMAINING(flags);
  
-+	if (!clkd->tot_rates)
++	/*
++	 * The number of intervals is used to walk the reply, so it has
++	 * to be covered by the length of the reply itself.
++	 */
++	if (st->rx_len < sizeof(*r) ||
++	    st->num_returned >
++			(st->rx_len - sizeof(*r)) / sizeof(r->intervals[0])) {
++		dev_err(dev, "Sensor ID:%d advertises too many intervals\n",
++			s->id);
 +		return -EINVAL;
++	}
 +
- 	clkd->info.min_rate = clkd->r.rates[RATE_MIN];
- 	if (!clkd->r.rate_discrete) {
- 		clkd->info.max_rate = clkd->r.rates[RATE_MAX];
+ 	/*
+ 	 * Max intervals is not declared previously anywhere so we
+ 	 * assume it's returned+remaining on first call.
 -- 
 2.50.1
 
