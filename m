@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253907;
-	b=D8QYiImj4bIlmBsH/v+XkaV1Itrz/Kueqzna5Cw8NcRhuHaB8CSBe4pks/bw4z79ibYg
-	 EYQeZvfyWsf6bs6apRWiLFCtuTWvrnAVT/MwQe+7OqqytYeP/l0Q9QuYGAgVQHdOP4LeW
-	 w/h2h5xdrNm5fgvKJaofZA8OvDBsoKsbq+IImEf98ko1PIRL7Qml64BXEIP6zaVnHNQoB
-	 K55e95XYi5EJ24uBAFAE+YAFXSUws+fhvq3zb0Z8ot/EDL5ETj8HD+4CguQ7DLH07oEtB
-	 yiMN5ye8JAua8A7J2rty/onEvxzLPHBN+Zv6dfuEIdY6VB+9en4zKY1BZHvdWpgFHJw==
+	t=1797253911;
+	b=Iq658tTeIjXIKzF1krX9psblB85hhTfShfmsMrqSVK5PLOJawF72Ly9DuaBr5f8th22P
+	 st0TzaS3/TjAFFBmEqxF8GGlVyoFVze/+XaHLAJtxgUsqOMAgwKoAMpibWS89PiC9vE2E
+	 9aapUFUcjZrYy6QlvKlsI3uKW4S0m4JOerc3SB08/bmEv7Miv+Nu49OdJNrVVOzaQ6z6O
+	 LDfnKaDTCvVFjNASPc9EL1mQ41v6QDM9Nv6c+qz+XvQ81D8NmXtefrfp9jBl4OHySZyz4
+	 lPkWPzmhqU3kKSp5e4i1vy7AtXwbLhbHpU9aoJg9V9yI6R8dDHbOVR+QpCXW8czjdgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253911;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Keb6XIu0lN2zv5xkZ/xqwMKvMqKU58iReZ4TNq8yAEc=;
-	b=rN5pDnX82VQfQR6JKNdZCpRYiFnwgZYUYDD58xQsOFUi7OtM/phr1mmOYPwJ8WRgCB55
-	 f7RWS1A0QJobY3EtLQkBb12KJbt9GwWcneqbxCEzi/z+s91eScH/Jze1cMRlaGXyyJNZa
-	 aenUdt2xeswDGwy/8XRpiE7XNTtK/wPqRzRxRbwBOOI4p3+zzglYvbnhMFgxTXpqalYLE
-	 mTrkE4UdDdj26FaMLZ7Cd7Bs3mUhooLdWMtFLCGlf4MomxJfYTBbvzc2E0Tfmv32MsHKl
-	 q91CBqGvHCoXpLcWpegiZ3rCXmEjGQbakAEUbKgyuueh81F0p4iTQRJW2oKl4X6p+iA==
+	bh=fnNOy87k2ugD3s6RDrOoaZCcIV22tIEaaPvsTeHeJUY=;
+	b=1wEDBt+SrWXQtKKt6xSV0epWFuPfEjbVbcIwYJOvSjSkAA2s1VRd3T9lf1gogCujzqzL
+	 RJMPCSXdq2e8QdEmXJQJSmVY2mg3hh4QNaxXGw26Favg5LBJMRoloC2DAJOhZjk0CNgBa
+	 ZP3LuGpDPQVoBNrV8S13zWQGXPWRVBgpUiJXxu41qE1AdUxvy5J+6qqbE0IaMxAq+3nF7
+	 QXvvlVfYf00NV7S4sYwjBM8T+zi92EhbRj+2mUSAvNTW0kiyQl9Jsof04LgyYbzCvshvM
+	 3IZbfeeZdNy4zMwkAEkrpFc+t2Sq44yU7o9F2s+H7Q4PsuECo/LrbnaYOt/9HDetWAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Wp31+GUT;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=M8I2bf+W;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 38186606A33C;
-	Mon, 14 Dec 2026 13:11:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38186606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64623606A32F;
+	Mon, 14 Dec 2026 13:11:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64623606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Wp31+GUT
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=M8I2bf+W
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 910431758;
-	Mon, 14 Dec 2026 05:11:43 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9766E143D;
+	Mon, 14 Dec 2026 05:11:46 -0800 (PST)
 Received: from e121740.manchester.arm.com (e121740.arm.com [10.33.8.69])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9C2423F632;
-	Mon, 14 Dec 2026 05:11:43 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A177B3F632;
+	Mon, 14 Dec 2026 05:11:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797253906; bh=1IFrnk2lkL3V0mwKkAA8EL1T71RbPwEgv1451r2ZpuY=;
+	t=1797253909; bh=QFdF6kTKfMpRz4FlaXF0bqdd3Ansi+pDS91tNFc+m74=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Wp31+GUTFPD2A/qKB1YCxmWxrk1F7FfJhiOVY+HoRUDPRJ6fmS40HhvKufWzim8GY
-	 8tp5GY15Crz5i1ohpJBXglcgWG6lDh2AXwMR7ZDe8RJGOxvKt3nzHBxSysdZysM05b
-	 okuyUCejHVQNYWlERzn4WKNJJ/D9zgbowaxUhpdE=
+	b=M8I2bf+WnYF4oXtJIU/0i1o4wdXSF49KZo4nz0fVOp/sbRiyh4BlLkMKIYJJ/p4L9
+	 DLdvSXD4cMIXpIDowYqbAqmaB9BYgJjeXEIhejlICed+zBdXomLm7DW4gib7e58g/t
+	 dC+PJkpSRVcjEZJTE1OQRZMlNqMPNI3tE+gIFpsA=
 From: Philip Radford <philip.radford@arm.com>
 To: linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
@@ -59,9 +59,9 @@ Cc: sudeep.holla@arm.com,
 	d-gole@ti.com,
 	souvik.chakravarty@arm.com,
 	Philip Radford <philip.radford@arm.com>
-Subject: [PATCH v11 11/14] firmware: arm_scmi: add Powercap MAI get/set support
-Date: Mon, 14 Dec 2026 13:10:49 +0000
-Message-Id: <20261214131052.272954-12-philip.radford@arm.com>
+Subject: [PATCH v11 12/14] powercap: arm_scmi: Create synthetic parent node for multi-instance
+Date: Mon, 14 Dec 2026 13:10:50 +0000
+Message-Id: <20261214131052.272954-13-philip.radford@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214131052.272954-1-philip.radford@arm.com>
 References: <20261214131052.272954-1-philip.radford@arm.com>
@@ -76,324 +76,242 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add support for Power Measurement Averaging Interval (MAI) get and set
-operations to the SCMI powercap protocol driver. Extends scmi_powercap_info
-to store MAI configuration and implement MAI get/set via xfer and optional
-fast-channel support.
+An SCMI powercap instance may expose a hierarchy of domains, or even a
+forest of multiple domain trees rooted at SCMI_POWERCAP_ROOT_ZONE_ID.
+Those hierarchies are valid within the namespace of a single SCMI instance.
+
+Currently, the powercap framework has no notion of SCMI instances. If root
+domains from multiple SCMI instances are registered directly under the same
+Linux powercap control type, the per-instance boundaries are lost and the
+resulting Linux hierarchy becomes a merge of otherwise independent SCMI
+topologies.
+
+Add a synthetic top-level powercap zone per SCMI instance and register that
+instance's SCMI root domains beneath it. This keeps each instance's SCMI
+hierarchy grouped together.
 
 Signed-off-by: Philip Radford <philip.radford@arm.com>
 ---
 V10->V11
-- Removed restriction of scmi_powercap_interval_validate by checking if
-  mai_config was true
-- Removed duplication of flags and notify_powercap_measurement_change
-  assignment
-- Fixed typo and documentation error in scmi_protocol.h
-- Added additional validation to scmi_powercap_measurements_interval_get()
-V9->V10
-- use interval-specific validation for MAI values
-- allow all-zero MAI values to mean the platform did not report the interval
-- moved Powercap fastchannel firmware CPL identifier fix to fastchannel
-  support patch
+- integrated synthetic root with explicit kref lifetime handling
+- allocates registered_zones with an extra level for synthetic root
+- unregisterds synthetic root after child zones
+- fixed synthetic-root probe error paths
+- updated zone height calculation for synthetic parent
 ---
- drivers/firmware/arm_scmi/powercap.c | 182 +++++++++++++++++++++++----
- include/linux/scmi_protocol.h        |  18 +++
- 2 files changed, 178 insertions(+), 22 deletions(-)
+ drivers/powercap/arm_scmi_powercap.c | 104 ++++++++++++++++++++++++---
+ 1 file changed, 93 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/firmware/arm_scmi/powercap.c b/drivers/firmware/arm_scmi/powercap.c
-index 1ae9ad5f2e8c..5fc7d0103643 100644
---- a/drivers/firmware/arm_scmi/powercap.c
-+++ b/drivers/firmware/arm_scmi/powercap.c
-@@ -440,11 +440,33 @@ scmi_powercap_domain_attrs_process(const struct scmi_protocol_handle *ph,
- 		dom_info->notify_powercap_measurement_change =
- 			SUPPORTS_POWERCAP_MEASUREMENTS_CHANGE_NOTIFY(flags);
+diff --git a/drivers/powercap/arm_scmi_powercap.c b/drivers/powercap/arm_scmi_powercap.c
+index 0b72ddc689aa..b3c9c7247910 100644
+--- a/drivers/powercap/arm_scmi_powercap.c
++++ b/drivers/powercap/arm_scmi_powercap.c
+@@ -19,6 +19,9 @@
+ #define to_scmi_powercap_zone(z)		\
+ 	container_of(z, struct scmi_powercap_zone, zone)
  
-+	strscpy(dom_info->name, resp->name, SCMI_SHORT_NAME_MAX_SIZE);
++#define to_scmi_powercap_root(z)		\
++	container_of(z, struct scmi_powercap_root, instance_root.zone)
 +
-+	if (PROTOCOL_REV_MAJOR(ph->version) >= 0x3) {
-+		struct scmi_msg_resp_powercap_domain_attributes_v3 *resp_v3 = r;
-+
-+		dom_info->mai_config = SUPPORTS_POWERCAP_MAI_CONFIGURATION(flags);
-+		dom_info->min_mai = le32_to_cpu(resp_v3->min_mai);
-+		dom_info->max_mai = le32_to_cpu(resp_v3->max_mai);
-+		dom_info->mai_step = le32_to_cpu(resp_v3->mai_step);
-+
-+		ret = scmi_powercap_interval_validate(dom_info->min_mai,
-+						      dom_info->max_mai,
-+						      dom_info->mai_step,
-+						      &dom_info->mai_config);
-+
-+		if (ret) {
-+			dev_warn(ph->dev, "Platform reported invalid MAI config for domain %d - %s\n",
-+				 dom_info->id, dom_info->name);
-+
-+			return ret;
-+		}
-+	}
-+
- 	dom_info->extended_names = SUPPORTS_EXTENDED_NAMES(flags);
+ static const struct scmi_powercap_proto_ops *powercap_ops;
  
- 	dom_info->async_powercap_cap_set =
- 		SUPPORTS_ASYNC_POWERCAP_CAP_SET(flags);
--
- 	dom_info->powercap_monitoring =
- 		SUPPORTS_POWERCAP_MONITORING(flags);
- 	dom_info->powercap_scale_mw =
-@@ -454,8 +476,6 @@ scmi_powercap_domain_attrs_process(const struct scmi_protocol_handle *ph,
- 	dom_info->fastchannels =
- 		SUPPORTS_POWERCAP_FASTCHANNELS(flags);
+ struct scmi_powercap_zone {
+@@ -42,6 +45,7 @@ struct scmi_powercap_root {
+ 	struct scmi_powercap_zone *spzones;
+ 	struct list_head *registered_zones;
+ 	struct list_head scmi_zones;
++	struct scmi_powercap_zone instance_root;
+ };
  
--	strscpy(dom_info->name, resp->name, SCMI_SHORT_NAME_MAX_SIZE);
--
- 	dom_info->sustainable_power =
- 		le32_to_cpu(resp->sustainable_power);
- 	dom_info->accuracy = le32_to_cpu(resp->accuracy);
-@@ -1146,6 +1166,115 @@ static int scmi_powercap_cap_enable_get(const struct scmi_protocol_handle *ph,
- 	return 0;
+ static void scmi_powercap_root_release(struct kref *kref)
+@@ -430,18 +434,60 @@ static const struct powercap_zone_constraint_ops constraint_ops  = {
+ 	.get_name = scmi_powercap_get_name,
+ };
+ 
++/*
++ * Multi-instance constraints to meet driver requirements due to the fact
++ * that full zone semantics aren't available for the synthetic zone.
++ */
++static int instance_root_release(struct powercap_zone *pz)
++{
++	struct scmi_powercap_root *pr = to_scmi_powercap_root(pz);
++
++	kref_put(&pr->kref, scmi_powercap_root_release);
++	return 0;
++}
++
++static int instance_root_get_power_uw(struct powercap_zone *pz, u64 *v)
++{
++	*v = 0;
++	return 0;
++}
++
++static int instance_root_set_constraint(struct powercap_zone *pz, int cid, u64 v)
++{
++	return -EOPNOTSUPP;
++}
++
++static int instance_root_get_constraint(struct powercap_zone *pz, int cid, u64 *v)
++{
++	return -EOPNOTSUPP;
++}
++
++static const struct powercap_zone_ops instance_root_ops = {
++	.get_max_power_range_uw = scmi_powercap_get_max_power_range_uw,
++	.get_power_uw = instance_root_get_power_uw,
++	.release = instance_root_release,
++};
++
++static const struct powercap_zone_constraint_ops instance_root_const_ops = {
++	.set_power_limit_uw = instance_root_set_constraint,
++	.get_power_limit_uw = instance_root_get_constraint,
++	.set_time_window_us = instance_root_set_constraint,
++	.get_time_window_us = instance_root_get_constraint,
++};
++
+ static void scmi_powercap_unregister_all_zones(struct scmi_powercap_root *pr)
+ {
+ 	int i;
+ 
+ 	/* Un-register children zones first starting from the leaves */
+-	for (i = pr->num_zones - 1; i >= 0; i--) {
++	for (i = pr->num_zones; i >= 0; i--) {
+ 		if (!list_empty(&pr->registered_zones[i])) {
+ 			struct scmi_powercap_zone *spz;
+ 
+ 			list_for_each_entry(spz, &pr->registered_zones[i], node) {
+ 				if (!spz->registered)
+ 					continue;
++
+ 				spz->registered = false;
+ 				powercap_unregister_zone(scmi_top_pcntrl,
+ 							 &spz->zone);
+@@ -450,13 +496,16 @@ static void scmi_powercap_unregister_all_zones(struct scmi_powercap_root *pr)
+ 	}
  }
  
-+static int scmi_powercap_xfer_mai_get(const struct scmi_protocol_handle *ph,
-+				      u32 domain_id, u32 *mai)
-+{
-+	int ret;
-+	struct scmi_xfer *t;
-+
-+	ret = ph->xops->xfer_get_init(ph, POWERCAP_MAI_GET, sizeof(u32),
-+				      sizeof(u32), &t);
-+
-+	if (ret)
-+		return ret;
-+
-+	put_unaligned_le32(domain_id, t->tx.buf);
-+
-+	ret = ph->xops->do_xfer(ph, t);
-+	if (!ret)
-+		*mai = get_unaligned_le32(t->rx.buf);
-+
-+	ph->xops->xfer_put(ph, t);
-+	return ret;
-+}
-+
-+static int scmi_powercap_xfer_mai_set(const struct scmi_protocol_handle *ph,
-+				      u32 domain_id, u32 mai)
-+{
-+	int ret;
-+	struct scmi_xfer *t;
-+	struct scmi_msg_powercap_cap_or_pai_set *msg;
-+
-+	ret = ph->xops->xfer_get_init(ph, POWERCAP_MAI_SET, sizeof(*msg),
-+				      0, &t);
-+	if (ret)
-+		return ret;
-+
-+	msg = t->tx.buf;
-+	msg->domain_id = cpu_to_le32(domain_id);
-+	msg->flags = cpu_to_le32(0);
-+	msg->value = cpu_to_le32(mai);
-+
-+	ret = ph->xops->do_xfer(ph, t);
-+
-+	ph->xops->xfer_put(ph, t);
-+	return ret;
-+}
-+
-+static int
-+scmi_powercap_measurements_interval_get(const struct scmi_protocol_handle *ph,
-+					u32 domain_id,
-+					u32 *val)
-+{
-+	const struct scmi_powercap_info *pc;
-+	struct scmi_fc_info *fci;
-+
-+	if (!val)
-+		return -EINVAL;
-+
-+	if (PROTOCOL_REV_MAJOR(ph->version) < 0x3)
-+		return -EOPNOTSUPP;
-+
-+	pc = scmi_powercap_dom_info_get(ph, domain_id);
-+	if (!pc)
-+		return -EINVAL;
-+
-+	if (!pc->powercap_monitoring)
-+		return -EINVAL;
-+
-+	fci = pc->cpli[CPL0].fc_info;
-+	if (fci && fci[POWERCAP_FC_MAI].get_addr) {
-+		*val = ioread32(fci[POWERCAP_FC_MAI].get_addr);
-+		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, POWERCAP_MAI_GET,
-+				   domain_id, 0, *val, 0);
-+		return 0;
-+	}
-+
-+	return scmi_powercap_xfer_mai_get(ph, domain_id, val);
-+}
-+
-+static int
-+scmi_powercap_measurements_interval_set(const struct scmi_protocol_handle *ph,
-+					u32 domain_id,
-+					u32 val)
-+{
-+	const struct scmi_powercap_info *pc;
-+	struct scmi_fc_info *fci;
-+
-+	if (PROTOCOL_REV_MAJOR(ph->version) < 0x3)
-+		return -EOPNOTSUPP;
-+
-+	pc = scmi_powercap_dom_info_get(ph, domain_id);
-+	if (!pc)
-+		return -EINVAL;
-+
-+	if (!pc->powercap_monitoring)
-+		return -EINVAL;
-+
-+	if (!pc->mai_config || !val || val < pc->min_mai || val > pc->max_mai)
-+		return -EINVAL;
-+
-+	fci = pc->cpli[CPL0].fc_info;
-+	if (fci && fci[POWERCAP_FC_MAI].set_addr) {
-+		iowrite32(val, fci[POWERCAP_FC_MAI].set_addr);
-+		ph->hops->fastchannel_db_ring(fci[POWERCAP_FC_MAI].set_db);
-+		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, POWERCAP_MAI_SET, domain_id, 0, val, 0);
-+		return 0;
-+	}
-+
-+	return scmi_powercap_xfer_mai_set(ph, domain_id, val);
-+}
-+
- static const struct scmi_powercap_proto_ops powercap_proto_ops = {
- 	.num_domains_get = scmi_powercap_num_domains_get,
- 	.info_get = scmi_powercap_dom_info_get,
-@@ -1158,6 +1287,8 @@ static const struct scmi_powercap_proto_ops powercap_proto_ops = {
- 	.measurements_get = scmi_powercap_measurements_get,
- 	.measurements_threshold_set = scmi_powercap_measurements_threshold_set,
- 	.measurements_threshold_get = scmi_powercap_measurements_threshold_get,
-+	.measurements_interval_get = scmi_powercap_measurements_interval_get,
-+	.measurements_interval_set = scmi_powercap_measurements_interval_set,
- };
+-static inline unsigned int
+-scmi_powercap_get_zone_height(struct scmi_powercap_zone *spz)
++static const char *scmi_powercap_parent_name(struct scmi_powercap_root *pr,
++					     struct scmi_powercap_zone *parent)
+ {
+-	if (spz->info->parent_id == SCMI_POWERCAP_ROOT_ZONE_ID)
+-		return 0;
++	if (!parent)
++		return "ROOT";
  
- static void scmi_powercap_domain_init_fc(const struct scmi_protocol_handle *ph,
-@@ -1167,14 +1298,13 @@ static void scmi_powercap_domain_init_fc(const struct scmi_protocol_handle *ph,
+-	return spz->spzones[spz->info->parent_id].height + 1;
++	if (parent == &pr->instance_root)
++		return "INSTANCE ROOT";
++
++	return parent->info->name;
+ }
  
- 	for (int id = 0; id < dom_info->num_cpli; id++) {
- 		struct scmi_fc_info *fc;
--		u32 *cpl_id, zero_cpl_id = 0;
-+		u32 *cpl_id;
- 		u32 cpl_fw_id = dom_info->cpli[id].id;
- 
- 		fc = devm_kcalloc(ph->dev, POWERCAP_FC_MAX, sizeof(*fc), GFP_KERNEL);
- 		if (!fc)
- 			return;
- 
--		/* NOTE THAT when num_cpli == 1 the arg *cpl_id is 0 */
- 		cpl_id = (PROTOCOL_REV_MAJOR(ph->version) >= 0x3) ? &cpl_fw_id : NULL;
- 
- 		ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
-@@ -1202,29 +1332,37 @@ static void scmi_powercap_domain_init_fc(const struct scmi_protocol_handle *ph,
- 						dom_info->id, cpl_id,
- 						&fc[POWERCAP_FC_XAI].get_addr, NULL,
- 						&fc[POWERCAP_FC_XAI].rate_limit);
--			ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
--							POWERCAP_MAI_SET, 4,
--							dom_info->id, &zero_cpl_id,
--							&fc[POWERCAP_FC_MAI].set_addr,
--							&fc[POWERCAP_FC_MAI].set_db,
--							&fc[POWERCAP_FC_MAI].rate_limit);
- 
--			ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
--							POWERCAP_MAI_GET, 4,
--							dom_info->id, &zero_cpl_id,
--							&fc[POWERCAP_FC_MAI].get_addr, NULL,
--							&fc[POWERCAP_FC_MAI].rate_limit);
--
--			ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
--							POWERCAP_MEASUREMENTS_GET, 4,
--							dom_info->id, &zero_cpl_id,
--							&fc[POWERCAP_FC_MEASUREMENT].get_addr, NULL,
--							&fc[POWERCAP_FC_MEASUREMENT].rate_limit);
- 		}
- 
- 		dom_info->cpli[id].fc_info = fc;
+ static inline struct scmi_powercap_zone *
+@@ -493,11 +542,11 @@ static int scmi_powercap_register_zone(struct scmi_powercap_root *pr,
+ 				   &zone_ops, nr_constraints, &constraint_ops);
+ 	if (!IS_ERR(z)) {
+ 		kref_get(&pr->kref);
+-		spz->height = scmi_powercap_get_zone_height(spz);
++		spz->height = parent ? parent->height + 1 : 0;
+ 		spz->registered = true;
+ 		list_move(&spz->node, &pr->registered_zones[spz->height]);
+ 		dev_dbg(spz->dev, "Registered node %s - parent %s - height:%d\n",
+-			spz->info->name, parent ? parent->info->name : "ROOT",
++			spz->info->name, scmi_powercap_parent_name(pr, parent),
+ 			spz->height);
+ 	} else {
+ 		list_del(&spz->node);
+@@ -505,7 +554,7 @@ static int scmi_powercap_register_zone(struct scmi_powercap_root *pr,
+ 		dev_err(spz->dev,
+ 			"Error registering node:%s - parent:%s - h:%d - ret:%d\n",
+ 			spz->info->name,
+-			parent ? parent->info->name : "ROOT",
++			scmi_powercap_parent_name(pr, parent),
+ 			spz->height, ret);
  	}
  
-+	if (PROTOCOL_REV_MAJOR(ph->version) >= 0x3) {
-+		u32 zero_cpl_id = 0;
+@@ -564,6 +613,8 @@ static int scmi_zones_register(struct device *dev,
+ 		struct scmi_powercap_zone *parent;
+ 
+ 		parent = scmi_powercap_get_parent_zone(spz);
++		if (!parent)
++			parent = &pr->instance_root;
+ 		if (parent && !parent->registered) {
+ 			zones_stack[sp++] = spz;
+ 			spz = parent;
+@@ -604,8 +655,11 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
+ 	int ret, i;
+ 	struct scmi_powercap_root *pr;
+ 	struct scmi_powercap_zone *spz;
++	struct scmi_powercap_zone *ir;
+ 	struct scmi_protocol_handle *ph;
+ 	struct device *dev = &sdev->dev;
++	char *instance_name;
++	struct powercap_zone *z;
+ 
+ 	if (!sdev->handle)
+ 		return -ENODEV;
+@@ -636,7 +690,7 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
+ 	}
+ 
+ 	/* Allocate for worst possible scenario of maximum tree height. */
+-	pr->registered_zones = kcalloc(pr->num_zones,
++	pr->registered_zones = kcalloc(pr->num_zones + 1,
+ 				       sizeof(*pr->registered_zones),
+ 				       GFP_KERNEL);
+ 	if (!pr->registered_zones) {
+@@ -644,6 +698,9 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
+ 		goto err_put_root;
+ 	}
+ 
++	for (i = 0; i <= pr->num_zones; i++)
++		INIT_LIST_HEAD(&pr->registered_zones[i]);
 +
-+		fc_cpl0 = dom_info->cpli[CPL0].fc_info;
-+
-+		ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
-+					   POWERCAP_MAI_SET, 4,
-+					   dom_info->id, &zero_cpl_id,
-+					   &fc_cpl0[POWERCAP_FC_MAI].set_addr,
-+					   &fc_cpl0[POWERCAP_FC_MAI].set_db,
-+					   &fc_cpl0[POWERCAP_FC_MAI].rate_limit);
-+
-+		ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
-+					   POWERCAP_MAI_GET, 4,
-+					   dom_info->id, &zero_cpl_id,
-+					   &fc_cpl0[POWERCAP_FC_MAI].get_addr, NULL,
-+					   &fc_cpl0[POWERCAP_FC_MAI].rate_limit);
-+
-+		ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
-+					   POWERCAP_MEASUREMENTS_GET, 4,
-+					   dom_info->id, &zero_cpl_id,
-+					   &fc_cpl0[POWERCAP_FC_MEASUREMENT].get_addr, NULL,
-+					   &fc_cpl0[POWERCAP_FC_MEASUREMENT].rate_limit);
+ 	INIT_LIST_HEAD(&pr->scmi_zones);
+ 
+ 	for (i = 0, spz = pr->spzones; i < pr->num_zones; i++, spz++) {
+@@ -659,7 +716,6 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
+ 		spz->root = pr;
+ 		spz->spzones = pr->spzones;
+ 		INIT_LIST_HEAD(&spz->node);
+-		INIT_LIST_HEAD(&pr->registered_zones[i]);
+ 
+ 		list_add_tail(&spz->node, &pr->scmi_zones);
+ 		/*
+@@ -677,6 +733,32 @@ static int scmi_powercap_probe(struct scmi_device *sdev)
+ 		}
+ 	}
+ 
++	ir = &pr->instance_root;
++	ir->dev = dev;
++	ir->root = pr;
++	ir->spzones = pr->spzones;
++	INIT_LIST_HEAD(&ir->node);
++	instance_name = devm_kasprintf(dev, GFP_KERNEL, "instance_%s", dev_name(dev));
++	if (!instance_name) {
++		ret = -ENOMEM;
++		goto err_put_root;
 +	}
 +
- 	if (PROTOCOL_REV_MAJOR(ph->version) < 0x3) {
- 		fc_cpl0 = dom_info->cpli[CPL0].fc_info;
- 		ph->hops->fastchannel_init(ph, POWERCAP_DESCRIBE_FASTCHANNEL,
-diff --git a/include/linux/scmi_protocol.h b/include/linux/scmi_protocol.h
-index a827cdafc179..e5768b7001d6 100644
---- a/include/linux/scmi_protocol.h
-+++ b/include/linux/scmi_protocol.h
-@@ -662,6 +662,12 @@ struct scmi_powercap_cpl_info {
-  *		       reports power data on an abstract linear scale.
-  * @extended_names: Support for long names.
-  * @fastchannels: Support for at least one fastchannel,
-+ * @mai_config: MAI configuration support.
-+ * @min_mai: Minimum supported Power Measurement Averaging Interval in
-+ *			microseconds.
-+ * @max_mai: Maximum supported Power Measurement Averaging Interval in
-+ *			microseconds.
-+ * @mai_step: Step size between supported MAI values in microseconds.
-  * @name: name assigned to the Powercap Domain by platform.
-  * @sustainable_power: Maximum sustainable power consumption for this domain
-  *		       under normal conditions.
-@@ -683,6 +689,10 @@ struct scmi_powercap_info {
- 	bool powercap_scale_uw;
- 	bool extended_names;
- 	bool fastchannels;
-+	bool mai_config;
-+	u32 min_mai;
-+	u32 max_mai;
-+	u32 mai_step;
- 	char name[SCMI_MAX_STR_SIZE];
- 	unsigned int sustainable_power;
- 	unsigned int accuracy;
-@@ -743,6 +753,10 @@ struct scmi_powercap_info {
-  * @measurements_threshold_get: get the currently configured low and high power
-  *				thresholds used when registering callbacks for
-  *				notification POWERCAP_MEASUREMENTS_NOTIFY.
-+ * @measurements_interval_get: get the current Power Measurement Averaging
-+ *				Interval (MAI) value for the specified domain.
-+ * @measurements_interval_set: set the Power Measurement Averaging Interval
-+ *				(MAI) value for the specified domain.
-  */
- struct scmi_powercap_proto_ops {
- 	int (*num_domains_get)(const struct scmi_protocol_handle *ph);
-@@ -768,6 +782,10 @@ struct scmi_powercap_proto_ops {
- 	int (*measurements_threshold_get)(const struct scmi_protocol_handle *ph,
- 					  u32 domain_id, u32 *power_thresh_low,
- 					  u32 *power_thresh_high);
-+	int (*measurements_interval_get)(const struct scmi_protocol_handle *ph,
-+					 u32 domain_id, u32 *val);
-+	int (*measurements_interval_set)(const struct scmi_protocol_handle *ph,
-+					 u32 domain_id, u32 val);
- };
- 
- enum scmi_pinctrl_selector_type {
++	z = powercap_register_zone(&ir->zone, scmi_top_pcntrl,
++				   instance_name, NULL, &instance_root_ops, 0,
++				   &instance_root_const_ops);
++
++	if (IS_ERR(z)) {
++		ret = PTR_ERR(z);
++		dev_err(dev, "Failed to register synthetic instance root: %d\n", ret);
++		goto err_put_root;
++	}
++
++	kref_get(&pr->kref);
++	ir->registered = true;
++	ir->height = 0;
++	list_add_tail(&ir->node, &pr->registered_zones[0]);
++
+ 	/*
+ 	 * Scan array of retrieved SCMI powercap domains and register them
+ 	 * recursively starting from the root domains.
 -- 
 2.34.1
 
