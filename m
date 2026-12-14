@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253901;
-	b=MwaDNrI0R2o7peSK+CVkrPSwUN5UYUu02Qc84WvU9/1pViEhR9tVOmbI8sQibmjCM3q7
-	 65i+VyFMDW8AHTdzPQ76UpwmZM7Ij3n3LQ7SlU9Niqoo6btpmAevBMVAUgcTPKjQ90wD1
-	 VtMmlOIt2ceZKgHHfFCftOHSgyvYZ5xYFwO/SHEUc8rAoiuvqRiSTggC6jUP9rC7RQB76
-	 Vs/wQJOvz6pxuOOuWCNTXAf3aphp25qBg1WVWtNVSSsHOo1tFtj4uaBBH/Qo8E/UYTx7k
-	 pdM9FgRFsoIl7Q0QQvlcLtmtas+vJ2xVgmIhFueuASRDpi5R02j/ANNUq0Sqn0Ej5eA==
+	t=1797253904;
+	b=lxcR0h0KNDjjjLuYukv1+xvmx/NJ/cbhvSM2NPhLyl5m+EfVCdCSMDBULiuqh8H3NP71
+	 8RGvgIHO1Ks7FtesvQE8HfzshvDW8woF+YRCdGXXKYFpSTSruq5QIGD6DUskkb76l/tCk
+	 jAIWFv0jgoUNuWPa4asZnRgn+rWPXHio0JwNGyLU4whO6TDsYjcf6/BJoJgNnX1qRVQKh
+	 zRf+XT6XacrvB1ZVGpTk+6lyIXZdMassOTomAJpMjpVTBjFFDv9q/xpj6bSyXDY+QKTP+
+	 niHckkjcnrR2EtWfB3WFqbMP8RzISsH4cV9yBHdUrRPPx6zqmXtAsLPQUk+X/aYLwCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253904;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aOTG9NQo9Yj0EN0Imb7t7NTm0n3DDX/n4CBFTyD20Ec=;
-	b=zpE1EnpUTvlB/FV2XVIezR9jFEGt9V6rwo96+Q5PA/Wnm58hTBxVhb3og3BxTplNQgwn
-	 4x6sB7oChg2UkskLUuCXjIp69z2kj+g8tk8WHdp9VOVVXmcV7DByJhfx1mU2vvpWzIkY1
-	 Sy0f+fYbOBpKk8daHiX0j76+y3yKOZn26BUjKe49LOzX3uaCFunCW8yawJB094lwbdvPT
-	 RbwNmLhE3yMdXv3jk0eHEaMoElz59T5X8Zpr4ZTopGg8q15chR0LSudAPot8JURG23NEi
-	 tMEhnr/gf37o83USbtSR8IL4rNDGeYa7XQReuI3TycSW0mAsvZ1LjYmlLBJbYfH89bA==
+	bh=xii6Gv81XqGzDStsNH7lsgY0150Bp5HfHkUHDHDfk/M=;
+	b=OH4CVheGSACBCUVtYto5a2Mscb8fKuJylvOzaui/clThDRGAR3R7IUOmQfJlg1ESXvhI
+	 l9dKG642SfUck+it4xhSmD1EzjnAbijQ2IW412PSPLGc++L1TG7SRCLgIQ51ocEHYgVm4
+	 YYdSikgdO0cxgc5VHdq9RHSrfx1ISa9vZ3kqr+0n2n9bxtW5jFK8BcJKaQRmgnXO7LaMI
+	 Q4fb4HMsttUuNKBMmhNqRw1Gf4rWILKCL9h48v/y0+InUJaOlsQHFWiYJCD+jMlh4/8XK
+	 GC8cIpPSUyd5/VLV9iG6nl/Hm2vajyHqHWONy4AdVlbRnIGY0/dhMxPpsx7r8uRE4HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YMUi8upp;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="BU/QMyrJ";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B49F606A32D;
-	Mon, 14 Dec 2026 13:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B49F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1B84606A33E;
+	Mon, 14 Dec 2026 13:11:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B84606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YMUi8upp
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BU/QMyrJ
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 428621688;
-	Mon, 14 Dec 2026 05:11:37 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 905391476;
+	Mon, 14 Dec 2026 05:11:40 -0800 (PST)
 Received: from e121740.manchester.arm.com (e121740.arm.com [10.33.8.69])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2686A3F632;
-	Mon, 14 Dec 2026 05:11:37 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 50B763F9A2;
+	Mon, 14 Dec 2026 05:11:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797253899; bh=e2fy0oldGOkrDlJbHep0RBgrpVzQjLM3litjx6v7ue4=;
+	t=1797253903; bh=pYe8qNvaw2oSBvK/N1uc3erwtYNxvlJR0H0mpYhksV8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=YMUi8upppz4FvySEpycwf6JQSjEENYkpG+AxwrvCMYBWkmqiO2Nzhhcii5K4cV1wJ
-	 x4464otbJcTWU02Pz8Zrupy7xFRAk8iI3KcH0oFgdJrZ0Ib4JsJV+Nxwf2K8PsKHxB
-	 trrn4kzL9mnQboV2rQwz6BhcpforXkIo+P30anMU=
+	b=BU/QMyrJ+WVpM7G/hAplj4/lPv8xnr+zFNddmtB+JpiVQyrdA5qwHlWzC3hGPnR7m
+	 37Yi5gmq1VqGei8B99Nmva3OsxQc4qiCOp2/0SOrPkkfyiVvkqWDrSk48AeQLyjaX2
+	 VqNGxhf7xiVglLlLf+Mh4FB+1YNmW/f8DKAfDTf4=
 From: Philip Radford <philip.radford@arm.com>
 To: linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
@@ -59,10 +59,11 @@ Cc: sudeep.holla@arm.com,
 	d-gole@ti.com,
 	souvik.chakravarty@arm.com,
 	Cristian Marussi <cristian.marussi@arm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Philip Radford <philip.radford@arm.com>
-Subject: [PATCH v11 09/14] include: trace: Add new parameter to trace_scmi_fc_call
-Date: Mon, 14 Dec 2026 13:10:47 +0000
-Message-Id: <20261214131052.272954-10-philip.radford@arm.com>
+Subject: [PATCH v11 10/14] powercap: arm_scmi: Enable multiple constraints support
+Date: Mon, 14 Dec 2026 13:10:48 +0000
+Message-Id: <20261214131052.272954-11-philip.radford@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261214131052.272954-1-philip.radford@arm.com>
 References: <20261214131052.272954-1-philip.radford@arm.com>
@@ -79,152 +80,61 @@ Content-Transfer-Encoding: 8bit
 
 From: Cristian Marussi <cristian.marussi@arm.com>
 
-Since SCMIv4.0 some of the supported Fastchannels can be configured using
-an additional parameter like CPL_ID or Capability_ID.
+Initialize the domains with all the discovered available constraints,
+making available multiple per-domain constraints when the platform has
+advertised support for multiple concurrent power limits.
 
-Add equivalent support in the SCMI fastchannel traces to printout also such
-parameter and fix all the existent call sites.
-
-When such parameter is not used, it will simply show up as zero.
-
+CC: "Rafael J. Wysocki" <rafael@kernel.org>
+CC: linux-pm@vger.kernel.org
 Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
+[Philip: Amended Copyright]
 Signed-off-by: Philip Radford <philip.radford@arm.com>
 ---
- drivers/firmware/arm_scmi/perf.c     |  8 ++++----
- drivers/firmware/arm_scmi/powercap.c | 12 +++++++-----
- include/trace/events/scmi.h          | 12 +++++++-----
- 3 files changed, 18 insertions(+), 14 deletions(-)
+V10->V11
+- clamp exposed constraints to MAX_CONSTRAINTS_PER_ZONE instead of failing probe
+- warn when firmware advertises more CPLs than the powercap core can expose
+---
+ drivers/powercap/arm_scmi_powercap.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/firmware/arm_scmi/perf.c b/drivers/firmware/arm_scmi/perf.c
-index d420f41da14f..cf5e456d829b 100644
---- a/drivers/firmware/arm_scmi/perf.c
-+++ b/drivers/firmware/arm_scmi/perf.c
-@@ -552,7 +552,7 @@ static int __scmi_perf_limits_set(const struct scmi_protocol_handle *ph,
- 		struct scmi_fc_info *fci = &dom->fc_info[PERF_FC_LIMIT];
+diff --git a/drivers/powercap/arm_scmi_powercap.c b/drivers/powercap/arm_scmi_powercap.c
+index bbd02800e8a6..0b72ddc689aa 100644
+--- a/drivers/powercap/arm_scmi_powercap.c
++++ b/drivers/powercap/arm_scmi_powercap.c
+@@ -2,7 +2,7 @@
+ /*
+  * SCMI Powercap support.
+  *
+- * Copyright (C) 2022 ARM Ltd.
++ * Copyright (C) 2022-2026 ARM Ltd.
+  */
  
- 		trace_scmi_fc_call(SCMI_PROTOCOL_PERF, PERF_LIMITS_SET,
--				   dom->id, min_perf, max_perf);
-+				   dom->id, 0, min_perf, max_perf);
- 		iowrite32(max_perf, fci->set_addr);
- 		iowrite32(min_perf, fci->set_addr + 4);
- 		ph->hops->fastchannel_db_ring(fci->set_db);
-@@ -636,7 +636,7 @@ static int __scmi_perf_limits_get(const struct scmi_protocol_handle *ph,
- 		*max_perf = ioread32(fci->get_addr);
- 		*min_perf = ioread32(fci->get_addr + 4);
- 		trace_scmi_fc_call(SCMI_PROTOCOL_PERF, PERF_LIMITS_GET,
--				   dom->id, *min_perf, *max_perf);
-+				   dom->id, 0, *min_perf, *max_perf);
- 		return 0;
+ #include <linux/cleanup.h>
+@@ -474,15 +474,23 @@ static int scmi_powercap_register_zone(struct scmi_powercap_root *pr,
+ {
+ 	int ret = 0;
+ 	struct powercap_zone *z;
++	unsigned int nr_constraints;
+ 
+ 	if (spz->invalid) {
+ 		list_del(&spz->node);
+ 		return -EINVAL;
  	}
  
-@@ -706,7 +706,7 @@ static int __scmi_perf_level_set(const struct scmi_protocol_handle *ph,
- 		struct scmi_fc_info *fci = &dom->fc_info[PERF_FC_LEVEL];
- 
- 		trace_scmi_fc_call(SCMI_PROTOCOL_PERF, PERF_LEVEL_SET,
--				   dom->id, level, 0);
-+				   dom->id, 0, level, 0);
- 		iowrite32(level, fci->set_addr);
- 		ph->hops->fastchannel_db_ring(fci->set_db);
- 		return 0;
-@@ -769,7 +769,7 @@ static int __scmi_perf_level_get(const struct scmi_protocol_handle *ph,
- 	if (dom->fc_info && dom->fc_info[PERF_FC_LEVEL].get_addr) {
- 		*level = ioread32(dom->fc_info[PERF_FC_LEVEL].get_addr);
- 		trace_scmi_fc_call(SCMI_PROTOCOL_PERF, PERF_LEVEL_GET,
--				   dom->id, *level, 0);
-+				   dom->id, 0, *level, 0);
- 		return 0;
- 	}
- 
-diff --git a/drivers/firmware/arm_scmi/powercap.c b/drivers/firmware/arm_scmi/powercap.c
-index 80535d48b519..1ae9ad5f2e8c 100644
---- a/drivers/firmware/arm_scmi/powercap.c
-+++ b/drivers/firmware/arm_scmi/powercap.c
-@@ -651,7 +651,7 @@ static int __scmi_powercap_cap_get(const struct scmi_protocol_handle *ph,
- 	    dom->cpli[cpl_id].fc_info[POWERCAP_FC_CAP].get_addr) {
- 		*power_cap = ioread32(dom->cpli[cpl_id].fc_info[POWERCAP_FC_CAP].get_addr);
- 		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, POWERCAP_CAP_GET,
--				   dom->id, *power_cap, 0);
-+				   dom->id, cpl_id, *power_cap, 0);
- 		return 0;
- 	}
- 
-@@ -784,7 +784,7 @@ static int __scmi_powercap_cap_set(const struct scmi_protocol_handle *ph,
- 		iowrite32(power_cap, fci->set_addr);
- 		ph->hops->fastchannel_db_ring(fci->set_db);
- 		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, POWERCAP_CAP_SET,
--				   domain_id, power_cap, 0);
-+				   domain_id, cpl_id, power_cap, 0);
- 		ret = 0;
- 	} else {
- 		ret = pi->xfer_cap_set(ph, pc, cpl_id, power_cap, ignore_dresp);
-@@ -893,7 +893,8 @@ static int scmi_powercap_avg_interval_get(const struct scmi_protocol_handle *ph,
- 			POWERCAP_PAI_GET : POWERCAP_CAI_GET;
- 
- 		*val = ioread32(dom->cpli[cpl_id].fc_info[POWERCAP_FC_XAI].get_addr);
--		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, trace_cmd, domain_id, *val, 0);
-+		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, trace_cmd, domain_id,
-+				   cpl_id, *val, 0);
- 		return 0;
- 	}
- 
-@@ -966,7 +967,8 @@ static int scmi_powercap_avg_interval_set(const struct scmi_protocol_handle *ph,
- 			POWERCAP_PAI_SET : POWERCAP_CAI_SET;
- 		struct scmi_fc_info *fci = &pc->cpli[cpl_id].fc_info[POWERCAP_FC_XAI];
- 
--		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, trace_cmd, domain_id, ivl, 0);
-+		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, trace_cmd, domain_id,
-+				   cpl_id, ivl, 0);
- 		iowrite32(ivl, fci->set_addr);
- 		ph->hops->fastchannel_db_ring(fci->set_db);
- 		return 0;
-@@ -1019,7 +1021,7 @@ static int scmi_powercap_measurements_get(const struct scmi_protocol_handle *ph,
- 		/* See SCMIv4.0 3.10.2 - Payload is 32bit ONLY avg_power */
- 		*avg_ivl = 0;
- 		trace_scmi_fc_call(SCMI_PROTOCOL_POWERCAP, POWERCAP_MEASUREMENTS_GET,
--				   pc->id, *avg_power, *avg_ivl);
-+				   pc->id, 0, *avg_power, *avg_ivl);
- 		return 0;
- 	}
- 
-diff --git a/include/trace/events/scmi.h b/include/trace/events/scmi.h
-index b421c253df00..f15fdb246f01 100644
---- a/include/trace/events/scmi.h
-+++ b/include/trace/events/scmi.h
-@@ -8,13 +8,14 @@
- #include <linux/tracepoint.h>
- 
- TRACE_EVENT(scmi_fc_call,
--	TP_PROTO(u8 protocol_id, u8 msg_id, u32 res_id, u32 val1, u32 val2),
--	TP_ARGS(protocol_id, msg_id, res_id, val1, val2),
-+	TP_PROTO(u8 protocol_id, u8 msg_id, u32 res_id, u32 sub_id, u32 val1, u32 val2),
-+	TP_ARGS(protocol_id, msg_id, res_id, sub_id, val1, val2),
- 
- 	TP_STRUCT__entry(
- 		__field(u8, protocol_id)
- 		__field(u8, msg_id)
- 		__field(u32, res_id)
-+		__field(u32, sub_id)
- 		__field(u32, val1)
- 		__field(u32, val2)
- 	),
-@@ -23,13 +24,14 @@ TRACE_EVENT(scmi_fc_call,
- 		__entry->protocol_id = protocol_id;
- 		__entry->msg_id = msg_id;
- 		__entry->res_id = res_id;
-+		__entry->sub_id = sub_id;
- 		__entry->val1 = val1;
- 		__entry->val2 = val2;
- 	),
- 
--	TP_printk("pt=%02X msg_id=%02X res_id:%u vals=%u:%u",
--		__entry->protocol_id, __entry->msg_id,
--		__entry->res_id, __entry->val1, __entry->val2)
-+	TP_printk("pt=%02X msg_id=%02X res_id:%u sub_id:%u vals=%u:%u",
-+		  __entry->protocol_id, __entry->msg_id,
-+		  __entry->res_id, __entry->sub_id, __entry->val1, __entry->val2)
- );
- 
- TRACE_EVENT(scmi_xfer_begin,
++	nr_constraints = min_t(unsigned int, spz->info->num_cpli,
++			       MAX_CONSTRAINTS_PER_ZONE);
++
++	if (spz->info->num_cpli > MAX_CONSTRAINTS_PER_ZONE)
++		dev_warn(spz->dev, "Powercap domain %s advertises %u CPLs, exposing only %u constraints\n",
++			 spz->info->name, spz->info->num_cpli, nr_constraints);
++
+ 	z = powercap_register_zone(&spz->zone, scmi_top_pcntrl, spz->info->name,
+ 				   parent ? &parent->zone : NULL,
+-				   &zone_ops, 1, &constraint_ops);
++				   &zone_ops, nr_constraints, &constraint_ops);
+ 	if (!IS_ERR(z)) {
+ 		kref_get(&pr->kref);
+ 		spz->height = scmi_powercap_get_zone_height(spz);
 -- 
 2.34.1
 
