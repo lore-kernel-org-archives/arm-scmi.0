@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928825;
-	b=NujBrkNvfNQVzQzskG/vy40QfYY9tYR0Z7zg2iCTDQVc6MqUC/XdDnmO6HJSdhXZSl0+
-	 N/KAr7azCfssn+FmQdBTIw57O3hdJQc4V2fhUQ4+5GFyvA/PxeTzqIQlS81WQqK8qZBkW
-	 ug4muyty0QKHWLuvaStK1XfVYdC/IUTlhczS2msuiunyLjBs/dnL3x1yJc9jIk4iJjNuD
-	 TBsJrIU2FNbVTwlvVLNXTrFDtuO/poaEdA2LgNHIDMOawkp+Scl/AFrRVMBEmtDHJ/C6z
-	 LS4907SwdlHQNc+yrl/gkYcJCm5QbRHwLymnEoMjID33GZybxwEgfyAJitSxi1tZOyQ==
+	t=1797936581;
+	b=KijnYIBLPBX2c9xNDHp4RmKSPRvzOyrVV1pJ4t8/zZFnUafDlBY5N3xAd6Rb0+3YI0hq
+	 19frqrlAqvfJ0S8DRMPe7jQ/R6UIMSaiR7PDGPmArP4zCIhSoMWQsR9rSk4PVmB8gkQf6
+	 FUViHaBxnuYaEs5Lm0pQqeCS93eDgJNe9VE8IRCr968GiFsIhN7r1jF6Ey/HidzrBACbP
+	 XPFwH0G5j50g9jnwV/APzOdDBzCIcEfvNztOe+KQ03kgYPKsgY208YLz68D9wOSo0KfUB
+	 U16WA0t9el1vmRv23tcl3U8jPX1yLGDY/CbdISNnNnTEvtIahTegOIdtSXd1dIxrw7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928825;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xWqX6RH0aGZBnrkq9HNHj1+rs00amC7A+fmjs5ruKnM=;
-	b=lYIHjtvLDBznm2nCPcFVwfVo3GkhdJcjOXgaNDf+U8YU2pUQRe5LFGiJn/I7UJQ30NVT
-	 BiEhurc8htIP9etrfkUSGuhRSKm1tJPi5e98ecTGBuSWXI0D5DN+XtJkX7asN95vXuBZ4
-	 DbUf3Y+NRUsSAjNqaZN9YOUqJNK0d7xCSuFIPyo0XZ6HrP6FwhCTUx5yJ8ggIeTUjluch
-	 N/s3faN2uCfYa7DbBKDVhzNa10jVG30TZd9iGZLJz7QgTRhXLFTLx9clfco6FkZm4VJVm
-	 YNvt1QrNYgbDH2uOabeiKBI3UiSObl0GOiHSzlqFP0srDJgPsY9jOyr4bhg0SECIxAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936581;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=zqarjqD8PQbjMxBoG9/0tsuRMdKv2DaWf4Cye/JTZx0=;
+	b=ax+CQ2n/1epwaDMx7vvxCZdc4tOMSx7YlE3zuzWZlASoAZR7Yc4iOj00/dzwcOa0bRzJ
+	 RKeUhtplzyUW6AmPPrKyjM0blVQkNEU3qWL8LrGbwTtbcJ2LL64RGf6QzFxAIp+Jr0XRX
+	 OH4RfMKZshq7giywOMtRmedSxxZeCAajBx/9qQRX6p/yHyMoWEv6aQmb6iPvyXikPIdMr
+	 em5m3M04Fw/gmmgR0aLPFdDW40uJowpb1jXiBZrR8i/CP0tzF7RUjbX5hFXUV49hbF5Kl
+	 VLYCh/LhFayTEqsraNj3XiU/G+kQUrjrbAbuGOeO8K6pXFqgHwpfsdjLTMs1odSH8HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="Z/9uxSOJ";
-	arc=none smtp.remote-ip=115.124.28.51
-Received: from out28-51.mail.aliyun.com (out28-51.mail.aliyun.com [115.124.28.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F210606A31A;
-	Tue, 22 Dec 2026 08:40:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F210606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nnlGE399;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4230606A31A;
+	Tue, 22 Dec 2026 10:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4230606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Z/9uxSOJ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797928816; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=xWqX6RH0aGZBnrkq9HNHj1+rs00amC7A+fmjs5ruKnM=;
-	b=Z/9uxSOJ1q8J/D9nFHFrtxxoad5F5eH5cmVu5XS42EMEAIx+E2zxhgLltxS9nd4LDBwF7vuT4eeNLJrm8tKd0J3JPg9jX7GfPHetD3CeBdUlIJPApJxn27X79gsFfmhb2Ex3BMLZH/Vcbbyb+i9DS7k6hu9M/ALsdJSZrhG/hVk=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07949702|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00341263-0.00105182-0.995536;FP=12494479776297936591|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kTS8Ksz_1797928814;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTS8Ksz_1797928814 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 16:40:15 +0800
-From: Liu Weibin <liuwb@xiaopeng.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Cristian Marussi <cristian.marussi@arm.com>,
-	arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] clk: scmi: check the parent indices reported by the firmware
-Date: Tue, 22 Dec 2026 16:40:14 +0800
-Message-ID: <20261222084014.895803-1-liuwb@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nnlGE399
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 48B39152B;
+	Tue, 22 Dec 2026 02:49:37 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C611B3F628;
+	Tue, 22 Dec 2026 02:49:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797936579; bh=HKuHtm2jjAvoJ4iUG4wd8xH3qwL1/dfn5qx49DPvj/Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=nnlGE399kotdt7clcKtyyL9N7Td7iOk23c1Rr7/TwebBawdmE8UgeeXRmxfvIOPsp
+	 b0gQmAaRkaENMf9nN3d78GWqI8PQ1wU1ALGvdxrBzPWOHDN8wMRpQrKP6/s9MJW8Dp
+	 xDb4acLnubEgZYGx043n8ZOffCWVU9w4a02SqWXM=
+Date: Tue, 22 Dec 2026 10:49:29 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: Lucas Tanure <tanure@linux.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] firmware: arm: scmi: quirk: Read all clock rates on
+ Amlogic
+Message-ID: <aypVudtw1TiCJU6K@pluto>
+References: <20261221215848.1182615-1-tanure@linux.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -65,57 +62,36 @@ List-Unsubscribe: <mailto:arm-scmi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:arm-scmi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221215848.1182615-1-tanure@linux.com>
 
-Each firmware-reported parent index is used as an index into hws[],
-which has one entry per clock. An out-of-range parent makes the driver
-read outside hws[] and store an invalid pointer.
+On Mon, Dec 21, 2026 at 09:58:48PM +0000, Lucas Tanure wrote:
+> The kernel reads only the first rates of a clock and then the last one,
+> which should be the maximum. When asked for only the last rate, the
+> Amlogic T7 firmware returns a wrong one: 1704 MHz instead of 2208 MHz
+> for the CPU clocks. The CPUs are then limited to 1704 MHz.
 
-Skip clocks whose parent list contains an out-of-range index.
+Hi Lucas,
 
-No hardware testing was possible; verified with a userspace replica of
-the affected code path in QEMU.
+> 
+> Reading the full list returns the correct rates.
+> 
 
-Fixes: 65a8a3dd3b95 ("clk: scmi: Add support for clock {set,get}_parent")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/clk/clk-scmi.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+This LGTM, and since your last quirk was needed also on Rockchip devices
+at the end, I double checked this issue on a Rock5B and it seems immune.
+(at least on the FW I have...)
 
-diff --git a/drivers/clk/clk-scmi.c b/drivers/clk/clk-scmi.c
-index 1903b4e8442d..120d16c850a9 100644
---- a/drivers/clk/clk-scmi.c
-+++ b/drivers/clk/clk-scmi.c
-@@ -433,9 +433,25 @@ static int scmi_clocks_probe(struct scmi_device *sdev)
- 			if (!sclk->parent_data)
- 				return -ENOMEM;
- 
-+			bool parents_ok = true;
-+
- 			for (int i = 0; i < sclk->info->num_parents; i++) {
--				sclk->parent_data[i].index = sclk->info->parents[i];
--				sclk->parent_data[i].hw = hws[sclk->info->parents[i]];
-+				u32 parent = sclk->info->parents[i];
-+
-+				if (parent >= count) {
-+					dev_err(dev, "invalid parent of clock %d\n", idx);
-+					parents_ok = false;
-+					break;
-+				}
-+
-+				sclk->parent_data[i].index = parent;
-+				sclk->parent_data[i].hw = hws[parent];
-+			}
-+
-+			if (!parents_ok) {
-+				devm_kfree(dev, sclk->parent_data);
-+				hws[idx] = NULL;
-+				continue;
- 			}
- 		}
- 
--- 
-2.50.1
+Anyway, since your previous quirk was instead needed also on Rock_5B and
+there was no way to activate the same quirk on multiple systems with the
+currennt quirk framework, I made a slight modification to the framework
+so as to allow for this AND I have also re-ordered quirks alphabetically
+as suggested by Geert recently...
 
+...so in a nutshell, to avoid conflicts, I will include this quirk into
+my Quirk rework series that I will post soon.
+
+Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
+
+Thanks,
+Cristian
