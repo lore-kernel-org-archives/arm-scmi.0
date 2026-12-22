@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797890332;
-	b=ZBkYOwnIWk1FJ+haA1tj+bnJs/fn8XwpJjVGWv9kndIBWINJnCEReWm0zVoQ2I+FYHxV
-	 ArIZ9oHGAPjAvuCZz/GPu7stDhiswQWI7sAHLqdwY8kMPDyCzK6cNGanFw13ryEtjPMYS
-	 HukRtyxmcyHaBE0vbOYLtMU2nglps5yVgRoOJodSaemriH77scagBuoPEeWhnRKlNGehX
-	 PTt3dt6OM5YfY62e+UVZ9w24lXOKPB5MDqPt/CSySmEVGHhZub/Fb/HuYyg9hfR4imDp9
-	 Y3h7cm0hF0rk3Op3WZvI8oofO+ax8FOYo3hx5W/2ZUGYKn48AXe+UOWqfgHWymXdtHA==
+	t=1797903181;
+	b=jZ1Egy/thJFzqi/M7quytX9c3J+aoeRK5o7h2XhAf6/PCv99uuHC0ooIiVhFzllcVm0k
+	 jFdPVrYSvNSXaZwKyUqivnZ1WVvPekQZTSEf+8Qk7Jl3HRqpmaSkgTMdqJTXABwtnM/wh
+	 Tv8qLw+0ncT8UyzS39Pc7NgOZhD+kfp4KPR2ys3u+W5m1CXRnSgRwgTs0hRBZwLP3Ee2L
+	 HH2EQiTKm0KLEocnRKm+xSuwfsg2DhqSEWXIDpLHZ/U2UF6JdumSBk5JH+cSsu1cDOyUc
+	 R5KtpuhsqOBtM6CeV/nl+F28jljukxHHouFZyMpH2k3m8Xbb+g2SaUnUEaY0L4pgkjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797890332;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=oOuElDqqoVJ9uu3UV6Zuc+pvGJ1Bz1/7oRj/BB6CtKw=;
-	b=nlHQqIZUcQawji8YntnYQxN5Vv3++Ho4gDIAu6fpodPlMsFWHGYrMInCf42RY30lP42p
-	 Hf4fqvHmF0PbJfUxs+1PfQtCzTc7yYBB+flEaM0L8bbsPz7Hbwrb7hqEfoQrvZ4/GngN6
-	 jM3JdGgJXgNkpYMlkNsclortrKKHM2/w+Qmbt1AQdXRXuUYPWMsOLz24TR0U9V9PrHtU0
-	 Edh+ULR6QPaojPI5qS400OCBJ/YfG47yJzl3vQS0U9PqnlGYDnGgXwf+BGDV2xJ+Ur5DC
-	 XpaQhunhqWq47d46UEs4ti+PchxnK+Org301kE4FD96YzHnqPpjy8JtTk38RoNh2OIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797903181;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=ws2f8jEEQuELA+rPkJ6PPmyOC7LswRcAWodYMetUs1c=;
+	b=bGhWwO2ZHHwl+4yXPTQsg/ifjE+88qJYIbrRdsNd0EoCRPELtSHjCDQsijMLGOZAwheJ
+	 x8bHDMm+5mzck9F1wXp/SeBw0VX6tt9+iy5DOq9JdLNlFMqRz5ZpQ67jwkzpcwiMOsKsW
+	 7HbKJGtD/01Rhy2axhadW8/Lg6cgQkuBv1YsCnXd1enEJkX9LDZOlvLKf6RFJW4mJR5lK
+	 jaMVS8tUceTlHS2B0mb+5itB7iAYewU/Q7SH+XSJ3/8Xm88KWWhxQEz4GSNSHLsX1zYss
+	 ryx6xzITmNwbuTxZccqKctLq1hARBXRQx4EMtTNmOHSsIpvRX/gcQRnE/aw1rocVLug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D6B606A330
-	for <arm-scmi@vger.kernel.org>; Mon, 21 Dec 2026 21:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78D6B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ed8035aad4so52964f8f.2
-        for <arm-scmi@vger.kernel.org>; Mon, 21 Dec 2026 13:58:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797890331; x=1798495131;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oOuElDqqoVJ9uu3UV6Zuc+pvGJ1Bz1/7oRj/BB6CtKw=;
-        b=a12REq3DbXwtrbI48EvV7063ktG3z+uILC5zppKSCHpf/+GEPBdwait1vxrxH3DVoD
-         3snSsTV+CtQ3JSR8Mk2kcluPQ+ozmXNZ2rxYOfObxnky7oer1VbTmlk4e2DjWFYclDmB
-         fNeMTjyVAbLTPZVecTDJ1LQmyof5Oa0RfFfgwhqxVCVVVtaW2AAn26KRn2DLdaulBPEP
-         AEZhhfBJVkucEP47E2ONGfCJewFXCVyO+n/pb8sHuhKOrW1Xb6pIkF0vB+T7YkP3a3uU
-         RDV2oNrO+a8/rFuqfuwg/xbdes9OVmKrryuEjZcCP/O/YJfpas3QcC3ihqFyXWpkVBac
-         3ifw==
-X-Gm-Message-State: AB4q+uEmECOZXkdBmAUOn9oEbXLYRP+ghqx1GAeCCq5nIuqpdVuCd2aO
-	pNkS97jvKKnhZhKenY6rxOIn4x2XKoBT9upph6T4eSMBfxjlKRMMKmtu8hb9lg==
-X-Gm-Gg: AZFdTZet7B4rXzWTQvuAeZN2vBH4MrBR4clnbTuzQxn8jzGKBOJ1QzcqHJ8ZCwb0zqm
-	mce3lqUTsczgHwbGbHG8SFSzxuPmiM7GJg3TjD0ijqdLAHdmCrRjFE+BBPB1BTtXRDUajLJcXUk
-	YnLhIz3MACQ+eO1R7qIOVkclgfl9w2jW3mQoV2szgtO0BvMBhybnJ+RS3cb/XrK5Oujqii+OpXw
-	6kkCzOBV+1x25Nzo4xfy/ZaDiLz0u1cZL1ez6Feq2ZMG2R2aGFx4jlpw9AZPFy7ERxwqbOcuF16
-	p7RJrIXQqfvJFhtgNCCP9dMd+kA5/yUqXBLoR5tcPcSiJAUJNEy+0KyW0+PEIfl+y+KdEWTWeWS
-	y38gzqF9zYSkKZvkegGryUuezG/3kAUxcMpQAQeHpBSq0/r/oA7urtbt8yprDoqVj1GrhjilHjP
-	cQ3rLGRdcS+DUyiN6pzISwNTYDERmCecdGxNXgVItWjk61z3TDznAdlzQevWuV+xeM9zYcNp7tW
-	qCZlQINtWAsOPIogCRwm8OZPrVA7c79G7AKL+byfpl9zRrvGkeOgT7A52FU6FldKkO5E0sYV69N
-	pJXHH869pAXY3+2Dkut/u85o8vIYpvLItV2JBC5LdlTotY49OT6UDHWOPG4th4hk5hGct+6llcx
-	KoVwB8dU2e0K3Sz/y9P4ZQ9ybJ+dpBsVnNMp/U8w400SGBi4616R5D0GXUtzEX6XQRH0=
-X-Received: by 2002:a05:600c:34d3:b0:4bd:c114:f2a6 with SMTP id 5b1f17b1804b1-4bdcf8cc1a8mr2209735e9.16.1797890330595;
-        Mon, 21 Dec 2026 13:58:50 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm244292515e9.6.2026.12.21.13.58.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 13:58:50 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>
-Cc: arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] firmware: arm: scmi: quirk: Read all clock rates on Amlogic
-Date: Mon, 21 Dec 2026 21:58:48 +0000
-Message-ID: <20261221215848.1182615-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PNCWfFSr;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E197606A31A;
+	Tue, 22 Dec 2026 01:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E197606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PNCWfFSr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=ws2f8jEEQuELA+rPkJ6PPmyOC7LswRcAWodYMetUs1c=;
+	b=PNCWfFSr5C/cS0mQvVKw54C5hKB/2MlqO7Lqa9kUMaWsw9DFoV/qpZTV5j2aXo
+	QeBS0uvi5pM2sMv1A8D/31UUFKabz3MwLSt4to+FqtmOF+m0dDxwYqF0WJ233Yav
+	79xB5PcsaE3Hh9p6/bhAvNDWkehEUMLGkeMz91BLtG3Uw=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgDXhh5I0ylrbai_AA--.45137S2;
+	Tue, 22 Dec 2026 09:32:56 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wDHzl5F0ylr_+YcAQ--.2827S2;
+	Tue, 22 Dec 2026 09:32:54 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Cristian Marussi <cristian.marussi@arm.com>, arm-scmi@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] firmware: arm_scmi: fix state_mtx deadlock in reboot notifier
+Date: Tue, 22 Dec 2026 09:32:53 +0800
+Message-ID: <179790317337.243262.6633818325144936239@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -82,105 +61,145 @@ List-Unsubscribe: <mailto:arm-scmi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:arm-scmi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Bg4BCgDXhh5I0ylrbai_AA--.45137S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxGw13CFyxJFyxZw43tF1kKrg_yoWrZFWxp3
+	Z5Ga9rJwsYq3y5Xr9Ivr4UZFy0gFnrGw4DAryfGasrZan8trnxK3y8KFyrKa15Grn2qryS
+	qw48X34kCr45CaUanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2js
+	IEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcJCGspRzUN-QAAsE
 
-The kernel reads only the first rates of a clock and then the last one,
-which should be the maximum. When asked for only the last rate, the
-Amlogic T7 firmware returns a wrong one: 1704 MHz instead of 2208 MHz
-for the CPU clocks. The CPUs are then limited to 1704 MHz.
+scmi_reboot_notifier() acquires sc->state_mtx and, upon matching a
+reboot or power-off notification, calls
+cancel_delayed_work_sync(&sc->forceful_work) while still holding
+sc->state_mtx.  Meanwhile, scmi_forceful_work_func() acquires
+sc->state_mtx before calling unregister_reboot_notifier() and
+scmi_request_forceful_transition().  If forceful_work begins executing
+before scmi_reboot_notifier() cancels it, both paths deadlock on
+sc->state_mtx.
 
-Reading the full list returns the correct rates.
+In addition, scmi_reboot_notifier() runs under the reboot notifier
+chain's read lock, while scmi_forceful_work_func() calls
+unregister_reboot_notifier(), which takes the chain's write lock;
+calling unregister_reboot_notifier() unconditionally from forceful_work
+while scmi_reboot_notifier() waits in cancel_delayed_work_sync() would
+also deadlock on the notifier rwsem.
 
-Fixes: 26d04d592a47 ("firmware: arm_scmi: Use bound iterators to minimize discovered rates")
-Signed-off-by: Lucas Tanure <tanure@linux.com>
+Transition sc->state from SCMI_SYSPOWER_IN_PROGRESS to
+SCMI_SYSPOWER_REBOOTING under sc->state_mtx in both paths, release
+sc->state_mtx before calling cancel_delayed_work_sync(), and only
+unregister the reboot notifier and trigger the forceful transition when
+scmi_forceful_work_func() performs the state transition itself.
+
+Fixes: 2c4b97fee94a ("firmware: arm_scmi: Add SCMI System Power Control driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
 ---
+Hi maintainers,
 
-Tested on the Khadas VIM4 (Amlogic T7), where the kernel log says:
-SCMI Protocol v2.0 'AMLOGIC:' Firmware version 0x0
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-Maximum rate of the two CPU clocks, as seen by the kernel:
-- before: 1704 MHz
-- after: 2208 MHz
+Thank you very much for your time and review.
 
-The full list has 15 rates, from 100 MHz to 2208 MHz, in ascending
-order. 1704 MHz is the 11th one. With this patch the Cortex-A73 cores
-run at 2204 MHz, measured with a cycle loop.
+Best regards,
+Keqin Zhang
 
-sparse reports errors for quirks.c. They are not new: sparse does not
-support the __VA_OPT__ already used in that file.
+ .../firmware/arm_scmi/scmi_power_control.c    | 32 +++++++++++++------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
 
- drivers/firmware/arm/scmi/clock.c  | 11 ++++++++++-
- drivers/firmware/arm/scmi/quirks.c |  2 ++
- drivers/firmware/arm/scmi/quirks.h |  1 +
- 3 files changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
-index 08f0db58661a..273ed8d864b5 100644
---- a/drivers/firmware/arm/scmi/clock.c
-+++ b/drivers/firmware/arm/scmi/clock.c
-@@ -624,11 +624,17 @@ scmi_clock_describe_rates_get_lazy(const struct scmi_protocol_handle *ph,
- 	return ret;
+diff --git a/drivers/firmware/arm_scmi/scmi_power_control.c b/drivers/firmware/arm_scmi/scmi_power_control.c
+index e791a206768c..86b33655cf2e 100644
+--- a/drivers/firmware/arm_scmi/scmi_power_control.c
++++ b/drivers/firmware/arm_scmi/scmi_power_control.c
+@@ -121,28 +121,35 @@ static int scmi_reboot_notifier(struct notifier_block *nb,
+ 				unsigned long reason, void *__unused)
+ {
+ 	struct scmi_syspower_conf *sc = reboot_nb_to_sconf(nb);
++	bool cancel_work = false;
+ 
+ 	mutex_lock(&sc->state_mtx);
+ 	switch (reason) {
+ 	case SYS_HALT:
+ 	case SYS_POWER_OFF:
+-		if (sc->required_transition == SCMI_SYSTEM_SHUTDOWN)
++		if (sc->required_transition == SCMI_SYSTEM_SHUTDOWN &&
++		    sc->state == SCMI_SYSPOWER_IN_PROGRESS) {
+ 			sc->state = SCMI_SYSPOWER_REBOOTING;
++			cancel_work = true;
++		}
+ 		break;
+ 	case SYS_RESTART:
+-		if (sc->required_transition == SCMI_SYSTEM_COLDRESET ||
+-		    sc->required_transition == SCMI_SYSTEM_WARMRESET)
++		if ((sc->required_transition == SCMI_SYSTEM_COLDRESET ||
++		     sc->required_transition == SCMI_SYSTEM_WARMRESET) &&
++		    sc->state == SCMI_SYSPOWER_IN_PROGRESS) {
+ 			sc->state = SCMI_SYSPOWER_REBOOTING;
++			cancel_work = true;
++		}
+ 		break;
+ 	default:
+ 		break;
+ 	}
++	mutex_unlock(&sc->state_mtx);
+ 
+-	if (sc->state == SCMI_SYSPOWER_REBOOTING) {
++	if (cancel_work) {
+ 		dev_dbg(sc->dev, "Reboot in progress...cancel delayed work.\n");
+ 		cancel_delayed_work_sync(&sc->forceful_work);
+ 	}
+-	mutex_unlock(&sc->state_mtx);
+ 
+ 	return NOTIFY_OK;
+ }
+@@ -181,6 +188,7 @@ static void scmi_forceful_work_func(struct work_struct *work)
+ {
+ 	struct scmi_syspower_conf *sc;
+ 	struct delayed_work *dwork;
++	bool force = false;
+ 
+ 	if (system_state > SYSTEM_RUNNING)
+ 		return;
+@@ -190,11 +198,17 @@ static void scmi_forceful_work_func(struct work_struct *work)
+ 
+ 	dev_dbg(sc->dev, "Graceful request timed out...forcing !\n");
+ 	mutex_lock(&sc->state_mtx);
+-	/* avoid deadlock by unregistering reboot notifier first */
+-	unregister_reboot_notifier(&sc->reboot_nb);
+-	if (sc->state == SCMI_SYSPOWER_IN_PROGRESS)
+-		scmi_request_forceful_transition(sc);
++	if (sc->state == SCMI_SYSPOWER_IN_PROGRESS) {
++		sc->state = SCMI_SYSPOWER_REBOOTING;
++		force = true;
++	}
+ 	mutex_unlock(&sc->state_mtx);
++
++	if (force) {
++		/* avoid deadlock by unregistering reboot notifier first */
++		unregister_reboot_notifier(&sc->reboot_nb);
++		scmi_request_forceful_transition(sc);
++	}
  }
  
-+#define QUIRK_CLK_RATES_LAST_INDEX_WRONG	\
-+({						\
-+	lazy = false;				\
-+})
-+
- static int
- scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
- 			      u32 clk_id, struct clock_info *cinfo)
- {
- 	struct scmi_clock_desc *clkd = &cinfo->clkds[clk_id];
-+	bool lazy = PROTOCOL_REV_MAJOR(ph->version) > 0x1;
- 	int ret;
- 
- 	/*
-@@ -636,7 +642,10 @@ scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
- 	 * be discovered in ascending order, lazy enumeration cannot be use for
- 	 * SCMI Clock v1.0 protocol.
- 	 */
--	if (PROTOCOL_REV_MAJOR(ph->version) > 0x1)
-+	SCMI_QUIRK(clock_rates_last_index_wrong,
-+		   QUIRK_CLK_RATES_LAST_INDEX_WRONG);
-+
-+	if (lazy)
- 		ret = scmi_clock_describe_rates_get_lazy(ph, clkd);
- 	else
- 		ret = scmi_clock_describe_rates_get_full(ph, clkd);
-diff --git a/drivers/firmware/arm/scmi/quirks.c b/drivers/firmware/arm/scmi/quirks.c
-index f07de6b9b7f4..bef79a014492 100644
---- a/drivers/firmware/arm/scmi/quirks.c
-+++ b/drivers/firmware/arm/scmi/quirks.c
-@@ -173,6 +173,7 @@ struct scmi_quirk {
- DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
- DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
- DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
-+DEFINE_SCMI_QUIRK(clock_rates_last_index_wrong, "AMLOGIC", NULL, "0x0");
- 
- /*
-  * Quirks Pointers Array
-@@ -184,6 +185,7 @@ static struct scmi_quirk *scmi_quirks_table[] = {
- 	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
- 	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
- 	__DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
-+	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_last_index_wrong),
- 	NULL
- };
- 
-diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
-index 11b57ffb2d4d..bb08fdac4f5a 100644
---- a/drivers/firmware/arm/scmi/quirks.h
-+++ b/drivers/firmware/arm/scmi/quirks.h
-@@ -49,5 +49,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
- DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
- DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
- DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
-+DECLARE_SCMI_QUIRK(clock_rates_last_index_wrong);
- 
- #endif /* _SCMI_QUIRKS_H */
+ /**
 
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.56.1
+2.43.0
 
