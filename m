@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936581;
-	b=KijnYIBLPBX2c9xNDHp4RmKSPRvzOyrVV1pJ4t8/zZFnUafDlBY5N3xAd6Rb0+3YI0hq
-	 19frqrlAqvfJ0S8DRMPe7jQ/R6UIMSaiR7PDGPmArP4zCIhSoMWQsR9rSk4PVmB8gkQf6
-	 FUViHaBxnuYaEs5Lm0pQqeCS93eDgJNe9VE8IRCr968GiFsIhN7r1jF6Ey/HidzrBACbP
-	 XPFwH0G5j50g9jnwV/APzOdDBzCIcEfvNztOe+KQ03kgYPKsgY208YLz68D9wOSo0KfUB
-	 U16WA0t9el1vmRv23tcl3U8jPX1yLGDY/CbdISNnNnTEvtIahTegOIdtSXd1dIxrw7g==
+	t=1797936763;
+	b=C0I8j6OOOI20mT0Vi0v6DIZATQXpDS6egzg/mcG5zKOD3uHAgFR/uvGd13U46TeMqVM6
+	 FL+6nNEHIELssfIoMr/SxxKIpjVMdTbqzbEZBmVQVQwnp26Jt4kOf/5enI83t+sXjjNPm
+	 SdN/XUTyHax/aBeqg6BHLL9G+HJjPT6OxdRCLjz+9geZP22WqNqRkKYCxgRni16IEtgOz
+	 5oaVJDwu4oSKwJiMr4ypcOFJIOJqs0ttSrPE6iddPwmN0d1LKZJ/nGPky2kqmoD/p8pM6
+	 0Q30+Ej7DE1/8smvcwuuRYb5s+Y9L753kFXDXqzjaIDKKOzr/GzwDtgIgEUdIuUTZkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936763;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=zqarjqD8PQbjMxBoG9/0tsuRMdKv2DaWf4Cye/JTZx0=;
-	b=ax+CQ2n/1epwaDMx7vvxCZdc4tOMSx7YlE3zuzWZlASoAZR7Yc4iOj00/dzwcOa0bRzJ
-	 RKeUhtplzyUW6AmPPrKyjM0blVQkNEU3qWL8LrGbwTtbcJ2LL64RGf6QzFxAIp+Jr0XRX
-	 OH4RfMKZshq7giywOMtRmedSxxZeCAajBx/9qQRX6p/yHyMoWEv6aQmb6iPvyXikPIdMr
-	 em5m3M04Fw/gmmgR0aLPFdDW40uJowpb1jXiBZrR8i/CP0tzF7RUjbX5hFXUV49hbF5Kl
-	 VLYCh/LhFayTEqsraNj3XiU/G+kQUrjrbAbuGOeO8K6pXFqgHwpfsdjLTMs1odSH8HQ==
+	bh=9Qz3kQU/P/xJqOMvtU6ob3JGyr3Z2leUOqAEnEIBqLs=;
+	b=sJAArhaGvy6bbYSogeR7LJTlwYM0xylxQd3BDtZTy9Cwcsx3GsiL6RO/fvU/0cnTqFca
+	 rjCn31LqYfYlThrj37732Ro7x4cEIsDopzTXddG2rqAUnzPXFQkbT85QInbM6IQt366Vi
+	 xbIflXXjwyO3pc5NA7YG2aVGIrUDQsEP7zV03ubQPmH2T10unOXvoiHnp7mOI87hDM9cd
+	 UR/w/1Md78H11dUVZ5iQHCEkdUIbiLIAjgH9RL2hzpfAzkQ+iBAeoA2WzZrbPkMxkjcD3
+	 jcJFw7R8ZX/83grVLo7T0GjI4PID4lnHGiTLhrToRlNr0q2fSoLetMD+e9Fz/M0nRIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nnlGE399;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="JCKjVW/9";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4230606A31A;
-	Tue, 22 Dec 2026 10:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4230606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50138606A333;
+	Tue, 22 Dec 2026 10:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50138606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nnlGE399
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JCKjVW/9
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 48B39152B;
-	Tue, 22 Dec 2026 02:49:37 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF082152B;
+	Tue, 22 Dec 2026 02:52:39 -0800 (PST)
 Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C611B3F628;
-	Tue, 22 Dec 2026 02:49:36 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1CDAA3F628;
+	Tue, 22 Dec 2026 02:52:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797936579; bh=HKuHtm2jjAvoJ4iUG4wd8xH3qwL1/dfn5qx49DPvj/Q=;
+	t=1797936762; bh=9Qz3kQU/P/xJqOMvtU6ob3JGyr3Z2leUOqAEnEIBqLs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=nnlGE399kotdt7clcKtyyL9N7Td7iOk23c1Rr7/TwebBawdmE8UgeeXRmxfvIOPsp
-	 b0gQmAaRkaENMf9nN3d78GWqI8PQ1wU1ALGvdxrBzPWOHDN8wMRpQrKP6/s9MJW8Dp
-	 xDb4acLnubEgZYGx043n8ZOffCWVU9w4a02SqWXM=
-Date: Tue, 22 Dec 2026 10:49:29 +0000
+	b=JCKjVW/9lUxah+HRwcieX+qK+cY0Dom2s2IdHohtz0dpWP9O73f+HDAQ1CTIALiQ7
+	 Sv2mCJMpZ1MTePcOJ0HKshc4RsgfEcVRTdsPVZQTdXcPkWVQocAWrsndBTP497RcDh
+	 3UrmLfKH3mV0JCuhJGJjKoyVXs9h3pzSsptCx8JM=
+Date: Tue, 22 Dec 2026 10:52:37 +0000
 From: Cristian Marussi <cristian.marussi@arm.com>
-To: Lucas Tanure <tanure@linux.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+To: Liu Weibin <liuwb@xiaopeng.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Cristian Marussi <cristian.marussi@arm.com>,
 	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] firmware: arm: scmi: quirk: Read all clock rates on
- Amlogic
-Message-ID: <aypVudtw1TiCJU6K@pluto>
-References: <20261221215848.1182615-1-tanure@linux.com>
+	linux-clk@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] clk: scmi: check the parent indices reported by the
+ firmware
+Message-ID: <aypWdQx2e5VWV_Za@pluto>
+References: <20261222084014.895803-1-liuwb@xiaopeng.com>
 X-Mailing-List: arm-scmi@vger.kernel.org
 List-Id: <arm-scmi.vger.kernel.org>
 List-Post: <mailto:arm-scmi@vger.kernel.org>
@@ -64,34 +66,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221215848.1182615-1-tanure@linux.com>
+In-Reply-To: <20261222084014.895803-1-liuwb@xiaopeng.com>
 
-On Mon, Dec 21, 2026 at 09:58:48PM +0000, Lucas Tanure wrote:
-> The kernel reads only the first rates of a clock and then the last one,
-> which should be the maximum. When asked for only the last rate, the
-> Amlogic T7 firmware returns a wrong one: 1704 MHz instead of 2208 MHz
-> for the CPU clocks. The CPUs are then limited to 1704 MHz.
+On Tue, Dec 22, 2026 at 04:40:14PM +0800, Liu Weibin wrote:
+> Each firmware-reported parent index is used as an index into hws[],
+> which has one entry per clock. An out-of-range parent makes the driver
+> read outside hws[] and store an invalid pointer.
 
-Hi Lucas,
+Hi,
 
-> 
-> Reading the full list returns the correct rates.
-> 
+This is indeed a missing check, but I think it should be done at the
+SCMI protocol layer when each clock has its parent list enumerated.
 
-This LGTM, and since your last quirk was needed also on Rockchip devices
-at the end, I double checked this issue on a Rock5B and it seems immune.
-(at least on the FW I have...)
-
-Anyway, since your previous quirk was instead needed also on Rock_5B and
-there was no way to activate the same quirk on multiple systems with the
-currennt quirk framework, I made a slight modification to the framework
-so as to allow for this AND I have also re-ordered quirks alphabetically
-as suggested by Geert recently...
-
-...so in a nutshell, to avoid conflicts, I will include this quirk into
-my Quirk rework series that I will post soon.
-
-Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
+I will post a fix in the Clock protocol layer that check that sanity of
+enumerated parents.
 
 Thanks,
 Cristian
